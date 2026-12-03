@@ -1,0 +1,12 @@
+import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Probability.Independence.Basic
+import Mathlib.Probability.ProbabilityMassFunction.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity

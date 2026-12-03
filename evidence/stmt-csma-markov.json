@@ -1,0 +1,381 @@
+{
+  "statement_only": true,
+  "contract": "Contracts/CsmaMarkovStatement.lean",
+  "expected": "PcsmaThroughput.csmaMarkov_stmt",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "targets": [],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/CsmaMarkovStatement.lean": "53e8388d9f6ac979674631a4c20a40a45716e39b0ea98c39ee40a33fbe71f4b2",
+    "Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+    "Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+    "Statements/Lemma1.lean": "84b9ad0ee6e6b2db6e4ca284f62c3621e63f5c74eb5bc4ac773a75ddf1088130",
+    "Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+    "lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+    "lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 138,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'PcsmaThroughput.csmaMarkov_stmt' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-EXPECTED-WITNESS {\"needed\":\"(\u2203 V inst inst G inst T p s s', 0 < T \u2227 \u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\\n  (\u2203 V inst inst G inst T p s, 0 < T \u2227 \u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\\n    (\u2203 V inst inst_1 G inst_2 T p \u03a9 inst_3 \u03bc inst_4 inst_5 S0 tx n x y,\\n        0 < T \u2227\\n          (\u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\\n            MeasureTheory.IsProbabilityMeasure \u03bc \u2227\\n              DiscreteMeasurableSpace (PcsmaThroughput.State V T) \u2227\\n                DiscreteMeasurableSpace (V \u2192 Bool) \u2227\\n                  Measurable S0 \u2227\\n                    (\u2200 (t : \u2115), Measurable (tx t)) \u2227\\n                      ProbabilityTheory.iIndepFun (PcsmaThroughput.inputFamily S0 tx) \u03bc \u2227\\n                        \u2200 (t : \u2115) (v : V \u2192 Bool), (\u03bc {\u03c9 | tx t \u03c9 = v}).toReal = PcsmaThroughput.fullTxProb p v) \u2227\\n      (\u2203 V inst inst_1 G inst_2 T,\\n          \u2203 (hT : 0 < T),\\n            \u2203 p \u03c0',\\n              (\u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\\n                (\u2200 (i : V), 0 < p i \u2227 p i < 1) \u2227 PcsmaThroughput.IsStationary (PcsmaThroughput.transProb G hT p) \u03c0') \u2227\\n        \u2203 V inst inst_1 G inst_2 T p \u03bc0 \u03b5 N k,\\n          0 < T \u2227\\n            (\u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\\n              (\u2200 (i : V), 0 < p i \u2227 p i < 1) \u2227 PcsmaThroughput.IsProbDist \u03bc0 \u2227 0 < \u03b5 \u2227 N \u2264 k\"}",
+  "statement": {
+    "expected": "PcsmaThroughput.csmaMarkov_stmt",
+    "sha256": "5fb51ef665ac5dd42671dbe859dbe652a75d2572dfbe18bfc5af8e87d26f1533",
+    "constants": [
+      {
+        "name": "PcsmaThroughput.IsProbDist",
+        "file": "Statements/Model.lean",
+        "lines": [
+          80,
+          82
+        ],
+        "sha256": "d93e38ef0038025dfe7344014e991d4a9de081089a2af8298ffda7679aca979e",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type u_1} \u2192 [Fintype \u03b1] \u2192 (\u03b1 \u2192 Real) \u2192 Prop := fun {\u03b1} [Fintype \u03b1] \u03c0 => And (\u2200 (x : \u03b1), LE.le 0 (\u03c0 x)) (Eq (Finset.univ.sum fun x => \u03c0 x) 1)"
+      },
+      {
+        "name": "PcsmaThroughput.IsStationary",
+        "file": "Statements/Model.lean",
+        "lines": [
+          93,
+          95
+        ],
+        "sha256": "215cbcc8894656f9dd57eba312000ba0cca6d2e388a9cd5b9ac942b1dc736c49",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type u_1} \u2192 [Fintype \u03b1] \u2192 (\u03b1 \u2192 \u03b1 \u2192 Real) \u2192 (\u03b1 \u2192 Real) \u2192 Prop := fun {\u03b1} [Fintype \u03b1] P \u03c0 => And (PcsmaThroughput.IsProbDist \u03c0) (Eq (PcsmaThroughput.stepDist P \u03c0) \u03c0)"
+      },
+      {
+        "name": "PcsmaThroughput.State",
+        "file": "Statements/Model.lean",
+        "lines": [
+          5,
+          7
+        ],
+        "sha256": "dbdcf85b8033e205c04f01542a627b8b4e6457ed38853aeb6a40903221cd4179",
+        "noncomputable": false,
+        "pp_no_notation": "Type u_1 \u2192 Nat \u2192 Type u_1 := fun V T => V \u2192 Fin T"
+      },
+      {
+        "name": "PcsmaThroughput.csmaMarkov_stmt",
+        "file": "Statements/CsmaMarkov.lean",
+        "lines": [
+          7,
+          40
+        ],
+        "sha256": "6f1ecea79202bee5098f8b5f625f1cc82cb1bbd4b19f0afd1de98228ccab33ba",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {T : Nat}\n  (hT : LT.lt 0 T) (p : V \u2192 Real),\n  (\u2200 (i : V), And (LE.le 0 (p i)) (LE.le (p i) 1)) \u2192\n    And (\u2200 (s s' : PcsmaThroughput.State V T), LE.le 0 (PcsmaThroughput.transProb G hT p s s'))\n      (And (\u2200 (s : PcsmaThroughput.State V T), Eq (Finset.univ.sum fun s' => PcsmaThroughput.transProb G hT p s s') 1)\n        (And\n          (\u2200 {\u03a9 : Type} [inst_3 : MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)\n            [MeasureTheory.IsProbabilityMeasure \u03bc] [inst_5 : MeasurableSpace (PcsmaThroughput.State V T)]\n            [DiscreteMeasurableSpace (PcsmaThroughput.State V T)] [inst_7 : MeasurableSpace (V \u2192 Bool)]\n            [DiscreteMeasurableSpace (V \u2192 Bool)] (S0 : \u03a9 \u2192 PcsmaThroughput.State V T) (tx : Nat \u2192 \u03a9 \u2192 V \u2192 Bool),\n            Measurable S0 \u2192\n              (\u2200 (t : Nat), Measurable (tx t)) \u2192\n                ProbabilityTheory.iIndepFun (PcsmaThroughput.inputFamily S0 tx) \u03bc \u2192\n                  (\u2200 (t : Nat) (v : V \u2192 Bool),\n                      Eq (\u03bc (Set.ofPred fun \u03c9 => Eq (tx t \u03c9) v)).toReal (PcsmaThroughput.fullTxProb p v)) \u2192\n                    have S := PcsmaThroughput.randomUpdate S0 tx fun x s v => PcsmaThroughput.nextState G hT s v;\n                    \u2200 (n : Nat) (x : Fin (HAdd.hAdd n 1) \u2192 PcsmaThroughput.State V T) (y : PcsmaThroughput.State V T),\n                      Eq\n                        (\u03bc\n                            (Inter.inter (Set.ofPred fun \u03c9 => Eq (S (HAdd.hAdd n 1) \u03c9) y)\n                              (PcsmaThroughput.historyEvent S n x))).toReal\n                        (HMul.hMul (PcsmaThroughput.transProb G hT p (x (Fin.last n)) y)\n                          (\u03bc (PcsmaThroughput.historyEvent S n x)).toReal))\n          ((\u2200 (i : V), And (LT.lt 0 (p i)) (LT.lt (p i) 1)) \u2192\n            Exists fun \u03c0 =>\n              And (PcsmaThroughput.IsStationary (PcsmaThroughput.transProb G hT p) \u03c0)\n                (And\n                  (\u2200 (\u03c0' : PcsmaThroughput.State V T \u2192 Real),\n                    PcsmaThroughput.IsStationary (PcsmaThroughput.transProb G hT p) \u03c0' \u2192 Eq \u03c0' \u03c0)\n                  (\u2200 (\u03bc0 : PcsmaThroughput.State V T \u2192 Real),\n                    PcsmaThroughput.IsProbDist \u03bc0 \u2192\n                      \u2200 (\u03b5 : Real),\n                        LT.lt 0 \u03b5 \u2192\n                          Exists fun N =>\n                            \u2200 (k : Nat),\n                              LE.le N k \u2192\n                                LT.lt\n                                  (Finset.univ.sum fun s =>\n                                    abs\n                                      (HSub.hSub (PcsmaThroughput.iterDist (PcsmaThroughput.transProb G hT p) k \u03bc0 s)\n                                        (\u03c0 s)))\n                                  \u03b5)))))"
+      },
+      {
+        "name": "PcsmaThroughput.eligible",
+        "file": "Statements/Model.lean",
+        "lines": [
+          9,
+          12
+        ],
+        "sha256": "86397d0a5b164766928a1a16e07ef2a527dd2922c8b6f4557c6aa73668986fc4",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192 SimpleGraph V \u2192 {T : Nat} \u2192 PcsmaThroughput.State V T \u2192 V \u2192 Prop := fun {V} G {T} s i => And (Eq (\u2191(s i)) 0) (\u2200 (j : V), G.Adj i j \u2192 Eq (\u2191(s j)) 0)"
+      },
+      {
+        "name": "PcsmaThroughput.fullTxProb",
+        "file": "Statements/Model.lean",
+        "lines": [
+          43,
+          45
+        ],
+        "sha256": "b1b0f86406df72153bd7701e3b4116f6bbef28c0a88165dc1d15ac1f6f3cc89f",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192 [Fintype V] \u2192 (V \u2192 Real) \u2192 (V \u2192 Bool) \u2192 Real := fun {V} [Fintype V] p tx => Finset.univ.prod fun i => ite (Eq (tx i) true) (p i) (HSub.hSub 1 (p i))"
+      },
+      {
+        "name": "PcsmaThroughput.historyEvent",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          30,
+          32
+        ],
+        "sha256": "24713b2b93cc6c6d85e4476c1b8dc898fe5ecf646c90d569f31bd8359e73f326",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 S : Type} \u2192 (Nat \u2192 \u03a9 \u2192 S) \u2192 (n : Nat) \u2192 (Fin (HAdd.hAdd n 1) \u2192 S) \u2192 Set \u03a9 := fun {\u03a9 S} X n x => Set.ofPred fun \u03c9 => \u2200 (k : Fin (HAdd.hAdd n 1)), Eq (X (\u2191k) \u03c9) (x k)"
+      },
+      {
+        "name": "PcsmaThroughput.inputFamily",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          18,
+          22
+        ],
+        "sha256": "adeab9df98e29ace0c5753c5cdddebc1e7b99cca88c96263bb9eba9f2a086b8b",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 S U : Type} \u2192 (\u03a9 \u2192 S) \u2192 (Nat \u2192 \u03a9 \u2192 U) \u2192 (k : Option Nat) \u2192 \u03a9 \u2192 PcsmaThroughput.inputType S U k := fun {\u03a9 S U} X0 U_seq x =>\n  PcsmaThroughput.inputType.match_1 (fun x => \u03a9 \u2192 PcsmaThroughput.inputType S U x) x (fun _ => X0) fun n => U_seq n"
+      },
+      {
+        "name": "PcsmaThroughput.inputType",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          7,
+          11
+        ],
+        "sha256": "63c6ee8c116525895ef861558e0bf408126f4c09eeb0c31b4b2f0b97571ec09d",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type \u2192 Option Nat \u2192 Type := fun S U x => PcsmaThroughput.inputType.match_1 (fun x => Type) x (fun _ => S) fun val => U"
+      },
+      {
+        "name": "PcsmaThroughput.inputType.match_1",
+        "file": "Statements/Lemma1.lean",
+        "lines": null,
+        "sha256": "a0a1d87e8e74b51d41bb0cfef3fed7aa6191e65e9f1d9902b1774a0b2392a959",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Option Nat \u2192 Sort u_1) \u2192\n  (x : Option Nat) \u2192 (Unit \u2192 motive none) \u2192 ((val : Nat) \u2192 motive (some val)) \u2192 motive x := fun motive x h_1 h_2 => Option.casesOn x (h_1 Unit.unit) fun val => h_2 val"
+      },
+      {
+        "name": "PcsmaThroughput.instDecidableEligible",
+        "file": "Statements/Model.lean",
+        "lines": [
+          14,
+          16
+        ],
+        "sha256": "17772c5e368909972b90a6285cd88dfc761a59dbcc58ab3280fece24880c283d",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    (G : SimpleGraph V) \u2192\n      [DecidableRel G.Adj] \u2192\n        {T : Nat} \u2192 (s : PcsmaThroughput.State V T) \u2192 (i : V) \u2192 Decidable (PcsmaThroughput.eligible G s i) := fun {V} [Fintype V] G [DecidableRel G.Adj] {T} s i => PcsmaThroughput.instDecidableEligible._aux_1 G s i"
+      },
+      {
+        "name": "PcsmaThroughput.instDecidableEligible._aux_1",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "e8ceebc65b657e6b542e77a327dde4c097344d7c6623ca876497e3d3827c4d06",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    (G : SimpleGraph V) \u2192\n      [DecidableRel G.Adj] \u2192\n        {T : Nat} \u2192 (s : PcsmaThroughput.State V T) \u2192 (i : V) \u2192 Decidable (PcsmaThroughput.eligible G s i) := fun {V} [Fintype V] G [DecidableRel G.Adj] {T} s i => instDecidableAnd"
+      },
+      {
+        "name": "PcsmaThroughput.instMeasurableSpaceInputType",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          13,
+          16
+        ],
+        "sha256": "25beebdca3283cbe7b6cdf98d5c379b1d04958d6332cba4ff37588e2e60fdb00",
+        "noncomputable": false,
+        "pp_no_notation": "{S U : Type} \u2192\n  [mS : MeasurableSpace S] \u2192\n    [mU : MeasurableSpace U] \u2192 (k : Option Nat) \u2192 MeasurableSpace (PcsmaThroughput.inputType S U k) := fun {S U} [mS : MeasurableSpace S] [mU : MeasurableSpace U] x =>\n  PcsmaThroughput.inputType.match_1 (fun x => MeasurableSpace (PcsmaThroughput.inputType S U x)) x (fun _ => mS)\n    fun val => mU"
+      },
+      {
+        "name": "PcsmaThroughput.iterDist",
+        "file": "Statements/Model.lean",
+        "lines": [
+          88,
+          91
+        ],
+        "sha256": "770e86906721552c7835665365be5db3616ed36156fc80cd5be01816eeb09aa3",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type u_1} \u2192 [Fintype \u03b1] \u2192 (\u03b1 \u2192 \u03b1 \u2192 Real) \u2192 Nat \u2192 (\u03b1 \u2192 Real) \u2192 \u03b1 \u2192 Real := fun {\u03b1} [Fintype \u03b1] P x x_1 =>\n  Nat.brecOn (motive := fun x => (\u03b1 \u2192 Real) \u2192 \u03b1 \u2192 Real) x (PcsmaThroughput.iterDist._f P) x_1"
+      },
+      {
+        "name": "PcsmaThroughput.iterDist._f",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "e4cdac399fa76785a6bff68e7ebf6ca03fa55d8af7b651528eebe0e27c95da80",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type u_1} \u2192\n  [Fintype \u03b1] \u2192\n    (\u03b1 \u2192 \u03b1 \u2192 Real) \u2192 (x : Nat) \u2192 Nat.below (motive := fun x => (\u03b1 \u2192 Real) \u2192 \u03b1 \u2192 Real) x \u2192 (\u03b1 \u2192 Real) \u2192 \u03b1 \u2192 Real := fun {\u03b1} [Fintype \u03b1] P x f x_1 =>\n  PcsmaThroughput.iterDist.match_1 (fun x x_2 => Nat.below (motive := fun x => (\u03b1 \u2192 Real) \u2192 \u03b1 \u2192 Real) x \u2192 \u03b1 \u2192 Real) x\n    x_1 (fun \u03bc x => \u03bc) (fun k \u03bc x => PcsmaThroughput.stepDist P (x.1 \u03bc)) f"
+      },
+      {
+        "name": "PcsmaThroughput.iterDist.match_1",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "44bbd6132183c39a54845c3efe69fe584920640d03d6abf3e182263163ee0494",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type u_2} \u2192\n  (motive : Nat \u2192 (\u03b1 \u2192 Real) \u2192 Sort u_1) \u2192\n    (x : Nat) \u2192\n      (x_1 : \u03b1 \u2192 Real) \u2192 ((\u03bc : \u03b1 \u2192 Real) \u2192 motive 0 \u03bc) \u2192 ((k : Nat) \u2192 (\u03bc : \u03b1 \u2192 Real) \u2192 motive k.succ \u03bc) \u2192 motive x x_1 := fun {\u03b1} motive x x_1 h_1 h_2 => Nat.casesOn x (h_1 x_1) fun n => h_2 n x_1"
+      },
+      {
+        "name": "PcsmaThroughput.nextState",
+        "file": "Statements/Model.lean",
+        "lines": [
+          32,
+          41
+        ],
+        "sha256": "391e9bd0af3b08665ad3460569c2bcab583ba38f0735837aee6a8e64b3d581a6",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    (G : SimpleGraph V) \u2192\n      [DecidableRel G.Adj] \u2192 {T : Nat} \u2192 LT.lt 0 T \u2192 PcsmaThroughput.State V T \u2192 (V \u2192 Bool) \u2192 PcsmaThroughput.State V T := fun {V} [Fintype V] G [DecidableRel G.Adj] {T} hT s tx i =>\n  ite (And (PcsmaThroughput.eligible G s i) (Eq (tx i) true)) \u27e8HSub.hSub T 1, \u22ef\u27e9 \u27e8HSub.hSub (\u2191(s i)) 1, \u22ef\u27e9"
+      },
+      {
+        "name": "PcsmaThroughput.nextState._proof_1",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "41d90d74a97684c20eeaa33cc3c69929ba169c7231d29ebf79d392c587ba5a4d",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {T : Nat}, LT.lt 0 T \u2192 LT.lt (HSub.hSub T 1) T"
+      },
+      {
+        "name": "PcsmaThroughput.nextState._proof_2",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "519c3c3dc3a3843a3ec92732a8a9bd6ddca46557327287c3e82375e923e00e13",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {V : Type u_1} {T : Nat} (s : PcsmaThroughput.State V T) (i : V), LT.lt (HSub.hSub (\u2191(s i)) 1) T"
+      },
+      {
+        "name": "PcsmaThroughput.randomUpdate",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          24,
+          28
+        ],
+        "sha256": "f5d5ab2bc1f88eaf3d72a020057a7764078357bb91b437a7463ae36389d2079b",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 S U : Type} \u2192 (\u03a9 \u2192 S) \u2192 (Nat \u2192 \u03a9 \u2192 U) \u2192 (Nat \u2192 S \u2192 U \u2192 S) \u2192 Nat \u2192 \u03a9 \u2192 S := fun {\u03a9 S U} X0 U_seq h x => Nat.brecOn (motive := fun x => \u03a9 \u2192 S) x (PcsmaThroughput.randomUpdate._f X0 U_seq h)"
+      },
+      {
+        "name": "PcsmaThroughput.randomUpdate._f",
+        "file": "Statements/Lemma1.lean",
+        "lines": null,
+        "sha256": "898cbc9c1814265d093c7e9590c1b2b65e1815a4a956fe383f3bafff29be4695",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 S U : Type} \u2192\n  (\u03a9 \u2192 S) \u2192 (Nat \u2192 \u03a9 \u2192 U) \u2192 (Nat \u2192 S \u2192 U \u2192 S) \u2192 (x : Nat) \u2192 Nat.below (motive := fun x => \u03a9 \u2192 S) x \u2192 \u03a9 \u2192 S := fun {\u03a9 S U} X0 U_seq h x f =>\n  PcsmaThroughput.randomUpdate.match_1 (fun x => Nat.below (motive := fun x => \u03a9 \u2192 S) x \u2192 \u03a9 \u2192 S) x (fun _ x => X0)\n    (fun n x \u03c9 => h n (x.1 \u03c9) (U_seq n \u03c9)) f"
+      },
+      {
+        "name": "PcsmaThroughput.randomUpdate.match_1",
+        "file": "Statements/Lemma1.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Nat \u2192 Sort u_1) \u2192 (x : Nat) \u2192 (Unit \u2192 motive 0) \u2192 ((n : Nat) \u2192 motive n.succ) \u2192 motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n"
+      },
+      {
+        "name": "PcsmaThroughput.stepDist",
+        "file": "Statements/Model.lean",
+        "lines": [
+          84,
+          86
+        ],
+        "sha256": "2f0df20e75f38f04c96ebadd7355df0e63bac048643058791533caa48154f762",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type u_1} \u2192 [Fintype \u03b1] \u2192 (\u03b1 \u2192 \u03b1 \u2192 Real) \u2192 (\u03b1 \u2192 Real) \u2192 \u03b1 \u2192 Real := fun {\u03b1} [Fintype \u03b1] P \u03bc s' => Finset.univ.sum fun s => HMul.hMul (\u03bc s) (P s s')"
+      },
+      {
+        "name": "PcsmaThroughput.transProb",
+        "file": "Statements/Model.lean",
+        "lines": [
+          53,
+          57
+        ],
+        "sha256": "7d9bb83fa726f00a894ec73f17957168a3644cd5862b9dd7a00b4e7ab469a037",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    [DecidableEq V] \u2192\n      (G : SimpleGraph V) \u2192\n        [DecidableRel G.Adj] \u2192\n          {T : Nat} \u2192 LT.lt 0 T \u2192 (V \u2192 Real) \u2192 PcsmaThroughput.State V T \u2192 PcsmaThroughput.State V T \u2192 Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] {T} hT p s s' =>\n  Finset.univ.sum fun tx => ite (Eq (PcsmaThroughput.nextState G hT s tx) s') (PcsmaThroughput.fullTxProb p tx) 0"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "PcsmaThroughput.csmaMarkov_stmt",
+      "file": "Statements/CsmaMarkov.lean",
+      "lines": [
+        7,
+        40
+      ],
+      "construct": "ENNReal.toReal"
+    },
+    {
+      "constant": "PcsmaThroughput.nextState",
+      "file": "Statements/Model.lean",
+      "lines": [
+        32,
+        41
+      ],
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "PcsmaThroughput.nextState._proof_1",
+      "file": "Statements/Model.lean",
+      "lines": null,
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "PcsmaThroughput.nextState._proof_2",
+      "file": "Statements/Model.lean",
+      "lines": null,
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    }
+  ],
+  "expected_witness_proposition": "(\u2203 V inst inst G inst T p s s', 0 < T \u2227 \u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\n  (\u2203 V inst inst G inst T p s, 0 < T \u2227 \u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\n    (\u2203 V inst inst_1 G inst_2 T p \u03a9 inst_3 \u03bc inst_4 inst_5 S0 tx n x y,\n        0 < T \u2227\n          (\u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\n            MeasureTheory.IsProbabilityMeasure \u03bc \u2227\n              DiscreteMeasurableSpace (PcsmaThroughput.State V T) \u2227\n                DiscreteMeasurableSpace (V \u2192 Bool) \u2227\n                  Measurable S0 \u2227\n                    (\u2200 (t : \u2115), Measurable (tx t)) \u2227\n                      ProbabilityTheory.iIndepFun (PcsmaThroughput.inputFamily S0 tx) \u03bc \u2227\n                        \u2200 (t : \u2115) (v : V \u2192 Bool), (\u03bc {\u03c9 | tx t \u03c9 = v}).toReal = PcsmaThroughput.fullTxProb p v) \u2227\n      (\u2203 V inst inst_1 G inst_2 T,\n          \u2203 (hT : 0 < T),\n            \u2203 p \u03c0',\n              (\u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\n                (\u2200 (i : V), 0 < p i \u2227 p i < 1) \u2227 PcsmaThroughput.IsStationary (PcsmaThroughput.transProb G hT p) \u03c0') \u2227\n        \u2203 V inst inst_1 G inst_2 T p \u03bc0 \u03b5 N k,\n          0 < T \u2227\n            (\u2200 (i : V), 0 \u2264 p i \u2227 p i \u2264 1) \u2227\n              (\u2200 (i : V), 0 < p i \u2227 p i < 1) \u2227 PcsmaThroughput.IsProbDist \u03bc0 \u2227 0 < \u03b5 \u2227 N \u2264 k",
+  "reachable_local_defs": 24
+}
