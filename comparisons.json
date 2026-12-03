@@ -1,0 +1,506 @@
+{
+  "lemma:markov_lemma": {
+    "bindings": {
+      "paper": "8cba7852b99d9314084efb32d0347c7aebc9ab53a171d8d7f1ba8ae558661559",
+      "statement": "f50afbd605bc4980c1389ac4cbd0f7416b860eac9e2c06701fda2b6b5ecbb355",
+      "expected": "PcsmaThroughput.lemma1_stmt",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60"
+    },
+    "paper_reading": "Let X_0, U_1, U_2, ... be mutually independent discrete random variables, and define {X_n}_{n >= 0} recursively by X_{n+1} = h_n(X_n, U_{n+1}) for deterministic functions h_n (n >= 0). Then {X_n}_{n >= 0} is a (possibly time-inhomogeneous) discrete-time Markov chain: for every n >= 0 and states x_0, ..., x_n, y with P(X_0 = x_0, ..., X_n = x_n) > 0, P(X_{n+1} = y | X_0 = x_0, ..., X_n = x_n) = P(X_{n+1} = y | X_n = x_n). The proof is omitted and cited to Norris (1998).",
+    "lean_reading": "For any probability space (Omega, mu), countable discrete measurable spaces S and U, measurable initial variable X0 : Omega -> S, sequence of measurable innovations U_seq : Nat -> Omega -> U (where U_seq n plays the role of U_{n+1}), and deterministic update functions h : Nat -> S -> U -> S, assume mutual independence iIndepFun (inputFamily X0 U_seq) mu and let X = randomUpdate X0 U_seq h satisfy X 0 = X0 and X (n + 1) = h n (X n) (U_seq n). Then for every n : Nat, history x : Fin (n + 1) -> S, and next state y : S: (1) mu({X_{n+1} = y} cap historyEvent X n x) = mu({h_n(x_n, U_seq n) = y}) * mu(historyEvent X n x); and (2) whenever mu(historyEvent X n x) != 0, the conditional probability mu({X_{n+1} = y} cap historyEvent X n x) / mu(historyEvent X n x) equals both mu({X_{n+1} = y} cap {X_n = x_n}) / mu({X_n = x_n}) and mu({h_n(x_n, U_seq n) = y}).",
+    "paper_refs": "manuscript/tex/new_main.tex:255-266 (Lemma 1 statement lines 255-262; proof citation lines 263-265)",
+    "lean_refs": "Statements/Lemma1.lean:7-55 (inputType, instMeasurableSpaceInputType, inputFamily, randomUpdate, historyEvent, lemma1_stmt); Examples/Witnesses.lean:177-204 (witness_lemma1)",
+    "result": "match",
+    "stronger_result": "Beyond the standard conditional Markov property P(X_{n+1} = y | X_0 = x_0, ..., X_n = x_n) = P(X_{n+1} = y | X_n = x_n) on positive-probability histories, Lean also proves the unguarded multiplicative identity P(X_{n+1} = y, X_0 = x_0, ..., X_n = x_n) = P(h_n(x_n, U_{n+1}) = y) * P(X_0 = x_0, ..., X_n = x_n) (valid even when the history has measure zero) and explicitly identifies the one-step conditional transition probability as P(h_n(x_n, U_{n+1}) = y).",
+    "analysis": {
+      "summary": "The checked Lean theorem PcsmaThroughput.lemma1_stmt implies Lemma 1 in full generality for countable discrete state and innovation spaces (including time-inhomogeneous updates h_n and non-identically-distributed innovations U_{n+1}), and also proves the stronger unguarded multiplicative factorization and explicit transition-kernel identification.",
+      "cases": [
+        {
+          "case": "C1: Objects, discrete spaces, and indexing",
+          "paper": "Discrete random variables X_0, U_1, U_2, ... on a probability space and deterministic functions h_n (n >= 0) mapping into a common discrete state space (without explicitly naming the common spaces S, U).",
+          "lean": "Quantifies over any probability space (Omega, mu), countable discrete measurable spaces S and U, measurable X0 : Omega -> S, measurable U_seq : Nat -> Omega -> U (0-indexed so U_seq n is U_{n+1}), and arbitrary h : Nat -> S -> U -> S.",
+          "why": "Every countable family of discrete spaces embeds into its countable disjoint union, so fixing a single countable discrete innovation space U is without loss of generality; shifting U_{n+1} to U_seq n is a harmless 0-based reindexing, and measurability of X0, U_seq n is the standard measure-theoretic formalization of discrete random variables (every deterministic h n is automatically measurable on discrete spaces).",
+          "kind": "other form"
+        },
+        {
+          "case": "C2: Mutual independence hypothesis",
+          "paper": "X_0, U_1, U_2, ... are mutually independent.",
+          "lean": "ProbabilityTheory.iIndepFun (inputFamily X0 U_seq) mu, where inputFamily maps none to X0 and some n to U_seq n.",
+          "why": "Mathlib's iIndepFun over Option Nat encodes exact mutual independence of the full countable family {X_0, U_1, U_2, ...}.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: Recursive dynamics",
+          "paper": "X_{n+1} = h_n(X_n, U_{n+1}) for all n >= 0.",
+          "lean": "X := randomUpdate X0 U_seq h with X 0 = X0 and X (n + 1) omega = h n (X n omega) (U_seq n omega).",
+          "why": "Matches the recursion identically under the 0-based indexing U_seq n = U_{n+1}.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C4: Markov property conclusion",
+          "paper": "{X_n}_{n >= 0} is a discrete-time Markov chain: whenever P(X_0 = x_0, ..., X_n = x_n) > 0, P(X_{n+1} = y | X_0 = x_0, ..., X_n = x_n) = P(X_{n+1} = y | X_n = x_n).",
+          "lean": "Proves (i) the unguarded multiplicative identity mu({X_{n+1} = y} cap historyEvent X n x) = mu({h n (x_n) (U_seq n) = y}) * mu(historyEvent X n x), (ii) under mu(historyEvent X n x) != 0, the exact conditional Markov equality of ENNReal quotients, and (iii) equality of that conditional probability with mu({h n (x_n) (U_seq n) = y}).",
+          "why": "Clause (ii) is the exact conditional discrete Markov property (note historyEvent X n x subset {X_n = x_n} guarantees mu({X_n = x_n}) != 0 as well), while clauses (i) and (iii) give strictly more information—holding without the nonzero-history guard in multiplicative form and identifying the transition kernel explicitly.",
+          "kind": "stronger"
+        }
+      ],
+      "scope": "Applies to arbitrary countable discrete state spaces S and innovation spaces U, arbitrary time-dependent deterministic maps h_n, and arbitrary mutually independent (not necessarily identically distributed) innovations U_{n+1}. Uses only standard classical Lean axioms and no noncomputable statement constants. Note on witness: witness_lemma1 verifies non-vacuity of the hypotheses (including nonzero history measure) on S = Fin 2 and U = Bool with a nontrivial toggle map h, but uses a deterministic single-point Dirac probability space (Omega = Unit, mu = Measure.dirac ()) at n = 0 rather than a genuinely stochastic multi-step (n >= 1) trajectory.",
+      "default_assessments": {
+        "aecb057b2f1bf2387f91caf704da44b0d04c1ec28ba3417649c73bcf9d7714df": {
+          "status": "justified",
+          "explanation": "Every ENNReal division in PcsmaThroughput.lemma1_stmt sits inside the explicit guard mu(historyEvent X n x) != 0. Since historyEvent X n x is a subset of {omega | X n omega = x (Fin.last n)} and IsProbabilityMeasure mu ensures all event measures lie in [0, 1], both denominators are strictly positive and finite, so the ENNReal default x / 0 = 0 is never invoked."
+        }
+      },
+      "advice": "Recommend approval. The Lean statement captures Lemma 1 completely, supplies the measure-theoretic proof omitted via citation in the manuscript, and provides the stronger unguarded multiplicative form and explicit transition-kernel formula. Authors who want an even stronger sanity check may optionally ask the proof agent to upgrade witness_lemma1 from a Dirac space at n = 0 to a stochastic multi-step example.",
+      "suggested_feedback": "The formalization of Lemma 1 matches my intended statement; optionally, please consider upgrading witness_lemma1 to a non-deterministic probability space with n >= 1."
+    }
+  },
+  "claim:csma_markov": {
+    "bindings": {
+      "paper": "3acefa4c46c0bd821cf239dba0b3a2477861f2ce2043338b09ddb06c70045302",
+      "statement": "5fb51ef665ac5dd42671dbe859dbe652a75d2572dfbe18bfc5af8e87d26f1533",
+      "expected": "PcsmaThroughput.csmaMarkov_stmt",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60"
+    },
+    "paper_reading": "For a finite undirected conflict graph G = (V, E) with n = |V| saturated nodes, slot duration sigma = 1, packet duration T >= 1, and access probabilities p_i in [0, 1], the system state at slot t >= 0 is S(t) = (a_0(t), ..., a_{n-1}(t)) in {0, ..., T-1}^n, where a_i(t) is the remaining busy counter of node i. Node i is eligible to transmit in slot t iff a_i(t) = 0 and a_j(t) = 0 for all neighbors j in N(i). The state evolves via S(t+1) = f(S(t), tx(t)) (Eq. 3), where {tx(t)} is an i.i.d. sequence (printed as t >= 1 at line 280 despite tx(0) being needed in Eq. 3 at t = 0) of binary vectors independent of S(0) with independent Bernoulli(p_j) coordinates (from line 196). Under f, node i transmits iff it is eligible and tx_i(t) = 1, yielding S_i(t+1) = T - 1 if i transmitted and max{0, S_i(t) - 1} otherwise. By Lemma 1, {S(t)}_{t >= 0} is a Markov chain, and line 294 asserts without extra guard on p_i that as t -> infinity the state distribution converges to a stationary distribution pi.",
+    "lean_reading": "For any finite simple graph G on vertex type V, positive natural T (hT : 0 < T), and probabilities p : V -> Real with 0 <= p i <= 1 for all i: (1) transProb G hT p s s' >= 0 and sum_{s'} transProb G hT p s s' = 1 for all states s, s' in State V T = (V -> Fin T), where transProb sums fullTxProb p tx = prod_i (if tx i then p i else 1 - p i) over all tx : V -> Bool with nextState G hT s tx = s'; (2) for any probability space (Omega, mu) and mutually independent S0 and tx : Nat -> Omega -> (V -> Bool) (indexed from t = 0) with (mu {tx t = v}).toReal = fullTxProb p v, the recursive process S = randomUpdate S0 tx (fun _ => nextState G hT) satisfies the multiplicative time-homogeneous Markov identity (mu ({S (n+1) = y} cap historyEvent S n x)).toReal = transProb G hT p (x_n) y * (mu (historyEvent S n x)).toReal; and (3) under the stricter interior hypothesis (forall i, 0 < p i and p i < 1), there exists a unique stationary distribution pi for transProb G hT p, and for every initial probability distribution mu0, iterDist (transProb G hT p) k mu0 converges to pi in l1 (total variation) distance as k -> infinity.",
+    "paper_refs": "manuscript/tex/new_main.tex:268-294 (state definition 268-272; eligibility 274; dynamics f and tx(t) 276-290; Markov property 293; steady-state convergence 294); inherited assumptions at lines 196, 254",
+    "lean_refs": "Statements/CsmaMarkov.lean:7-40 (csmaMarkov_stmt); Statements/Model.lean:5-95 (State, eligible, nextState, fullTxProb, transProb, IsProbDist, stepDist, iterDist, IsStationary); Statements/Lemma1.lean:7-32 (inputType, inputFamily, randomUpdate, historyEvent); Examples/Witnesses.lean:206-268 (witness_csmaMarkov)",
+    "result": "difference",
+    "issue": "Two boundary discrepancies in steady-state convergence (C7): (1) The paper asserts unconditional convergence to a stationary distribution for all p_i in [0, 1] (line 294), which is false when some p_i = 1 (e.g., for T = 2 and one node with p_0 = 1 the chain oscillates deterministically 0 <-> 1 with period 2; for T = 2 on the 3-node path 0-1-2 with p_0 = p_1 = p_2 = 1 there are two disjoint period-2 cycles {(0,0,0),(1,1,1)} and {(0,0,1),(1,0,0)}, failing both convergence and uniqueness). (2) Lean guards uniqueness and l1 convergence by 0 < p_i < 1 for all i, which also excludes the lower boundary p_i = 0 even though uniqueness and l1 convergence still hold on [0, 1)^n via Doeblin minorization at the all-zero state in T - 1 steps.",
+    "actor": "Author",
+    "next": "Clarify in Section V (line 294) the intended access-probability domain for steady-state convergence—ruling out p_i = 1—and confirm whether p_i in (0, 1) matches the intended regime or whether the Proof agent should relax Lean's convergence/uniqueness guard from 0 < p_i < 1 to 0 <= p_i < 1. Also consider fixing the indexing typo {tx(t) : t >= 1} at line 280 to t >= 0.",
+    "analysis": {
+      "summary": "Lean verifies the state space, eligibility rule, deterministic transition map, row-stochasticity, and time-homogeneous Markov property for the full paper domain p_i in [0, 1]. However, steady-state convergence (C7) has a genuine boundary discrepancy: the manuscript omits the necessary upper guard p_i < 1 (convergence and uniqueness fail at p_i = 1), while Lean adds the stricter guard 0 < p_i < 1, also excluding the valid lower boundary p_i = 0.",
+      "cases": [
+        {
+          "case": "C1: Graph, slot duration, packet length, and access probabilities",
+          "paper": "Finite undirected conflict graph G = (V, E) with n = |V|, sigma = 1, T >= 1, and p_i in [0, 1].",
+          "lean": "Finite SimpleGraph V (irreflexive and symmetric), hT : 0 < T, and p : V -> Real with 0 <= p i <= 1 for all i.",
+          "why": "Exact formalization of the model parameters (unit time slots encode sigma = 1).",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2: State space and initial state",
+          "paper": "S(t) = (a_0(t), ..., a_{n-1}(t)) in {0, ..., T-1}^n for t >= 0 with initial random state S(0).",
+          "lean": "State V T := V -> Fin T, with measurable initial state S0 : Omega -> State V T.",
+          "why": "Fin T represents {0, ..., T - 1} exactly under 0 < T, and V -> Fin T is isomorphic to {0, ..., T - 1}^n.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: Eligibility rule",
+          "paper": "Node i is eligible in slot t iff a_i(t) = 0 and a_j(t) = 0 for all neighbors j of i.",
+          "lean": "eligible G s i := (s i).val = 0 and forall j, G.Adj i j -> (s j).val = 0.",
+          "why": "Identical predicate on state s and undirected adjacency G.Adj.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C4: Transmission vector process and indexing",
+          "paper": "Eq. (3) writes S(t+1) = f(S(t), tx(t)) for t >= 0, while line 280 writes {tx(t) : t >= 1} (and line 293 writes tx(1), tx(2), ...), i.i.d. across slots, independent of S(0), with coordinate-independent Bernoulli(p_j) entries (line 196).",
+          "lean": "tx : Nat -> Omega -> (V -> Bool) indexed from t = 0, mutually independent with S0 via iIndepFun (inputFamily S0 tx) mu, with (mu {tx t = v}).toReal = fullTxProb p v = prod_i (if v i then p i else 1 - p i).",
+          "why": "Lean resolves the manuscript's t >= 0 vs. t >= 1 indexing typo by indexing tx from t = 0 so S(1) = f(S(0), tx(0)) is well-defined, and encodes the coordinate-independence inherited from line 196 via fullTxProb.",
+          "kind": "chosen reading"
+        },
+        {
+          "case": "C5: Deterministic transition map f",
+          "paper": "S(t+1) = f(S(t), tx(t)), where S_i(t+1) = T - 1 if i is eligible and tx_i(t) = 1, and max{0, S_i(t) - 1} otherwise.",
+          "lean": "nextState G hT s tx i := if eligible G s i and tx i = true then <T - 1, ...> else <(s i).val - 1, ...>.",
+          "why": "In Lean's Nat arithmetic, (s i).val - 1 equals max(0, (s i).val - 1), matching Eq. (4) exactly.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C6: Markov property and transition kernel",
+          "paper": "By Lemma 1, {S(t)}_{t >= 0} forms a (time-homogeneous) Markov chain.",
+          "lean": "For all p_i in [0, 1], proves transProb G hT p is nonnegative with row sums 1, and every realization S = randomUpdate S0 tx (fun _ => nextState G hT) satisfies (mu ({S(n+1) = y} cap historyEvent S n x)).toReal = transProb G hT p (x_n) y * (mu (historyEvent S n x)).toReal.",
+          "why": "Dividing by (mu (historyEvent S n x)).toReal whenever positive yields the conditional time-homogeneous Markov property with kernel transProb; Lean additionally proves row-stochasticity and identifies the exact kernel formula over all p_i in [0, 1].",
+          "kind": "stronger"
+        },
+        {
+          "case": "C7 (interior 0 < p_i < 1): Steady-state convergence and uniqueness",
+          "paper": "As t -> infinity, the state distribution converges to the stationary distribution pi (asserted informally without proof at line 294).",
+          "lean": "Under forall i, 0 < p i and p i < 1, proves existence and uniqueness of a stationary distribution pi and l1 (total variation) convergence sum_s |iterDist P k mu0 s - pi s| -> 0 for every initial distribution mu0.",
+          "why": "On the interior (0, 1)^n, Lean supplies a full proof (via Doeblin contraction) establishing uniqueness and total-variation convergence from every initial distribution.",
+          "kind": "stronger"
+        },
+        {
+          "case": "C7 (upper boundary p_i = 1): Missing guard in manuscript",
+          "paper": "Line 294 claims convergence to stationary pi without excluding p_i = 1.",
+          "lean": "Requires p i < 1 for all i before asserting uniqueness and convergence.",
+          "why": "The paper's unguarded claim is false at p_i = 1: for a single node with T = 2 and p_0 = 1, states alternate deterministically 0 <-> 1 with period 2 so delta_0 P^k does not converge; for the 3-node path 0-1-2 with T = 2 and p_0 = p_1 = p_2 = 1, {(0,0,0),(1,1,1)} and {(0,0,1),(1,0,0)} are disjoint period-2 cycles, breaking both uniqueness and convergence.",
+          "kind": "added hypothesis"
+        },
+        {
+          "case": "C7 (lower boundary p_i = 0): Extra strict positivity restriction in Lean",
+          "paper": "Allows p_i = 0 within the global parameter box p_i in [0, 1].",
+          "lean": "Requires 0 < p i for all i in the uniqueness and convergence conjunct, omitting the case where some p_i = 0 while all p_j < 1.",
+          "why": "Whenever p_j in [0, 1) for all j (even if some or all p_i = 0), staying silent for T - 1 consecutive slots reaches the all-zero state 0 = (0,...,0) from every state s with probability >= (prod_j (1 - p_j))^{T-1} > 0, and 0 self-loops with probability prod_j (1 - p_j) > 0. Thus Doeblin minorization, uniqueness of pi, and l1 convergence still hold on [0, 1)^n, so Lean's strict 0 < p_i hypothesis is stronger than mathematically necessary.",
+          "kind": "restriction"
+        }
+      ],
+      "scope": "For all p_i in [0, 1], Lean establishes row-stochasticity of transProb and the exact time-homogeneous Markov property of {S(t)}. Existence/uniqueness of pi and total-variation convergence iterDist P k mu0 -> pi are proved only for 0 < p_i < 1: excluding p_i = 1 is mathematically essential (convergence and uniqueness genuinely fail there), while excluding p_i = 0 is a restriction in Lean that could be relaxed to p_i in [0, 1). Uses standard classical axioms and no noncomputable statement constants. Note on witness: witness_csmaMarkov uses genuinely non-degenerate graphs and interior probabilities (pathGraph3 and edgeGraph2 with T = 2, p = 1/2) for conjuncts 1, 2, 4, and 5, but uses a degenerate deterministic witness (T = 1 single-state space, p = (1, 0, 0), Omega = Unit, Measure.dirac (), n = 0) for the stochastic realization conjunct 3.",
+      "default_assessments": {
+        "29a173928e0f9adf99caf0f045a84d53be9dbc3f89917e653157d68884361323": {
+          "status": "justified",
+          "explanation": "IsProbabilityMeasure mu guarantees every event measure satisfies mu(A) <= 1 < top, so ENNReal.toReal is always applied to finite values and never triggers top.toReal = 0."
+        },
+        "a93cb41c091f81c4f6a7a6a360195ebef5848043f8d3883c25b4aef483aabb48": {
+          "status": "justified",
+          "explanation": "In PcsmaThroughput.nextState, T - 1 is guarded by hT : 0 < T (so T >= 1 and no underflow occurs), while (s i).val - 1 intentionally uses Nat truncated subtraction to formalize max(0, S_i(t) - 1) from Eq. (4)."
+        },
+        "2817a2af26253de10e0fdaa84209e9cb2bea79131d23c7ef33d5311f0efe5a8a": {
+          "status": "justified",
+          "explanation": "Proof obligation inside nextState establishing T - 1 < T via Nat.sub_lt hT Nat.one_pos; guarded by hT : 0 < T."
+        },
+        "72e5033337b982acc4ee82e1f30fe7ac3b542a30dd9e7017e531ea938bca0bf0": {
+          "status": "justified",
+          "explanation": "Proof obligation inside nextState establishing (s i).val - 1 < T via Nat.sub_le and (s i).isLt; matches max(0, S_i(t) - 1) < T."
+        }
+      },
+      "advice": "Report a difference to the author. The paper must add an upper guard p_i < 1 for steady-state convergence at line 294 (since p_i = 1 produces periodic and/or reducible chains that do not converge). Ask the author whether the intended domain is p_i in (0, 1) (matching Lean as-is) or p_i in [0, 1) (in which case the proof agent should relax 0 < p_i < 1 to 0 <= p_i < 1). Also note the minor line 280 indexing typo (t >= 1 vs. t >= 0) and that witness_csmaMarkov's third conjunct uses a degenerate T = 1 Dirac space.",
+      "suggested_feedback": "At line 294, steady-state convergence to a unique stationary distribution fails when p_i = 1 (for example, T = 2 with p_0 = 1 is periodic with period 2). Please specify the intended domain (p_i in (0, 1), or p_i in [0, 1) if silent nodes with p_i = 0 should be included so Lean can relax its 0 < p_i guard), and fix {tx(t) : t >= 1} at line 280 to t >= 0."
+    }
+  },
+  "thm:stat_dist": {
+    "bindings": {
+      "paper": "35701bc65d14771e6318b3c2337a33154bbcdd5ff060c0fb5272c50cddbc29cb",
+      "statement": "4183f451c8dea18830090db403a73c3bddd5c12485d6e2adcc93e01e49edd8f1",
+      "expected": "PcsmaThroughput.theorem1_stmt",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60"
+    },
+    "paper_reading": "For T = 2 (with sigma = 1, finite undirected conflict graph G = (V, E), and p_1, ..., p_n in [0, 1]), Theorem 1 states that the stationary distribution pi on {0, 1}^n is given by Eq. (5): pi_{(s_1, ..., s_n)} = (prod_{i in G_1} p_i * prod_{i in G_2} (1 - p_i)) / Z, where G_1 = {i : s_i = 1}, G_2 = {i : s_i = 0 and s_j = 1 for some neighbor j of i} (printed at line 307 with the typo 'for some neighbour of j', corrected in the proof at lines 318 and 320), and Z is the implicit normalizing constant. The proof checks detailed balance pi_{s^1} p_{s^1, s^2} = pi_{s^2} p_{s^2, s^1} across three exhaustive cases, leaving Z > 0, normalization, and any uniqueness guard on p_i implicit.",
+    "lean_reading": "For any finite simple graph G on vertex type V and access probabilities p : V -> Real with 0 <= p i <= 1 for all i, define setG1 s = {i | (s i).val = 1}, setG2 G s = {i | (s i).val = 0 and exists j, G.Adj i j and (s j).val = 1}, weightT2 G p s = (prod_{i in setG1 s} p i) * (prod_{i in setG2 G s} (1 - p i)), normZ G p = sum_{s : State V 2} weightT2 G p s, and piT2 G p s = weightT2 G p s / normZ G p. Then theorem1_stmt proves for all p_i in [0, 1]: (1) 0 < normZ G p, (2) IsProbDist (piT2 G p), (3) SatisfiesDetailedBalance (transProb G (0 < 2) p) (piT2 G p), (4) IsStationary (transProb G (0 < 2) p) (piT2 G p), and (5) under the additional hypothesis (forall i, 0 < p i and p i < 1), every stationary distribution mu of transProb G (0 < 2) p equals piT2 G p.",
+    "paper_refs": "manuscript/tex/new_main.tex:296-352 (Theorem 1 statement 296-308, Eq. (5) at 299, G_1 at 303, G_2 typo at 307; detailed-balance proof 309-351); inherited model lines 196, 254, 268-294",
+    "lean_refs": "Statements/Theorem1.lean:5-44 (setG1, setG2, weightT2, normZ, piT2, theorem1_stmt); Statements/Model.lean:5-99 (State, eligible, nextState, fullTxProb, transProb, IsProbDist, stepDist, IsStationary, SatisfiesDetailedBalance); Examples/Witnesses.lean:270-279 (witness_theorem1)",
+    "result": "difference",
+    "issue": "Three discrepancies between Theorem 1 as printed and PcsmaThroughput.theorem1_stmt: (1) Statement line 297 calls Eq. (5) 'the stationary distribution' without a uniqueness guard, which fails when p_i = 1 (e.g., for two non-adjacent nodes with p_1 = p_2 = 1, any convex combination of (1/2)(delta_{00} + delta_{11}) and (1/2)(delta_{01} + delta_{10}) is stationary; on the 3-node path 0-1-2 with p = (1,1,1), both (1/2)(delta_{000} + delta_{111}) = piT2 and (1/2)(delta_{001} + delta_{100}) are stationary). (2) Lean's uniqueness conjunct requires 0 < p_i < 1 for all i, which also excludes the valid lower boundary p_i = 0 (uniqueness still holds for all p_i in [0, 1)). (3) Line 307 prints G_2 with the typo 's_j = 1 for some neighbour of j' instead of 'for some neighbor j of i' (Lean formalizes the intended definition from lines 318, 320). Note that Z > 0, IsProbDist, detailed balance, and stationarity of piT2 are all proved in Lean for the entire closed box p_i in [0, 1].",
+    "actor": "Author",
+    "next": "Fix the G_2 typo at line 307 ('for some neighbor j of i'), define Z explicitly, and state the intended uniqueness domain for Theorem 1 (either p_i in (0, 1), matching Lean as-is, or p_i in [0, 1), in which case the Proof agent should relax Lean's uniqueness guard from 0 < p_i < 1 to 0 <= p_i < 1).",
+    "analysis": {
+      "summary": "For all p_i in [0, 1], Lean proves Z > 0, validity as a probability distribution, detailed balance, and stationarity of Eq. (5) (piT2). The differences concern (a) uniqueness ('the stationary distribution' fails at p_i = 1 while Lean guards uniqueness by 0 < p_i < 1, also excluding the valid p_i = 0 boundary) and (b) the line 307 typo in the definition of G_2.",
+      "cases": [
+        {
+          "case": "C1: Graph, T = 2, and parameter box",
+          "paper": "Finite undirected conflict graph G = (V, E), T = 2 (sigma = 1), p_i in [0, 1] for i in {1, ..., n}, and the T = 2 Markov chain on {0, 1}^n.",
+          "lean": "Finite SimpleGraph V, State V 2 = (V -> Fin 2), p : V -> Real with 0 <= p i <= 1, and transProb G (by decide : 0 < 2) p.",
+          "why": "Exact formalization of the T = 2 conflict-graph model (arbitrary finite vertex type V is equivalent to {1, ..., n}).",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2: Index sets G_1 and G_2",
+          "paper": "G_1 = {i : s_i = 1}; line 307 prints G_2 = {i : s_i = 0, and s_j = 1 for some neighbour of j}, while proof lines 318 and 320 read 's_j = 1 for a neighbor j' (of i).",
+          "lean": "setG1 s = {i | (s i).val = 1}; setG2 G s = {i | (s i).val = 0 and exists j, G.Adj i j and (s j).val = 1}.",
+          "why": "Lean adopts the mathematically intended definition matching proof lines 318 and 320 and Section V's worked example, correcting the literal wording typo at line 307.",
+          "kind": "chosen reading"
+        },
+        {
+          "case": "C3: Positive normalizing constant Z and valid probability distribution",
+          "paper": "Eq. (5) divides by an undefined normalizing constant Z, leaving Z > 0 and sum_s pi_s = 1 implicit.",
+          "lean": "Defines normZ G p = sum_s weightT2 G p s and piT2 G p s = weightT2 G p s / normZ G p, proving 0 < normZ G p and IsProbDist (piT2 G p) for all p_i in [0, 1].",
+          "why": "Because s = (0, ..., 0) has setG1 = setG2 = empty and weight 1 (with all other weights >= 0), normZ G p >= 1 > 0 identically on [0, 1]^n, making piT2 a well-defined probability distribution.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C4: Detailed balance",
+          "paper": "Proof (lines 309-351) checks pi_{s^1} p_{s^1, s^2} = pi_{s^2} p_{s^2, s^1} for all s^1, s^2 in {0, 1}^n via Cases 1-3.",
+          "lean": "Exports SatisfiesDetailedBalance (transProb G (0 < 2) p) (piT2 G p) as a theorem-level conclusion for all p_i in [0, 1].",
+          "why": "Proves the exact detailed-balance identity across the full closed box [0, 1]^n and promotes it from an internal proof step to an explicit theorem conclusion.",
+          "kind": "stronger"
+        },
+        {
+          "case": "C5 (stationarity on [0, 1]^n): piT2 is a stationary distribution",
+          "paper": "Eq. (5) defines a stationary distribution pi P = pi.",
+          "lean": "Proves IsStationary (transProb G (0 < 2) p) (piT2 G p) for all p_i in [0, 1].",
+          "why": "Follows from detailed balance and row-stochasticity without needing any interior restriction on p_i.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C5 (uniqueness at p_i = 1 boundary): Missing guard in manuscript",
+          "paper": "Line 297 states 'the stationary distribution pi is given by (5)' with no upper guard p_i < 1.",
+          "lean": "Guards uniqueness by forall i, 0 < p i and p i < 1.",
+          "why": "Uniqueness genuinely fails when p_i = 1: for two non-adjacent nodes with p_1 = p_2 = 1, {(0,0),(1,1)} and {(0,1),(1,0)} are disjoint closed classes giving infinitely many stationary distributions; on the 3-node path 0-1-2 with p = (1,1,1), piT2 = (1/2)(delta_{000} + delta_{111}) is stationary but (1/2)(delta_{001} + delta_{100}) is also stationary.",
+          "kind": "added hypothesis"
+        },
+        {
+          "case": "C5 (uniqueness at p_i = 0 boundary): Extra strict positivity restriction in Lean",
+          "paper": "Allows p_i = 0 in the global box p_i in [0, 1].",
+          "lean": "Requires 0 < p i in addition to p i < 1 for the uniqueness clause, omitting p_i = 0.",
+          "why": "When all p_j in [0, 1) (even with some p_i = 0), every state transitions to (0,...,0) in 1 step with probability >= prod_j (1 - p_j) > 0, so the chain still has a unique stationary distribution (equal to piT2). Lean's strict lower bound 0 < p_i is therefore narrower than necessary.",
+          "kind": "restriction"
+        }
+      ],
+      "scope": "All core product-form conclusions (normZ > 0, IsProbDist piT2, detailed balance, and stationarity piT2 P = piT2) are unconditionally proved for every finite simple graph and all p_i in [0, 1]. Uniqueness is proved for 0 < p_i < 1; excluding p_i = 1 is required mathematically, while excluding p_i = 0 could be relaxed to [0, 1)^n. Uses standard classical axioms. Noncomputable constant check: PcsmaThroughput.piT2 is marked noncomputable solely because Lean's real division (HDiv.hDiv on Real) is classically defined; mathematically piT2 is an explicit finite rational formula with normZ >= 1 > 0, so this does not conflict with the paper's 'explicit solution' wording. Witness check: witness_theorem1 is genuinely non-degenerate (edgeGraph2 on Fin 2, T = 2, p = (1/2, 1/2), explicit stationary distribution pi = (4/7, 1/7, 1/7, 1/7)).",
+      "default_assessments": {
+        "a93cb41c091f81c4f6a7a6a360195ebef5848043f8d3883c25b4aef483aabb48": {
+          "status": "justified",
+          "explanation": "In PcsmaThroughput.nextState, T = 2 > 0 guards T - 1 = 1 against underflow, and (s i).val - 1 intentionally uses Nat truncated subtraction to encode max(0, s_i - 1)."
+        },
+        "2817a2af26253de10e0fdaa84209e9cb2bea79131d23c7ef33d5311f0efe5a8a": {
+          "status": "justified",
+          "explanation": "Proof obligation in nextState showing T - 1 < T under hT : 0 < T (here T = 2)."
+        },
+        "72e5033337b982acc4ee82e1f30fe7ac3b542a30dd9e7017e531ea938bca0bf0": {
+          "status": "justified",
+          "explanation": "Proof obligation in nextState showing (s i).val - 1 < T via Nat.sub_le and (s i).isLt."
+        },
+        "91e8e8d63cdde98ea599949e655379fe3e4c8ade7c6cca7647fa0e3f0cb33823": {
+          "status": "justified",
+          "explanation": "Real division in PcsmaThroughput.piT2 divides weightT2 G p s by normZ G p; theorem1_stmt explicitly proves 0 < normZ G p (in fact normZ >= 1 via the all-zero state) for all p_i in [0, 1], so the default x / 0 = 0 is never invoked."
+        }
+      },
+      "advice": "Report a difference to the author. Confirm that Lean's corrected reading of G_2 (fixing line 307) matches the paper's intent, and ask the author to clarify the uniqueness condition in Theorem 1 (stationarity holds on [0, 1]^n, uniqueness fails at p_i = 1, and uniqueness holds on [0, 1)^n whereas Lean currently assumes 0 < p_i < 1).",
+      "suggested_feedback": "In Theorem 1, please fix the typo at line 307 ('for some neighbour of j' -> 'for some neighbor j of i'), define Z explicitly, and clarify the uniqueness hypothesis (Eq. (5) is a stationary distribution for all p_i in [0, 1], fails uniqueness at p_i = 1, and is unique on [0, 1)^n—let us know if you prefer uniqueness stated on (0, 1)^n as currently proved in Lean or extended to [0, 1)^n)."
+    }
+  },
+  "claim:throughput_eq17": {
+    "bindings": {
+      "paper": "76218ed04e7b01d095fb01ed29ebb00b038078f0c991fe849eb59b002e1c5e30",
+      "statement": "7ca7462cfb3cbf6cdf240ed91a7604f84b5a38b419ec20a9b21cbc890c3e5921",
+      "expected": "PcsmaThroughput.throughputEq17_stmt",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60"
+    },
+    "paper_reading": "For the CSMA Markov chain {S(t)} on {0, ..., T - 1}^n (with sigma = 1, T >= 1, p_i in [0, 1]) having stationary distribution pi, let S_i be the saturation throughput of node i, defined in Section III (line 198), Section IV (line 224), and Section V (line 354) as the asymptotic time-averaged rate / proportion of slots in which node i successfully transmits. Defining R_i(s) as the conditional probability that node i initiates a successful transmission when the system is in state s (printed somewhat loosely at line 354 as 'the steady-state probability of node i having a successful transmission given the system is currently in state s'), and noting each successful initiation occupies T consecutive slots, Eq. (17) asserts S_i = T * sum_s pi(s) * R_i(s) (implicitly assuming ergodicity/uniqueness of pi so time averages equal pi-expectations).",
+    "lean_reading": "For any finite simple graph G on V, T > 0, and p : V -> Real with 0 <= p i <= 1 for all i: (1) succProb G p s i (the sum of fullTxProb p tx over tx where succTx G s tx i holds, i.e., i is eligible with tx i = true and no neighbor j of i is eligible with tx j = true) equals p i * prod_{j in eligibleSet G s with G.Adj i j} (1 - p j) if eligible G s i, and 0 otherwise; and (2) for any stationary distribution pi of transProb G hT p: (2a) 0 <= throughputEq17 G p pi i <= 1 where throughputEq17 G p pi i = (T : Real) * sum_s pi s * succProb G p s i; and (2b) for any probability space (Omega, mu) and stationary trajectory S = randomUpdate S0 tx (fun _ => nextState G hT) with S0 ~ pi and i.i.d. tx t ~ fullTxProb p independent of S0, at every slot t >= T - 1 and node i, the T initiation events {succTx G (S (t - k)) (tx (t - k)) i} for k in Fin T are pairwise disjoint on every sample path, and the steady-state single-slot occupancy probability (mu {exists k : Fin T, succTx G (S (t - k)) (tx (t - k)) i}).toReal equals throughputEq17 G p pi i.",
+    "paper_refs": "manuscript/tex/new_main.tex:354-361 (Eq. (17) / eqMarkov at lines 358-361); inherited throughput definitions at lines 196-198, 224, 254, 268-294",
+    "lean_refs": "Statements/ThroughputEq17.lean:7-45 (throughputEq17_stmt); Statements/Model.lean:5-95 (State, eligible, eligibleSet, nextState, fullTxProb, transProb, succTx, succProb, throughputEq17, IsProbDist, stepDist, IsStationary); Statements/Lemma1.lean:7-28 (inputType, inputFamily, randomUpdate); Examples/Witnesses.lean:281-341 (witness_throughputEq17)",
+    "result": "difference",
+    "issue": "Lean does not prove the paper's asymptotic time-averaged throughput convergence (ergodic Birkhoff limit or non-stationary Cesaro expected time average from an arbitrary initial state S(0)). Instead, throughputEq17_stmt adds the stationary-initialization hypothesis S(0) ~ pi and proves only that for any fixed slot t >= T - 1, the steady-state single-slot ensemble occupancy probability P_pi(exists k < T, succTx at t - k) equals T * sum_s pi(s) R_i(s). In addition, the paper's time-average claim lacks an ergodicity/uniqueness guard (e.g., p_i < 1): on the 3-node path 0-1-2 with T = 2 and p_0 = p_1 = p_2 = 1, starting at (0,0,0) yields long-term throughput (0, 0, 0) while starting at (0,0,1) yields (1, 0, 1).",
+    "actor": "Proof agent",
+    "next": "Extend throughputEq17_stmt to prove asymptotic time-average convergence from an arbitrary initial distribution mu0 under an explicit ergodicity guard (at minimum Cesaro expected slot-occupancy convergence lim_{N -> infinity} (1/N) sum_{t=0}^{N-1} P_{mu0}(slot t occupied by i) = T * sum_s pi(s) R_i(s) using csmaMarkov_stmt, or almost-sure Birkhoff ergodic convergence for finite Markov chains)—or obtain explicit author confirmation that the stationary single-slot occupancy probability (S0 ~ pi) is the intended theorem and document the p_i < 1 ergodicity guard in the manuscript.",
+    "analysis": {
+      "summary": "Lean proves the closed-form product formula for R_i(s), pairwise disjointness of the T initiation windows covering slot t, exact equality of the stationary single-slot occupancy probability at t >= T - 1 with T * sum_s pi(s) R_i(s), and the normalization bounds 0 <= S_i <= 1 for all p_i in [0, 1] and any stationary pi. However, because Lean assumes stationary initialization S(0) ~ pi and omits any ergodic/time-average limit from arbitrary initial states, it leaves unproven the paper's stated definition of S_i as an asymptotic long-term time average (lines 198, 224, 354).",
+      "cases": [
+        {
+          "case": "C1: Model hypotheses and stationary distribution",
+          "paper": "CSMA Markov chain {S(t)} on {0, ..., T - 1}^n (T >= 1, sigma = 1, p_i in [0, 1]) with stationary distribution pi (and implicit ergodicity/uniqueness for time averages).",
+          "lean": "Finite SimpleGraph V, hT : 0 < T, 0 <= p i <= 1 for all i, and any stationary distribution pi satisfying IsStationary (transProb G hT p) pi.",
+          "why": "Lean's stationary-trajectory identities hold for every p_i in [0, 1] and every stationary pi (without needing p_i < 1), whereas equating time averages from arbitrary initial states with a single stationary distribution pi requires an unstated uniqueness/ergodicity guard such as p_i < 1.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2: Throughput definition (long-term time average vs. stationary initialization)",
+          "paper": "Defines S_i as the asymptotic time-averaged proportion of slots in which node i successfully transmits (lines 198, 224, 354), starting from an arbitrary initial state.",
+          "lean": "Assumes the trajectory starts at stationarity: forall s, (mu {omega | S0 omega = s}).toReal = pi s, and evaluates the ensemble probability at a single slot t >= T - 1.",
+          "why": "Restricting to stationary initializations S(0) ~ pi avoids proving convergence from arbitrary initial states S(0) and introduces an extra hypothesis not stated in the paper.",
+          "kind": "added hypothesis"
+        },
+        {
+          "case": "C3: Conditional success initiation probability R_i(s)",
+          "paper": "Line 354 calls R_i(s) 'the steady-state probability of node i having a successful transmission given the system is currently in state s', meaning the one-step initiation probability p_i * prod_{j in N(i) cap X(s)} (1 - p_j) when i in X(s), and 0 otherwise.",
+          "lean": "Defines succProb G p s i = sum_{tx} (if succTx G s tx i then fullTxProb p tx else 0) and proves succProb G p s i = if eligible G s i then p i * prod_{j in (eligibleSet G s).filter (G.Adj i)} (1 - p j) else 0.",
+          "why": "Clarifies the manuscript's slightly loose phrasing ('having' vs. 'initiating') to match the factor-T argument and Eq. (18), and explicitly proves the closed-form product formula.",
+          "kind": "chosen reading"
+        },
+        {
+          "case": "C4 (stationary single-slot occupancy & bounds): Exact Eq. (17) under S(0) ~ pi",
+          "paper": "Asserts S_i = T * sum_s pi(s) * R_i(s) because each successful initiation occupies T consecutive non-overlapping slots.",
+          "lean": "For any stationary trajectory (S0 ~ pi) and any t >= T - 1, proves (i) pairwise disjointness of the T initiation events {succTx at t - k} (k in Fin T), (ii) (mu {exists k < T, succTx at t - k}).toReal = throughputEq17 G p pi i = T * sum_s pi(s) R_i(s), and (iii) 0 <= throughputEq17 G p pi i <= 1.",
+          "why": "Formalizes the exact non-overlapping T-slot decomposition, proves the stationary occupancy identity at every t >= T - 1, and adds the explicit normalization bounds 0 <= S_i <= 1.",
+          "kind": "stronger"
+        },
+        {
+          "case": "C4 (asymptotic time-average / ergodic limit): Missing ergodic convergence conclusion",
+          "paper": "Equates T * sum_s pi(s) * R_i(s) with the long-term time-averaged successful transmission rate lim_{N -> infinity} (1/N) sum_{t=0}^{N-1} 1_{occ(t, i)} (lines 198, 224, 354).",
+          "lean": "Does not state or prove either almost-sure Birkhoff time-average convergence or non-stationary Cesaro expected time-average convergence lim_{N -> infinity} (1/N) sum_{t=0}^{N-1} P_{mu0}(occ(t, i)) = T * sum_s pi(s) R_i(s) from an arbitrary initial distribution mu0.",
+          "why": "Single-slot stationary occupancy probability under S(0) ~ pi is strictly weaker than asymptotic time-average convergence from arbitrary initial states. Moreover, without an ergodicity guard such as p_i < 1, the time average actually depends on S(0): on the 3-node path 0-1-2 with T = 2 and p = (1, 1, 1), starting at (0,0,0) gives time-average throughput (0, 0, 0) whereas starting at (0,0,1) gives (1, 0, 1).",
+          "kind": "weaker conclusion"
+        }
+      ],
+      "scope": "For every finite simple graph, T >= 1, p_i in [0, 1], and stationary distribution pi, Lean establishes the closed-form R_i(s) product, normalization 0 <= S_i <= 1, pairwise disjointness of T-slot initiation windows, and equality of the stationary single-slot occupancy probability (at t >= T - 1, assuming S(0) ~ pi) with T * sum_s pi(s) R_i(s). It does NOT prove pathwise almost-sure or non-stationary Cesaro time-average convergence from arbitrary initial states. Uses standard classical axioms and no noncomputable statement constants. Note on witness: witness_throughputEq17 is non-degenerate only for conjunct 1 (pathGraph3, T = 2, p = (1/2, 1/2, 1/2)); conjuncts 2 and 3 use a degenerate witness with T = 1 (singleton state space where Fin 1 has only k = 0, making the pairwise-disjointness conclusion k_1 = k_2 vacuous), p = (1, 0, 0), Omega = Unit, Measure.dirac (), and t = 0.",
+      "default_assessments": {
+        "a93cb41c091f81c4f6a7a6a360195ebef5848043f8d3883c25b4aef483aabb48": {
+          "status": "justified",
+          "explanation": "In PcsmaThroughput.nextState, T - 1 is guarded by hT : 0 < T and (s i).val - 1 intentionally uses Nat truncated subtraction to formalize max(0, S_i(t) - 1)."
+        },
+        "2817a2af26253de10e0fdaa84209e9cb2bea79131d23c7ef33d5311f0efe5a8a": {
+          "status": "justified",
+          "explanation": "Proof obligation in nextState showing T - 1 < T from hT : 0 < T."
+        },
+        "72e5033337b982acc4ee82e1f30fe7ac3b542a30dd9e7017e531ea938bca0bf0": {
+          "status": "justified",
+          "explanation": "Proof obligation in nextState showing (s i).val - 1 < T from Nat.sub_le and (s i).isLt."
+        },
+        "760c56bdf1abecde5d60856ff352afe04b5d2787ee259eb2cd83fdf18588be43": {
+          "status": "justified",
+          "explanation": "IsProbabilityMeasure mu bounds every event measure by 1 < top, so ENNReal.toReal in throughputEq17_stmt never encounters top."
+        },
+        "093caa7c1e410483cc2333def70308a55f37d1f6888d686db9a7e2c2d42b0f6d": {
+          "status": "justified",
+          "explanation": "In throughputEq17_stmt, T - 1 is guarded by hT : 0 < T (so T >= 1), and t - k.val for k : Fin T (so k.val <= T - 1) is guarded by the explicit hypothesis T - 1 <= t; neither Nat subtraction ever underflows."
+        }
+      },
+      "advice": "Report a difference. Lean proves the stationary single-slot occupancy probability identity under S(0) ~ pi, which matches the heuristic derivation at lines 354-361, but omits the ergodic / time-average convergence theorem required by the manuscript's definition of S_i as an asymptotic time-averaged rate (lines 198, 224, 354). The proof agent should add a time-average convergence result (under p_i < 1, e.g., Cesaro expected occupancy convergence from arbitrary mu0 via csmaMarkov_stmt, and ideally almost-sure ergodic convergence) and upgrade witness_throughputEq17's conjuncts 2-3 to T >= 2; the author should also note the p_i < 1 ergodicity guard in the manuscript (or confirm if stationary ensemble occupancy suffices).",
+      "suggested_feedback": "Eq. (17) is currently proved in Lean only for the steady-state single-slot occupancy probability of a chain initialized in a stationary distribution S(0) ~ pi, rather than for the asymptotic long-term time average from an arbitrary initial state (as defined at lines 198, 224, and 354). Please either prove asymptotic time-average convergence under an explicit ergodicity guard (e.g., p_i < 1) and upgrade the T = 1 Dirac witness in witness_throughputEq17, or confirm with the author whether the stationary single-slot probability interpretation is intended."
+    }
+  },
+  "claim:alg1_general_t": {
+    "bindings": {
+      "paper": "b37e7a2cae81305f78e3f30cbf7a6910e2762518af2b4fe45459434cbe9afc52",
+      "statement": "8b6b18ebf663d84f778e8cb67e1f049cecedea81ae23dbd5b11773e08b56a32b",
+      "expected": "PcsmaThroughput.algorithm1_stmt",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60"
+    },
+    "paper_reading": "Algorithm 1 (Throughput Calculation (G, p, T), lines 363-416) specifies a finite-state procedure for general T >= 1 (with sigma = 1): given conflict graph G = (V, E), probabilities p = (p_1, ..., p_n) in [0, 1]^n, and packet length T, it enumerates States = {0, ..., T - 1}^n and txDecisions = {0, 1}^n. For each state s_t, it finds the eligible node set X(s_t) and loops over valid transmission vectors tx (tx_i = 1 => i in X(s_t)), computing s_{t+1} by Eq. (4) and event weight succP = prod_{i in X(s_t)} p_i^{tx_i} (1 - p_i)^{1 - tx_i}, then accumulating transMat[s_t, s_{t+1}] += succP (line 394). However, the printed pseudocode contains two substantive bugs: (1) lines 395-399 accumulate succMat[s_t, i] += succP whenever tx_i = 1 WITHOUT checking that no neighbor j in N(i) has tx_j = 1, thus counting collisions as successes; and (2) lines 406-411 accumulate throughput[i] += succMat[s, i] * pi[s] WITHOUT initializing throughput to 0 and WITHOUT multiplying by T (contradicting Eq. (17), S_i = T * sum_s pi(s) R_i(s)). Line 404 also invokes an unspecified solver pi <- solve(transMat) without discussing uniqueness (which requires p_i < 1) or transient states for T >= 3.",
+    "lean_reading": "For any finite simple graph G on V, T > 0, arbitrary real vector p : V -> Real, and arbitrary real state-function pi : State V T -> Real, algorithm1_stmt proves three exact identities: (1) alg1TransMat G hT p s s' = transProb G hT p s s' for all states s, s' (where alg1TransMat sums eligibleTxProb G p s tx over validTx G s tx with nextState G hT s tx = s'); (2) alg1SuccMatCorrected G p s i = succProb G p s i for all s, i (where alg1SuccMatCorrected sums eligibleTxProb over valid tx satisfying tx i = true AND forall j, G.Adj i j -> tx j = false); and (3) alg1ThroughputCorrected G p pi i = throughputEq17 G p pi i for all i (where alg1ThroughputCorrected multiplies sum_s alg1SuccMatCorrected G p s i * pi s by (T : Real)). Lean does NOT formalize the stationary-distribution linear solver pi <- solve(transMat) from line 404, instead parameterizing over an arbitrary externally given vector pi.",
+    "paper_refs": "manuscript/tex/new_main.tex:363-416 (prose explanation line 363; Algorithm 1 pseudocode lines 365-416; bugs at lines 396 and 408; solver call at line 404); inherited lines 196-198, 254, 268-294, 354-361",
+    "lean_refs": "Statements/Algorithm1.lean:5-37 (alg1TransMat, alg1SuccMatCorrected, alg1ThroughputCorrected, algorithm1_stmt); Statements/Model.lean:5-78 (State, eligible, eligibleSet, validTx, nextState, fullTxProb, eligibleTxProb, transProb, succTx, succProb, throughputEq17); Examples/Witnesses.lean:343-359 (witness_algorithm1)",
+    "result": "difference",
+    "issue": "Three substantive discrepancies: (1) Genuine bug in printed Algorithm 1 (line 396): 'if tx_i = 1' omits the neighbor-silence collision guard (forall j in N(i), tx_j = 0), so literal succMat[s_t, i] counts collisions as successes (e.g., on the 2-node edge K_2 with T = 2 and p_0 = p_1 = 1/2, literal line 396 yields succMat[(0,0), 0] = 1/2 instead of R_0(0,0) = 1/4). Lean formalizes the corrected definition alg1SuccMatCorrected. (2) Genuine bug in printed Algorithm 1 (line 408): 'throughput[i] <- throughput[i] + succMat[s, i] * pi[s]' omits the packet-length multiplier T from Eq. (17) (and omits zero-initialization of throughput), outputting S_i / T instead of S_i for every T >= 2 (e.g., on K_2 with T = 2, p_0 = p_1 = 1/2, even with succMat fixed it outputs 1/7 instead of 2/7). Lean formalizes the corrected definition alg1ThroughputCorrected with factor T. (3) Omitted solver step in Lean (C5, line 404): Algorithm 1 claims an end-to-end procedure computing pi <- solve(transMat), whereas Lean omits any linear-system solver and simply quantifies over an arbitrary real vector pi : State V T -> Real.",
+    "actor": "Author",
+    "next": "Correct Algorithm 1 in the manuscript: (a) at line 396 add the neighbor-silence guard 'if tx_i = 1 and tx_j = 0 for all j in N(i)'; (b) initialize throughput <- 0 and multiply by T at lines 406-411 (matching Eq. (17)); and (c) specify the stationary-distribution solve condition pi * transMat = pi, sum_s pi[s] = 1 (with uniqueness guard p_i < 1). Separately, decide whether the Proof agent should also formalize a constructive linear-system solver for line 404 or keep Algorithm 1 factored into matrix construction (verified here) plus stationary-distribution existence/uniqueness (verified in claim:csma_markov).",
+    "analysis": {
+      "summary": "Algorithm 1's transition-matrix construction (lines 375-394) is verified verbatim: alg1TransMat equals transProb for all T >= 1. However, there are two genuine bugs in the printed pseudocode (missing neighbor-silence guard in succMat at line 396; missing factor T and missing initialization in throughput at lines 406-411), which Lean corrects via alg1SuccMatCorrected and alg1ThroughputCorrected, AND a formalization gap in C5 because Lean omits the stationary-distribution solver pi <- solve(transMat) from line 404 and parameterizes over an arbitrary vector pi.",
+      "cases": [
+        {
+          "case": "C1: Inputs and preconditions",
+          "paper": "Conflict graph G = (V, E), access probabilities p = (p_1, ..., p_n) in [0, 1]^n, packet duration T >= 1 (sigma = 1).",
+          "lean": "Finite SimpleGraph V, hT : 0 < T, and arbitrary real vector p : V -> Real (no [0, 1] restriction needed for the algebraic identities).",
+          "why": "Lean's matrix and aggregation identities hold for all real p : V -> Real, strictly encompassing p in [0, 1]^n.",
+          "kind": "stronger"
+        },
+        {
+          "case": "C2: State and transmission-decision spaces",
+          "paper": "States = {X in N^n | 0 <= x_i < T for all i} (size T^n) and txDecisions = {0, 1}^n.",
+          "lean": "State V T := V -> Fin T (cardinality T^|V|) and V -> Bool (cardinality 2^|V|).",
+          "why": "Exact finite-set encodings of the algorithm's enumeration domains.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: Eligibility set X(s_t) and valid transmission vectors",
+          "paper": "X(s_t) = {i : s_i(t) = 0 and forall j in N(i), s_j(t) = 0}; tx is valid for s_t iff tx_i = 1 implies i in X(s_t).",
+          "lean": "eligibleSet G s := Finset.univ.filter (eligible G s) and validTx G s tx := forall i, tx i = true -> eligible G s i.",
+          "why": "Exact match to the eligibility and validity predicates in lines 363 and 375-378.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C4: Transition matrix construction (lines 379-394)",
+          "paper": "For each valid tx at s_t, updates s_{t+1} via Eq. (4), computes succP = prod_{i in X(s_t)} p_i^{tx_i} (1 - p_i)^{1 - tx_i}, and accumulates transMat[s_t, s_{t+1}] += succP.",
+          "lean": "Proves forall s s', alg1TransMat G hT p s s' = transProb G hT p s s', where alg1TransMat sums eligibleTxProb over validTx with nextState G hT s tx = s'.",
+          "why": "Verifies that summing eligibleTxProb over valid tx exactly reproduces the full Bernoulli sum transProb (because ineligible coordinates sum out via p_j + (1 - p_j) = 1).",
+          "kind": "agrees"
+        },
+        {
+          "case": "C5: Stationary distribution solver pi <- solve(transMat) (line 404)",
+          "paper": "Algorithm 1 computes pi <- solve(transMat) as part of the end-to-end procedure (implicitly solving pi * transMat = pi, sum_s pi[s] = 1, without specifying the solver algorithm or the p_i < 1 uniqueness guard).",
+          "lean": "Does NOT formalize any linear-system solver or prove computability of pi; algorithm1_stmt takes an arbitrary real vector pi : State V T -> Real as an external parameter.",
+          "why": "Omitting the solve(transMat) step leaves the algorithmic stationary-distribution computation unproven inside algorithm1_stmt (existence and uniqueness of pi for 0 < p_i < 1 are proved non-constructively via Doeblin contraction in claim:csma_markov, not by an explicit linear-system solver).",
+          "kind": "weaker conclusion"
+        },
+        {
+          "case": "C6a: Printed pseudocode bug at line 396 (missing neighbor-silence guard in succMat)",
+          "paper": "Printed lines 395-399 check only 'if tx_i = 1' before adding succP to succMat[s_t, i], omitting 'and forall j in N(i), tx_j = 0'. On the 2-node edge K_2 with T = 2, p_0 = p_1 = 1/2, at s = (0,0) this sums tx in {(1,0), (1,1)} giving 1/4 + 1/4 = 1/2 instead of R_0(0,0) = 1/4.",
+          "lean": "Defines alg1SuccMatCorrected with the added guard (forall j, G.Adj i j -> tx j = false) and proves alg1SuccMatCorrected G p s i = succProb G p s i.",
+          "why": "Lean formalizes the mathematically intended collision-free accumulation matching line 197, Eq. (17), and the 3-node example (lines 531-534), rather than the buggy literal pseudocode at line 396.",
+          "kind": "chosen reading"
+        },
+        {
+          "case": "C6b: Printed pseudocode bug at line 408 (missing factor T and initialization in throughput)",
+          "paper": "Printed lines 406-411 compute throughput[i] += succMat[s, i] * pi[s] without initializing throughput to 0 and without multiplying by T, yielding S_i / T instead of S_i = T * sum_s pi(s) R_i(s) whenever T >= 2 (e.g., on K_2 with T = 2, p_0 = p_1 = 1/2 and pi(0,0) = 4/7, even with corrected succMat it returns 1/7 instead of 2/7).",
+          "lean": "Defines alg1ThroughputCorrected G p pi i = (T : Real) * sum_s alg1SuccMatCorrected G p s i * pi s and proves alg1ThroughputCorrected G p pi i = throughputEq17 G p pi i.",
+          "why": "Lean restores the Eq. (17) multiplier T (and sums from 0), matching the paper's intended throughput definition rather than the buggy literal pseudocode at line 408.",
+          "kind": "chosen reading"
+        }
+      ],
+      "scope": "Verifies exact equivalence of Algorithm 1's transition-matrix builder with transProb for arbitrary finite graphs, T >= 1, and real p, and verifies that the two corrected downstream accumulations (adding the neighbor-silence check at line 396 and the factor T at line 408) match succProb and throughputEq17 for any supplied vector pi. Does NOT verify literal printed lines 396 or 408 (which are mathematically incorrect) and does NOT formalize the linear-system solver solve(transMat) at line 404. Uses standard classical axioms and no noncomputable statement constants (note however that arithmetic is over Real rather than executable Rationals/Floats, and solve(transMat) is absent). Witness check: witness_algorithm1 is genuinely non-degenerate (pathGraph3 on Fin 3, T = 2, p = (1/2, 1/2, 1/2), pi = piT2, distinct states (0,0,0) and (0,0,1)).",
+      "default_assessments": {
+        "a93cb41c091f81c4f6a7a6a360195ebef5848043f8d3883c25b4aef483aabb48": {
+          "status": "justified",
+          "explanation": "In PcsmaThroughput.nextState, T - 1 is guarded by hT : 0 < T and (s i).val - 1 intentionally uses Nat truncated subtraction to formalize max(0, s_i(t) - 1) from line 383."
+        },
+        "2817a2af26253de10e0fdaa84209e9cb2bea79131d23c7ef33d5311f0efe5a8a": {
+          "status": "justified",
+          "explanation": "Proof obligation in nextState showing T - 1 < T from hT : 0 < T."
+        },
+        "72e5033337b982acc4ee82e1f30fe7ac3b542a30dd9e7017e531ea938bca0bf0": {
+          "status": "justified",
+          "explanation": "Proof obligation in nextState showing (s i).val - 1 < T via Nat.sub_le and (s i).isLt."
+        }
+      },
+      "advice": "Report a difference to the author and log manuscript edits for Algorithm 1. Both printed bugs (line 396 missing neighbor-silence collision check; line 408 missing factor T and missing zero-initialization of throughput) cause the printed pseudocode to compute wrong throughputs on any graph with an edge or any T >= 2. Also highlight C5 explicitly: Lean currently parameterizes over an arbitrary vector pi rather than formalizing a linear-system solver for line 404, so even after the manuscript fixes lines 396 and 408, the author and proof agent should agree on whether solve(transMat) should be formalized constructively or factored out via claim:csma_markov.",
+      "suggested_feedback": "Algorithm 1 contains two bugs in the printed pseudocode: (1) line 396 ('if tx_i = 1') must also require tx_j = 0 for all neighbors j of i so collisions are not counted in succMat; (2) lines 406-411 must initialize throughput to 0 and multiply the sum by T to match Eq. (17). In addition, line 404's solve(transMat) step is not formalized in Lean (which takes pi as a parameter) and needs a uniqueness guard such as p_i < 1."
+    }
+  },
+  "claim:example_3node_eq18": {
+    "bindings": {
+      "paper": "739a57f637fbce714f7ccc5c710a8d817382f1398d950d628a7f62b1f8687e9a",
+      "statement": "84c0db12af897ee48c3e85d77528d8bec725a1d59ba2e040d9898757cddb74d3",
+      "expected": "PcsmaThroughput.example3Node_stmt",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60"
+    },
+    "paper_reading": "For the 3-node non-complete conflict graph of Figure 1—uniquely determined by the printed transition matrix (lines 506-517) as the path 0 - 1 - 2 with edges {0, 1} and {1, 2}—with T = 2, sigma = 1, p_0, p_1, p_2 in [0, 1], and q_i = 1 - p_i: (1) the 8 x 8 transition matrix on {0, 1}^3 is explicitly given at lines 505-518 (note line 493 has a minor 1-based tuple typo (a_1, a_2, a_3) whereas the matrix and equations use 0-based indices 0, 1, 2); (2) Theorem 1 yields denominator Z = 1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2 and stationary probabilities pi_{000} = 1/Z, pi_{001} = (q_1 p_2)/Z, pi_{100} = (p_0 q_1)/Z (lines 536-542); (3) Eq. (17) gives intermediate expressions S_0 = T(pi_{000}(p_0 q_1 q_2 + p_0 q_1 p_2) + pi_{001} p_0), S_1 = T(pi_{000} q_0 p_1 q_2), S_2 = T(pi_{000}(p_0 q_1 p_2 + q_0 q_1 p_2) + pi_{100} p_2) (lines 531-534); and (4) substituting T = 2 and pi_{000}, pi_{001}, pi_{100} yields the closed-form rational formulas in Eq. (18) (lines 547-552).",
+    "lean_reading": "On pathGraph3 : SimpleGraph (Fin 3) (edges 0-1 and 1-2) with T = 2, for all p_0, p_1, p_2 in [0, 1] (writing p = mkProb3 p_0 p_1 p_2, q_i = 1 - p_i, and Z = denom3 p_0 p_1 p_2 = 1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2), example3Node_stmt proves: (1) transProb pathGraph3 (0 < 2) p s s' = printedTransMat3 p_0 p_1 p_2 s s' for all 64 pairs (s, s') in State (Fin 3) 2 x State (Fin 3) 2; (2) normZ pathGraph3 p = Z; (3) piT2 pathGraph3 p (0,0,0) = 1 / Z, piT2 pathGraph3 p (0,0,1) = (q_1 * p_2) / Z, and piT2 pathGraph3 p (1,0,0) = (p_0 * q_1) / Z; and (4) throughputEq17 pathGraph3 p (piT2 pathGraph3 p) i for i = 0, 1, 2 equals term-for-term the three unsimplified closed-form rational expressions printed in Eq. (18).",
+    "paper_refs": "manuscript/tex/new_main.tex:484-552 (setup 484-493; 8 x 8 transition matrix 502-518; pi vector 522-526; intermediate throughput equations 529-534; pi_{000}, pi_{001}, pi_{100} at 536-542; Eq. (18) / eqn:3rates at 544-552); inherited lines 247, 254, 296-308, 358-361",
+    "lean_refs": "Statements/Example3Node.lean:5-81 (pathGraph3, instDecidableAdjPathGraph3, mkState3, mkProb3, denom3, printedTransMat3, example3Node_stmt); Statements/Theorem1.lean:5-28 (setG1, setG2, weightT2, normZ, piT2); Statements/Model.lean:5-78 (State, eligible, nextState, fullTxProb, transProb, succTx, succProb, throughputEq17); Examples/Witnesses.lean:361-366 (witness_example3Node)",
+    "result": "match",
+    "analysis": {
+      "summary": "PcsmaThroughput.example3Node_stmt faithfully formalizes and verifies every mathematical equation in the 3-node non-complete worked example over the full parameter cube p_0, p_1, p_2 in [0, 1]: all 64 entries of the printed 8 x 8 transition matrix, the normalization constant Z, the stationary entries pi_{000}, pi_{001}, pi_{100}, and all three Eq. (18) closed-form throughputs term-for-term.",
+      "cases": [
+        {
+          "case": "C1: 3-node path conflict graph, indexing, and parameters",
+          "paper": "3-node non-complete topology of Figure 1 (path 0 - 1 - 2, edges {0, 1} and {1, 2} inferred from Figure 1 and the matrix at lines 506-517), T = 2, sigma = 1, p_0, p_1, p_2 in [0, 1], q_i = 1 - p_i. Line 493 writes (a_1(t), a_2(t), a_3(t)) (1-indexed), whereas lines 506-551 use 0-based indices 0, 1, 2.",
+          "lean": "pathGraph3 : SimpleGraph (Fin 3) with edges {0, 1} and {1, 2}, T = 2, and 0 <= p_i <= 1 for i in {0, 1, 2}.",
+          "why": "Makes the Figure 1 edge set explicit and standardizes the line 493 indexing typo to 0-based Fin 3 matching lines 506-551.",
+          "kind": "chosen reading"
+        },
+        {
+          "case": "C2: Printed 8 x 8 transition matrix (lines 505-518)",
+          "paper": "Explicit 8 x 8 transition matrix on {0, 1}^3 ordered lexicographically from (0,0,0) to (1,1,1).",
+          "lean": "forall s s' : State (Fin 3) 2, transProb pathGraph3 (by decide : 0 < 2) p s s' = printedTransMat3 p_0 p_1 p_2 s s'.",
+          "why": "Every one of the 64 entries of printedTransMat3 matches the manuscript table at lines 506-517 identically and is proved equal to the general transition kernel transProb.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: Normalization constant Z and stationary probabilities pi_{000}, pi_{001}, pi_{100} (lines 536-542)",
+          "paper": "Z = 1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2, pi_{000} = 1 / Z, pi_{001} = (q_1 p_2) / Z, pi_{100} = (p_0 q_1) / Z.",
+          "lean": "Proves normZ pathGraph3 p = Z, piT2 pathGraph3 p (0,0,0) = 1 / Z, piT2 pathGraph3 p (0,0,1) = (q_1 * p_2) / Z, and piT2 pathGraph3 p (1,0,0) = (p_0 * q_1) / Z for all p_0, p_1, p_2 in [0, 1].",
+          "why": "Exact match to lines 538-540 across the entire closed cube [0, 1]^3 (note Z >= 1 > 0 everywhere on [0, 1]^3; stationarity of piT2 is established in thm:stat_dist).",
+          "kind": "agrees"
+        },
+        {
+          "case": "C4: Intermediate throughput expansion (lines 531-534)",
+          "paper": "S_0 = T(pi_{000}(p_0 q_1 q_2 + p_0 q_1 p_2) + pi_{001} p_0), S_1 = T(pi_{000} q_0 p_1 q_2), S_2 = T(pi_{000}(p_0 q_1 p_2 + q_0 q_1 p_2) + pi_{100} p_2).",
+          "lean": "Folds the intermediate substitution into the direct identities for throughputEq17 pathGraph3 p (piT2 pathGraph3 p) i (i = 0, 1, 2), retaining the exact unsimplified numerator terms from lines 531-534 at T = 2.",
+          "why": "Lines 531-534 are an intermediate algebraic step (valid only for the T = 2 eight-state model) leading directly to Eq. (18); proving throughputEq17 equals the unsimplified Eq. (18) numerators verifies the same algebraic expansion.",
+          "kind": "other form"
+        },
+        {
+          "case": "C5: Closed-form Eq. (18) throughputs S_0, S_1, S_2 (lines 547-552)",
+          "paper": "S_0 = 2 * ((p_0 q_1 q_2 + p_0 q_1 p_2 + q_1 p_0 p_2) / Z), S_1 = 2 * ((q_0 p_1 q_2) / Z), S_2 = 2 * ((p_0 q_1 p_2 + q_0 q_1 p_2 + p_0 q_1 p_2) / Z).",
+          "lean": "Proves throughputEq17 pathGraph3 p (piT2 pathGraph3 p) i equals the exact printed rational expression for i = 0, 1, 2 for all p_0, p_1, p_2 in [0, 1].",
+          "why": "Term-for-term algebraic match with Eq. (18) (lines 548-550) on all of [0, 1]^3. Note that interpreting these values as the unique long-term time-averaged throughputs inherits the p_i < 1 uniqueness/ergodicity guard from thm:stat_dist and claim:throughput_eq17 (at p_0 = p_1 = p_2 = 1, Eq. (18) gives (0, 0, 0) corresponding to the class {(0,0,0),(1,1,1)}, whereas starting at (0,0,1) gives (1, 0, 1)).",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Verifies all explicit matrix entries, Z, pi_{000}, pi_{001}, pi_{100}, and Eq. (18) rational throughput formulas for throughputEq17 evaluated at piT2 on the 3-node path 0-1-2 over the full cube [0, 1]^3. The operational interpretation as the unique long-term time-averaged throughput inherits the upstream boundary/ergodicity caveats of thm:stat_dist and claim:throughput_eq17 (specifically, at p = (1, 1, 1) the chain has two disjoint closed classes with different throughputs (0,0,0) and (1,0,1)). Uses standard classical axioms. Noncomputable constant check: PcsmaThroughput.piT2 is marked noncomputable solely due to Lean's classical real division (HDiv.hDiv on Real); the expressions themselves are explicit finite rational functions with Z >= 1 > 0, so there is no conflict with the paper's closed-form claim. Witness check: witness_example3Node is genuinely non-degenerate, instantiating asymmetric interior probabilities (p_0, p_1, p_2) = (1/2, 1/3, 1/4) and distinct states (0,0,0) and (1,0,1).",
+      "default_assessments": {
+        "ff9e5bdf330eeb358e6266fed1d91851ce8de56896494a5f3a653641c151ec9f": {
+          "status": "justified",
+          "explanation": "Every Real division in example3Node_stmt divides by Z = denom3 p_0 p_1 p_2 = 1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2. Under 0 <= p_i <= 1, every non-constant term is nonnegative so Z >= 1 > 0, and x / 0 = 0 is never triggered."
+        },
+        "a93cb41c091f81c4f6a7a6a360195ebef5848043f8d3883c25b4aef483aabb48": {
+          "status": "justified",
+          "explanation": "In PcsmaThroughput.nextState, T = 2 > 0 prevents underflow in T - 1 = 1, and (s i).val - 1 intentionally uses Nat truncated subtraction to formalize max(0, s_i - 1)."
+        },
+        "2817a2af26253de10e0fdaa84209e9cb2bea79131d23c7ef33d5311f0efe5a8a": {
+          "status": "justified",
+          "explanation": "Proof obligation in nextState showing T - 1 < T for T = 2 > 0."
+        },
+        "72e5033337b982acc4ee82e1f30fe7ac3b542a30dd9e7017e531ea938bca0bf0": {
+          "status": "justified",
+          "explanation": "Proof obligation in nextState showing (s i).val - 1 < T via Nat.sub_le and (s i).isLt."
+        },
+        "91e8e8d63cdde98ea599949e655379fe3e4c8ade7c6cca7647fa0e3f0cb33823": {
+          "status": "justified",
+          "explanation": "Real division in PcsmaThroughput.piT2 divides weightT2 by normZ pathGraph3 p, which example3Node_stmt proves equals Z = denom3 p_0 p_1 p_2 >= 1 > 0 for all p_i in [0, 1]."
+        }
+      },
+      "advice": "Recommend approval of the worked-example identities. All 64 transition-matrix entries, Z, pi_{000}, pi_{001}, pi_{100}, and Eq. (18) match the manuscript term-for-term on [0, 1]^3. Minor editorial cleanup in the manuscript: change (a_1(t), a_2(t), a_3(t)) at line 493 to 0-based (a_0(t), a_1(t), a_2(t)), remove the stray trailing period at line 540, and note that uniqueness of Eq. (18) as the long-term throughput requires p_i < 1 (inherited from Theorem 1 and Eq. (17)).",
+      "suggested_feedback": "The formalization of the 3-node worked example matches every matrix entry, stationary entry, and Eq. (18) formula verbatim; as minor manuscript edits, please change (a_1(t), a_2(t), a_3(t)) at line 493 to 0-based indexing and remove the stray period at line 540, and note the inherited p_i < 1 uniqueness guard."
+    }
+  }
+}

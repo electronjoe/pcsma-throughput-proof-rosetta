@@ -1,6 +1,24 @@
 {
   "version": 1,
   "edits": {
+    "csma-markov-line280-tx-index": {
+      "claim": "claim:csma_markov",
+      "edition": "arXiv:2503.09869v1",
+      "location": "Section V, Eq. (3) (new_main.tex L278-L280, L293)",
+      "original": "where \\(\\{ tx(t): t \\geq 1\\} \\) is a collection of i.i.d. \\( n \\)-dimensional binary random vectors, and \\( tx_j(t) \\) follows a Bernoulli distribution with parameter \\( p_j \\).",
+      "replacement": "where \\(\\{ tx(t): t \\geq 0\\} \\) is a collection of i.i.d. \\( n \\)-dimensional binary random vectors with independent coordinates \\( tx_j(t) \\sim \\mathrm{Bernoulli}(p_j) \\) (or equivalently \\( S(t+1) = f(S(t), tx(t+1)) \\) with \\( t \\geq 1 \\)).",
+      "reason": "Eq. (3) evaluates tx(t) at t = 0 for S(1) = f(S(0), tx(0)), while L280 and L293 index {tx(t) : t >= 1}; also makes coordinate independence across nodes (stated in Section III L196) explicit alongside i.i.d. across slots.",
+      "status": "Proposed"
+    },
+    "csma-markov-line294-p-lt-1-guard": {
+      "claim": "claim:csma_markov",
+      "edition": "arXiv:2503.09869v1",
+      "location": "Section V, steady-state convergence & Theorem 1 uniqueness (new_main.tex L294, L297)",
+      "original": "The Markov chain reaches a steady state as \\( t \\to \\infty \\), where the probability distribution over states converges to the stationary distribution \\(\\vec{\\pi}\\).",
+      "replacement": "When \\( p_i \\in [0, 1) \\) for all \\( i \\in V \\), the Markov chain reaches a unique steady state as \\( t \\to \\infty \\), where the probability distribution over states converges to the unique stationary distribution \\(\\vec{\\pi}\\).",
+      "reason": "At the upper boundary p_i = 1, steady-state convergence and uniqueness fail: for T = 2 and n = 1 with p_0 = 1 the chain alternates deterministically 0 <-> 1 (period 2), and for the 3-node path 0-1-2 with T = 2 and p = (1, 1, 1) the chain splits into two disjoint period-2 cycles {(0,0,0),(1,1,1)} and {(0,0,1),(1,0,0)} giving infinitely many stationary distributions and initial-state-dependent time averages.",
+      "status": "Proposed"
+    },
     "thm1-eq7-neighbor-typo": {
       "claim": "thm:stat_dist",
       "edition": "arXiv:2503.09869v1",
@@ -13,19 +31,19 @@
     "alg1-line396-neighbor-guard": {
       "claim": "claim:alg1_general_t",
       "edition": "arXiv:2503.09869v1",
-      "location": "Section V, Algorithm 1, succMat loop (new_main.tex L395-L399)",
-      "original": "\\If{ = 1$}\n    \\State $\\text{succMat}[s_t, i] \\gets \\text{succMat}[s_t, i] + \\rlap{$}$\n\\EndIf",
-      "replacement": "\\If{ = 1$ and  = 0$ for all  \\in N(i)$}\n    \\State $\\text{succMat}[s_t, i] \\gets \\text{succMat}[s_t, i] + \\rlap{$}$\n\\EndIf",
-      "reason": "Printed Algorithm 1 checks only tx_i = 1 when accumulating succMat[s_t, i], omitting the collision-free condition that no neighbor j in N(i) transmits simultaneously (Section III L197, Eq. (17), and Eq. (18)).",
+      "location": "Section V, Algorithm 1, succMat loop (new_main.tex L396-L398)",
+      "original": "\\If{$tx_i = 1$}\n    \\State $\\text{succMat}[s_t, i] \\gets \\text{succMat}[s_t, i] + \\rlap{$succP$}$\n\\EndIf",
+      "replacement": "\\If{$tx_i = 1$ and $tx_j = 0$ for all $j \\in N(i)$}\n    \\State $\\text{succMat}[s_t, i] \\gets \\text{succMat}[s_t, i] + \\rlap{$succP$}$\n\\EndIf",
+      "reason": "Printed Algorithm 1 checks only tx_i = 1 when accumulating succMat[s_t, i], omitting the collision-free condition that no neighbor j in N(i) transmits simultaneously (Section III L197, Eq. (17), and Eq. (18)). On K_2 with T = 2 and p = (1/2, 1/2), the printed loop gives succMat[(0,0), 0] = 1/2 instead of R_0(0,0) = 1/4.",
       "status": "Proposed"
     },
     "alg1-line408-factor-T": {
       "claim": "claim:alg1_general_t",
       "edition": "arXiv:2503.09869v1",
-      "location": "Section V, Algorithm 1, throughput loop (new_main.tex L408)",
-      "original": "\\State $\\text{throughput}[i] \\gets \\text{throughput}[i] + \\text{succMat}[s, i] \\cdot \\rlap{$\\pi[s]$}$",
-      "replacement": "\\State $\\text{throughput}[i] \\gets \\text{throughput}[i] + T \\cdot \\text{succMat}[s, i] \\cdot \\rlap{$\\pi[s]$}$",
-      "reason": "Printed Algorithm 1 omits the packet duration multiplier T required by Eq. (17) (S_i = T * sum_s pi(s) R_i(s)) and applied in Eq. (18) (factor 2 for T = 2).",
+      "location": "Section V, Algorithm 1, throughput loop (new_main.tex L406-L411)",
+      "original": "\\For{each node $i$}\n    \\For{each state $s \\in States$}\n        \\State $\\text{throughput}[i] \\gets \\text{throughput}[i] + \\text{succMat}[s, i] \\cdot \\rlap{$\\pi[s]$}$\n        \n    \\EndFor\n\\EndFor",
+      "replacement": "\\For{each node $i$}\n    \\State $\\text{throughput}[i] \\gets 0$\n    \\For{each state $s \\in States$}\n        \\State $\\text{throughput}[i] \\gets \\text{throughput}[i] + T \\cdot \\text{succMat}[s, i] \\cdot \\rlap{$\\pi[s]$}$\n    \\EndFor\n\\EndFor",
+      "reason": "Printed Algorithm 1 omits zero-initialization of throughput[i] and omits the packet duration multiplier T required by Eq. (17) (S_i = T * sum_s pi(s) R_i(s)) and applied in Eq. (18) (factor 2 for T = 2), returning S_i / T for T >= 2.",
       "status": "Proposed"
     }
   }

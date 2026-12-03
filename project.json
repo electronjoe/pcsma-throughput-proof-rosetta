@@ -96,7 +96,10 @@
     "claim:example_3node_eq18"
   ],
   "hosting": {
-    "decision": "local"
+    "decision": "github",
+    "repository": "https://github.com/electronjoe/pcsma-throughput-proof-atlas",
+    "visibility": "public",
+    "site": "https://electronjoe.github.io/pcsma-throughput-proof-atlas/"
   },
   "proof_work": {
     "mode": "paper",
