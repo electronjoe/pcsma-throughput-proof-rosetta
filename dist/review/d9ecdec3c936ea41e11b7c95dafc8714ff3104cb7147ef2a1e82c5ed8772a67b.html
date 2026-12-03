@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>lemma:markov_lemma · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · lemma:markov_lemma</p><h1>lemma:markov_lemma</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{lemma}\label{lemma:markov_lemma}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>lemma:markov_lemma · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · lemma:markov_lemma</p><h1>lemma:markov_lemma</h1><p>Comparison pending</p><section><h2>Lean default values</h2><ul><li><strong>not assessed</strong> <br><code>HDiv.hDiv</code> on ENNReal in <code>PcsmaThroughput.lemma1_stmt</code> (Statements/Lemma1.lean L34) · x / 0 = 0</li></ul></section><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{lemma}\label{lemma:markov_lemma}
     Let \( X_0, U_1, U_2, \ldots \) be independent discrete random variables. Consider the process \( \{X_n\}_{n \geq 0} \) defined by:
 
 \[
@@ -9,4 +9,78 @@ where each \( h_n \) is a deterministic function. Then \( \{X_n\}_{n \geq 0} \) 
 \begin{proof}
     See~\cite{norris1998markov}.
 \end{proof}
-\end{lemma}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=4">Paper PDF</a> · <a href="../proofs/index.html#/claim/lemma%3Amarkov_lemma?view=lean">Lean source and verification evidence</a></p><p><strong>Next action · Proof agent</strong><br>Finish the Lean check.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>
+\end{lemma}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=4">Paper PDF</a> · <a href="../proofs/index.html#/claim/lemma%3Amarkov_lemma?view=lean">Lean source and verification evidence</a></p><details><summary>Inspect the exact Lean statement and definitions</summary><details><summary>PcsmaThroughput.lemma1_stmt · Statements/Lemma1.lean L34</summary><pre>/-- Lemma 1 (Section V, lines 255-266): If `X₀, U₁, U₂, ...` are mutually independent discrete
+    random variables and `X_{n+1} = h_n(X_n, U_{n+1})` for deterministic functions `h_n`,
+    then `{X_n}_{n ≥ 0}` satisfies the discrete Markov property (both in multiplicative form
+    and in conditional-probability form whenever the history event has nonzero measure). -/
+def lemma1_stmt : Prop :=
+  ∀ {Ω S U : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    [Countable S] [MeasurableSpace S] [DiscreteMeasurableSpace S]
+    [Countable U] [MeasurableSpace U] [DiscreteMeasurableSpace U]
+    (X0 : Ω → S) (U_seq : ℕ → Ω → U) (h : ℕ → S → U → S),
+    Measurable X0 →
+    (∀ n, Measurable (U_seq n)) →
+    iIndepFun (inputFamily X0 U_seq) μ →
+    let X := randomUpdate X0 U_seq h
+    ∀ (n : ℕ) (x : Fin (n + 1) → S) (y : S),
+      μ ({ω | X (n + 1) ω = y} ∩ historyEvent X n x) =
+        μ {ω | h n (x (Fin.last n)) (U_seq n ω) = y} * μ (historyEvent X n x) ∧
+      (μ (historyEvent X n x) ≠ 0 →
+        μ ({ω | X (n + 1) ω = y} ∩ historyEvent X n x) / μ (historyEvent X n x) =
+          μ ({ω | X (n + 1) ω = y} ∩ {ω | X n ω = x (Fin.last n)}) /
+            μ {ω | X n ω = x (Fin.last n)} ∧
+        μ ({ω | X (n + 1) ω = y} ∩ historyEvent X n x) / μ (historyEvent X n x) =
+          μ {ω | h n (x (Fin.last n)) (U_seq n ω) = y})</pre></details><details><summary>PcsmaThroughput.historyEvent · Statements/Lemma1.lean L30</summary><pre>/-- Event that the process history `(X₀, ..., X_n)` equals `x : Fin (n + 1) → S`. -/
+def historyEvent {Ω S : Type} (X : ℕ → Ω → S) (n : ℕ) (x : Fin (n + 1) → S) : Set Ω :=
+  {ω | ∀ k : Fin (n + 1), X k.val ω = x k}</pre></details><details><summary>PcsmaThroughput.inputFamily · Statements/Lemma1.lean L18</summary><pre>/-- Combined family of inputs `(X₀, U₁, U₂, ...)` for expressing mutual independence via `iIndepFun`. -/
+def inputFamily {Ω S U : Type} (X0 : Ω → S) (U_seq : ℕ → Ω → U) :
+    ∀ k : Option ℕ, Ω → inputType S U k
+  | none =&gt; X0
+  | some n =&gt; U_seq n</pre></details><details><summary>PcsmaThroughput.inputType · Statements/Lemma1.lean L7</summary><pre>/-- Type family indexing the initial state `X₀ : Ω → S` (at `none`) and independent
+    innovations `U_{n+1} : Ω → U` (at `some n`). -/
+def inputType (S U : Type) : Option ℕ → Type
+  | none =&gt; S
+  | some _ =&gt; U</pre></details><details><summary>PcsmaThroughput.instMeasurableSpaceInputType · Statements/Lemma1.lean L13</summary><pre>instance instMeasurableSpaceInputType {S U : Type} [mS : MeasurableSpace S] [mU : MeasurableSpace U] :
+    ∀ k : Option ℕ, MeasurableSpace (inputType S U k)
+  | none =&gt; mS
+  | some _ =&gt; mU</pre></details><details><summary>PcsmaThroughput.randomUpdate · Statements/Lemma1.lean L24</summary><pre>/-- Discrete-time process defined recursively by `X₀` and `X_{n+1} = h_n(X_n, U_{n+1})`. -/
+def randomUpdate {Ω S U : Type} (X0 : Ω → S) (U_seq : ℕ → Ω → U)
+    (h : ℕ → S → U → S) : ℕ → Ω → S
+  | 0 =&gt; X0
+  | n + 1 =&gt; fun ω =&gt; h n (randomUpdate X0 U_seq h n ω) (U_seq n ω)</pre></details></details><details><summary>Inspect the checked hypotheses example · PcsmaThroughput.Examples.witness_lemma1 · Examples/Witnesses.lean L177</summary><p>Proves: <code>∃ Ω S U inst μ inst_1 inst_2 X0 U_seq h n x y,
+  MeasureTheory.IsProbabilityMeasure μ ∧
+    Countable S ∧
+      DiscreteMeasurableSpace S ∧
+        Countable U ∧
+          DiscreteMeasurableSpace U ∧
+            Measurable X0 ∧
+              (∀ (n : ℕ), Measurable (U_seq n)) ∧
+                ProbabilityTheory.iIndepFun (PcsmaThroughput.inputFamily X0 U_seq) μ ∧
+                  μ (PcsmaThroughput.historyEvent (PcsmaThroughput.randomUpdate X0 U_seq h) n x) ≠ 0</code></p><pre>/-- Non-degenerate witness for `lemma1_stmt` on `S = Fin 2`, `U = Bool`. -/
+theorem witness_lemma1 :
+    ∃ (Ω S U : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω)
+      (_ : MeasurableSpace S) (_ : MeasurableSpace U)
+      (X0 : Ω → S) (U_seq : ℕ → Ω → U) (h : ℕ → S → U → S)
+      (n : ℕ) (x : Fin (n + 1) → S) (_ : S),
+      IsProbabilityMeasure μ ∧
+      Countable S ∧
+      DiscreteMeasurableSpace S ∧
+      Countable U ∧
+      DiscreteMeasurableSpace U ∧
+      Measurable X0 ∧
+      (∀ m, Measurable (U_seq m)) ∧
+      iIndepFun (inputFamily X0 U_seq) μ ∧
+      μ (historyEvent (randomUpdate X0 U_seq h) n x) ≠ 0 := by
+  let _ : MeasurableSpace Unit := ⊤
+  let _ : MeasurableSpace (Fin 2) := ⊤
+  let _ : MeasurableSpace Bool := ⊤
+  refine ⟨Unit, Fin 2, Bool, ⊤, Measure.dirac (), ⊤, ⊤,
+    fun _ =&gt; 0, fun _ _ =&gt; true, fun _ s b =&gt; if b then 1 - s else s,
+    0, fun _ =&gt; 0, 1,
+    inferInstance, inferInstance, ⟨fun _ =&gt; trivial⟩, inferInstance, ⟨fun _ =&gt; trivial⟩,
+    measurable_const, fun _ =&gt; measurable_const, iIndepFun_dirac _, ?_⟩
+  have hset : historyEvent (randomUpdate (fun _ : Unit =&gt; (0 : Fin 2)) (fun _ _ =&gt; true)
+      (fun _ s b =&gt; if b then 1 - s else s)) 0 (fun _ =&gt; 0) = Set.univ := by
+    ext u; cases u; simp [historyEvent, randomUpdate]
+  rw [hset, Measure.dirac_apply&#x27; () MeasurableSet.univ, Set.indicator_univ]
+  exact one_ne_zero</pre></details><p><strong>Next action · Proof agent</strong><br>Prepare independent paper and Lean readings.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

@@ -1,0 +1,257 @@
+{
+  "declaration": "Assembly.lemma1",
+  "contract": "AssemblyContract.lean",
+  "expected": "PcsmaThroughput.lemma1_stmt",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Assembly"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Assembly.lean": "d9f4dbfa29d03d6b33142a9864845c3f882af85a619254ee0593e1c92b906188",
+    "AssemblyContract.lean": "b86d13fdb999b9e0c6eb04e5da51e0418fe4f4f2073bc6821fa40248c3abc234",
+    "Examples.lean": "07dfa3ab171973c63793f70ee58af17d1dfecc28078c5c3a7e3614aaf9305485",
+    "Examples/Witnesses.lean": "daf089e0f5bf03d3a54020f08877c2139dfdf04b70d05e855faea78e335f2a27",
+    "Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+    "Proofs/Algorithm1.lean": "19d8b547050f077199ba049cd7ca80b42fa54da043f9f8dc8b8acdce03cc9ab2",
+    "Proofs/CsmaMarkov.lean": "a813d812c6f32f73ea01de869fcac74a569fff8c276f7a7b09a4dabe85a4e839",
+    "Proofs/Example3Node.lean": "4fda76079345938b327435a21e2296b3edc79da2a5a50b40174b35acdebcd556",
+    "Proofs/Lemma1.lean": "1cf00fb80a59e4e9a767d17c3023746adb0d2ac8d30d3b8c850f98315ce557ed",
+    "Proofs/Theorem1.lean": "dedd888f74961304fadc1d6237773bad6e3ef966260f3ddbef343eb244f03354",
+    "Proofs/ThroughputEq17.lean": "c4b82d759809818fbcb2c6622ca156a8bd470798ee72e8354ab01fadcca9031b",
+    "Routine/BernoulliSum.lean": "8c542f7e2e8fa9a768af7014877acddb57bdbfdd3ccc0e4d37aaeaab54a9e996",
+    "Routine/Doeblin.lean": "e89d93ded926fabf03ed47a6b17b487bf393f1e297b5d730f1a7bf9e6948adb9",
+    "Statements.lean": "491c09c44e812a0cf6dc43dc810fe1fae1bbeeb5c777af142cd9e1a912d48144",
+    "Statements/Algorithm1.lean": "8e7b2a2c2124c309fd41006251cee9c7d6c2298ba2fde3c945795bfad6614d7f",
+    "Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+    "Statements/Example3Node.lean": "b6225f0736b06edb984ccb7518b8d369f5e051dc382cc2c41edaa2fa5b9b2d61",
+    "Statements/Lemma1.lean": "093886b0b7686e907add33b3fc937007c20614df896006fc8f4e165bd8755df6",
+    "Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+    "Statements/Theorem1.lean": "4150704dcdc94500e74b94d2cd7006358c90f4e1cda031292395d351f84fc213",
+    "Statements/ThroughputEq17.lean": "9fa01297a45ffe7da1c3aa0786b2eeb7a70e22a1589cbced87e26ad7a7b9b8ae",
+    "lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+    "lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 208,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Assembly.lemma1' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "routine": [
+    "Routine.BernoulliSum",
+    "Routine.Doeblin"
+  ],
+  "used_local_theorems": [
+    "PcsmaThroughput.Proofs.lemma1_proof",
+    "PcsmaThroughput.Proofs.lemma1_proof._simp_1_1",
+    "PcsmaThroughput.Proofs.lemma1_proof._simp_1_2",
+    "PcsmaThroughput.Proofs.lemma1_proof._simp_1_3",
+    "PcsmaThroughput.Proofs.lemma1_proof._simp_1_8",
+    "_private.Proofs.Lemma1.0.PcsmaThroughput.Proofs.evalStep_eq_randomUpdate",
+    "_private.Proofs.Lemma1.0.PcsmaThroughput.Proofs.none_mem_pastIndices",
+    "_private.Proofs.Lemma1.0.PcsmaThroughput.Proofs.some_mem_pastIndices",
+    "_private.Proofs.Lemma1.0.PcsmaThroughput.Proofs.some_n_not_mem_pastIndices"
+  ],
+  "used_local_statements": [],
+  "reachable_local_defs": 12,
+  "reachable_local_theorems": 9,
+  "statement": {
+    "expected": "PcsmaThroughput.lemma1_stmt",
+    "sha256": "f50afbd605bc4980c1389ac4cbd0f7416b860eac9e2c06701fda2b6b5ecbb355",
+    "constants": [
+      {
+        "name": "PcsmaThroughput.historyEvent",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          30,
+          32
+        ],
+        "sha256": "24713b2b93cc6c6d85e4476c1b8dc898fe5ecf646c90d569f31bd8359e73f326",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 S : Type} \u2192 (Nat \u2192 \u03a9 \u2192 S) \u2192 (n : Nat) \u2192 (Fin (HAdd.hAdd n 1) \u2192 S) \u2192 Set \u03a9 := fun {\u03a9 S} X n x => Set.ofPred fun \u03c9 => \u2200 (k : Fin (HAdd.hAdd n 1)), Eq (X (\u2191k) \u03c9) (x k)"
+      },
+      {
+        "name": "PcsmaThroughput.inputFamily",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          18,
+          22
+        ],
+        "sha256": "adeab9df98e29ace0c5753c5cdddebc1e7b99cca88c96263bb9eba9f2a086b8b",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 S U : Type} \u2192 (\u03a9 \u2192 S) \u2192 (Nat \u2192 \u03a9 \u2192 U) \u2192 (k : Option Nat) \u2192 \u03a9 \u2192 PcsmaThroughput.inputType S U k := fun {\u03a9 S U} X0 U_seq x =>\n  PcsmaThroughput.inputType.match_1 (fun x => \u03a9 \u2192 PcsmaThroughput.inputType S U x) x (fun _ => X0) fun n => U_seq n"
+      },
+      {
+        "name": "PcsmaThroughput.inputType",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          7,
+          11
+        ],
+        "sha256": "63c6ee8c116525895ef861558e0bf408126f4c09eeb0c31b4b2f0b97571ec09d",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type \u2192 Option Nat \u2192 Type := fun S U x => PcsmaThroughput.inputType.match_1 (fun x => Type) x (fun _ => S) fun val => U"
+      },
+      {
+        "name": "PcsmaThroughput.inputType.match_1",
+        "file": "Statements/Lemma1.lean",
+        "lines": null,
+        "sha256": "a0a1d87e8e74b51d41bb0cfef3fed7aa6191e65e9f1d9902b1774a0b2392a959",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Option Nat \u2192 Sort u_1) \u2192\n  (x : Option Nat) \u2192 (Unit \u2192 motive none) \u2192 ((val : Nat) \u2192 motive (some val)) \u2192 motive x := fun motive x h_1 h_2 => Option.casesOn x (h_1 Unit.unit) fun val => h_2 val"
+      },
+      {
+        "name": "PcsmaThroughput.instMeasurableSpaceInputType",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          13,
+          16
+        ],
+        "sha256": "25beebdca3283cbe7b6cdf98d5c379b1d04958d6332cba4ff37588e2e60fdb00",
+        "noncomputable": false,
+        "pp_no_notation": "{S U : Type} \u2192\n  [mS : MeasurableSpace S] \u2192\n    [mU : MeasurableSpace U] \u2192 (k : Option Nat) \u2192 MeasurableSpace (PcsmaThroughput.inputType S U k) := fun {S U} [mS : MeasurableSpace S] [mU : MeasurableSpace U] x =>\n  PcsmaThroughput.inputType.match_1 (fun x => MeasurableSpace (PcsmaThroughput.inputType S U x)) x (fun _ => mS)\n    fun val => mU"
+      },
+      {
+        "name": "PcsmaThroughput.lemma1_stmt",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          34,
+          55
+        ],
+        "sha256": "d391d3e7398b4045280d55bbc60ca565151279e6c8600cdc90142e2b664ee502",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {\u03a9 S U : Type} [inst : MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9) [MeasureTheory.IsProbabilityMeasure \u03bc]\n  [Countable S] [inst_3 : MeasurableSpace S] [DiscreteMeasurableSpace S] [Countable U] [inst_6 : MeasurableSpace U]\n  [DiscreteMeasurableSpace U] (X0 : \u03a9 \u2192 S) (U_seq : Nat \u2192 \u03a9 \u2192 U) (h : Nat \u2192 S \u2192 U \u2192 S),\n  Measurable X0 \u2192\n    (\u2200 (n : Nat), Measurable (U_seq n)) \u2192\n      ProbabilityTheory.iIndepFun (PcsmaThroughput.inputFamily X0 U_seq) \u03bc \u2192\n        have X := PcsmaThroughput.randomUpdate X0 U_seq h;\n        \u2200 (n : Nat) (x : Fin (HAdd.hAdd n 1) \u2192 S) (y : S),\n          And\n            (Eq (\u03bc (Inter.inter (Set.ofPred fun \u03c9 => Eq (X (HAdd.hAdd n 1) \u03c9) y) (PcsmaThroughput.historyEvent X n x)))\n              (HMul.hMul (\u03bc (Set.ofPred fun \u03c9 => Eq (h n (x (Fin.last n)) (U_seq n \u03c9)) y))\n                (\u03bc (PcsmaThroughput.historyEvent X n x))))\n            (Ne (\u03bc (PcsmaThroughput.historyEvent X n x)) 0 \u2192\n              And\n                (Eq\n                  (HDiv.hDiv\n                    (\u03bc\n                      (Inter.inter (Set.ofPred fun \u03c9 => Eq (X (HAdd.hAdd n 1) \u03c9) y)\n                        (PcsmaThroughput.historyEvent X n x)))\n                    (\u03bc (PcsmaThroughput.historyEvent X n x)))\n                  (HDiv.hDiv\n                    (\u03bc\n                      (Inter.inter (Set.ofPred fun \u03c9 => Eq (X (HAdd.hAdd n 1) \u03c9) y)\n                        (Set.ofPred fun \u03c9 => Eq (X n \u03c9) (x (Fin.last n)))))\n                    (\u03bc (Set.ofPred fun \u03c9 => Eq (X n \u03c9) (x (Fin.last n))))))\n                (Eq\n                  (HDiv.hDiv\n                    (\u03bc\n                      (Inter.inter (Set.ofPred fun \u03c9 => Eq (X (HAdd.hAdd n 1) \u03c9) y)\n                        (PcsmaThroughput.historyEvent X n x)))\n                    (\u03bc (PcsmaThroughput.historyEvent X n x)))\n                  (\u03bc (Set.ofPred fun \u03c9 => Eq (h n (x (Fin.last n)) (U_seq n \u03c9)) y))))"
+      },
+      {
+        "name": "PcsmaThroughput.randomUpdate",
+        "file": "Statements/Lemma1.lean",
+        "lines": [
+          24,
+          28
+        ],
+        "sha256": "f5d5ab2bc1f88eaf3d72a020057a7764078357bb91b437a7463ae36389d2079b",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 S U : Type} \u2192 (\u03a9 \u2192 S) \u2192 (Nat \u2192 \u03a9 \u2192 U) \u2192 (Nat \u2192 S \u2192 U \u2192 S) \u2192 Nat \u2192 \u03a9 \u2192 S := fun {\u03a9 S U} X0 U_seq h x => Nat.brecOn (motive := fun x => \u03a9 \u2192 S) x (PcsmaThroughput.randomUpdate._f X0 U_seq h)"
+      },
+      {
+        "name": "PcsmaThroughput.randomUpdate._f",
+        "file": "Statements/Lemma1.lean",
+        "lines": null,
+        "sha256": "898cbc9c1814265d093c7e9590c1b2b65e1815a4a956fe383f3bafff29be4695",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 S U : Type} \u2192\n  (\u03a9 \u2192 S) \u2192 (Nat \u2192 \u03a9 \u2192 U) \u2192 (Nat \u2192 S \u2192 U \u2192 S) \u2192 (x : Nat) \u2192 Nat.below (motive := fun x => \u03a9 \u2192 S) x \u2192 \u03a9 \u2192 S := fun {\u03a9 S U} X0 U_seq h x f =>\n  PcsmaThroughput.randomUpdate.match_1 (fun x => Nat.below (motive := fun x => \u03a9 \u2192 S) x \u2192 \u03a9 \u2192 S) x (fun _ x => X0)\n    (fun n x \u03c9 => h n (x.1 \u03c9) (U_seq n \u03c9)) f"
+      },
+      {
+        "name": "PcsmaThroughput.randomUpdate.match_1",
+        "file": "Statements/Lemma1.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Nat \u2192 Sort u_1) \u2192 (x : Nat) \u2192 (Unit \u2192 motive 0) \u2192 ((n : Nat) \u2192 motive n.succ) \u2192 motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "PcsmaThroughput.lemma1_stmt",
+      "file": "Statements/Lemma1.lean",
+      "lines": [
+        34,
+        55
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "ENNReal"
+    }
+  ],
+  "hypotheses": {
+    "declaration": "PcsmaThroughput.Examples.witness_lemma1",
+    "proposition": "\u2203 \u03a9 S U inst \u03bc inst_1 inst_2 X0 U_seq h n x y,\n  MeasureTheory.IsProbabilityMeasure \u03bc \u2227\n    Countable S \u2227\n      DiscreteMeasurableSpace S \u2227\n        Countable U \u2227\n          DiscreteMeasurableSpace U \u2227\n            Measurable X0 \u2227\n              (\u2200 (n : \u2115), Measurable (U_seq n)) \u2227\n                ProbabilityTheory.iIndepFun (PcsmaThroughput.inputFamily X0 U_seq) \u03bc \u2227\n                  \u03bc (PcsmaThroughput.historyEvent (PcsmaThroughput.randomUpdate X0 U_seq h) n x) \u2260 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "file": "Examples/Witnesses.lean",
+    "lines": [
+      177,
+      204
+    ]
+  }
+}

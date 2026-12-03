@@ -1,0 +1,627 @@
+{
+  "declaration": "Assembly.example_3node",
+  "contract": "AssemblyContract.lean",
+  "expected": "PcsmaThroughput.example3Node_stmt",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Assembly"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Assembly.lean": "d9f4dbfa29d03d6b33142a9864845c3f882af85a619254ee0593e1c92b906188",
+    "AssemblyContract.lean": "b86d13fdb999b9e0c6eb04e5da51e0418fe4f4f2073bc6821fa40248c3abc234",
+    "Examples.lean": "07dfa3ab171973c63793f70ee58af17d1dfecc28078c5c3a7e3614aaf9305485",
+    "Examples/Witnesses.lean": "daf089e0f5bf03d3a54020f08877c2139dfdf04b70d05e855faea78e335f2a27",
+    "Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+    "Proofs/Algorithm1.lean": "19d8b547050f077199ba049cd7ca80b42fa54da043f9f8dc8b8acdce03cc9ab2",
+    "Proofs/CsmaMarkov.lean": "a813d812c6f32f73ea01de869fcac74a569fff8c276f7a7b09a4dabe85a4e839",
+    "Proofs/Example3Node.lean": "4fda76079345938b327435a21e2296b3edc79da2a5a50b40174b35acdebcd556",
+    "Proofs/Lemma1.lean": "1cf00fb80a59e4e9a767d17c3023746adb0d2ac8d30d3b8c850f98315ce557ed",
+    "Proofs/Theorem1.lean": "dedd888f74961304fadc1d6237773bad6e3ef966260f3ddbef343eb244f03354",
+    "Proofs/ThroughputEq17.lean": "c4b82d759809818fbcb2c6622ca156a8bd470798ee72e8354ab01fadcca9031b",
+    "Routine/BernoulliSum.lean": "8c542f7e2e8fa9a768af7014877acddb57bdbfdd3ccc0e4d37aaeaab54a9e996",
+    "Routine/Doeblin.lean": "e89d93ded926fabf03ed47a6b17b487bf393f1e297b5d730f1a7bf9e6948adb9",
+    "Statements.lean": "491c09c44e812a0cf6dc43dc810fe1fae1bbeeb5c777af142cd9e1a912d48144",
+    "Statements/Algorithm1.lean": "8e7b2a2c2124c309fd41006251cee9c7d6c2298ba2fde3c945795bfad6614d7f",
+    "Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+    "Statements/Example3Node.lean": "b6225f0736b06edb984ccb7518b8d369f5e051dc382cc2c41edaa2fa5b9b2d61",
+    "Statements/Lemma1.lean": "093886b0b7686e907add33b3fc937007c20614df896006fc8f4e165bd8755df6",
+    "Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+    "Statements/Theorem1.lean": "4150704dcdc94500e74b94d2cd7006358c90f4e1cda031292395d351f84fc213",
+    "Statements/ThroughputEq17.lean": "9fa01297a45ffe7da1c3aa0786b2eeb7a70e22a1589cbced87e26ad7a7b9b8ae",
+    "lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+    "lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 2158,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Assembly.example_3node' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "routine": [
+    "Routine.BernoulliSum",
+    "Routine.Doeblin"
+  ],
+  "used_local_theorems": [
+    "Assembly.csma_markov",
+    "Assembly.lemma1",
+    "Assembly.theorem1",
+    "Assembly.throughput_eq17",
+    "PcsmaThroughput.Proofs.csmaMarkov_proof",
+    "PcsmaThroughput.Proofs.example3Node_proof",
+    "PcsmaThroughput.Proofs.lemma1_proof",
+    "PcsmaThroughput.Proofs.lemma1_proof._simp_1_1",
+    "PcsmaThroughput.Proofs.lemma1_proof._simp_1_2",
+    "PcsmaThroughput.Proofs.lemma1_proof._simp_1_3",
+    "PcsmaThroughput.Proofs.lemma1_proof._simp_1_8",
+    "PcsmaThroughput.Proofs.theorem1_proof",
+    "PcsmaThroughput.Proofs.throughputEq17_proof",
+    "PcsmaThroughput.Proofs.throughputEq17_proof._simp_1_1",
+    "PcsmaThroughput.Proofs.throughputEq17_proof._simp_1_2",
+    "PcsmaThroughput.Proofs.throughputEq17_proof._simp_1_3",
+    "PcsmaThroughput.Proofs.throughputEq17_proof._simp_1_31",
+    "PcsmaThroughput.Proofs.throughputEq17_proof._simp_1_32",
+    "PcsmaThroughput.Proofs.throughputEq17_proof._simp_1_33",
+    "PcsmaThroughput.Proofs.throughputEq17_proof._simp_1_5",
+    "PcsmaThroughput.Routine.bernoulli_prod_nonneg",
+    "PcsmaThroughput.Routine.doeblin_ergodic",
+    "PcsmaThroughput.Routine.iterK_add",
+    "PcsmaThroughput.Routine.iterK_eq_sum_kernel",
+    "PcsmaThroughput.Routine.iterK_fixed",
+    "PcsmaThroughput.Routine.iterK_nonneg",
+    "PcsmaThroughput.Routine.iterK_sum",
+    "PcsmaThroughput.Routine.iterKernel_nonneg",
+    "PcsmaThroughput.Routine.iterKernel_sum",
+    "PcsmaThroughput.Routine.l1Dist_doeblin_contraction",
+    "PcsmaThroughput.Routine.l1Dist_doeblin_general",
+    "PcsmaThroughput.Routine.l1Dist_doeblin_pow",
+    "PcsmaThroughput.Routine.l1Dist_iterK_le",
+    "PcsmaThroughput.Routine.l1Dist_prob_le_two",
+    "PcsmaThroughput.Routine.l1Dist_stepK_le",
+    "PcsmaThroughput.Routine.stepK_nonneg",
+    "PcsmaThroughput.Routine.stepK_sub",
+    "PcsmaThroughput.Routine.stepK_sub._simp_1_2",
+    "PcsmaThroughput.Routine.stepK_sum",
+    "PcsmaThroughput.Routine.sum_bernoulli_eq_one",
+    "PcsmaThroughput.Routine.sum_bernoulli_fixed",
+    "_private.Proofs.CsmaMarkov.0.PcsmaThroughput.Proofs.iterDist_eq_iterK",
+    "_private.Proofs.CsmaMarkov.0.PcsmaThroughput.Proofs.nextState_all_false",
+    "_private.Proofs.CsmaMarkov.0.PcsmaThroughput.Proofs.silentIter_T_eq_zero",
+    "_private.Proofs.CsmaMarkov.0.PcsmaThroughput.Proofs.silentIter_val",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.mkState3_eq_iff",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.nextState_path3",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.prod_fin3_filter",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.state3_eq_mk",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.sum_fin3_bool",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.sum_state3",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.transProb_path3_row",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.transProb_path3_row._simp_1_11",
+    "_private.Proofs.Example3Node.0.PcsmaThroughput.Proofs.weightT2_path3_eval",
+    "_private.Proofs.Lemma1.0.PcsmaThroughput.Proofs.evalStep_eq_randomUpdate",
+    "_private.Proofs.Lemma1.0.PcsmaThroughput.Proofs.none_mem_pastIndices",
+    "_private.Proofs.Lemma1.0.PcsmaThroughput.Proofs.some_mem_pastIndices",
+    "_private.Proofs.Lemma1.0.PcsmaThroughput.Proofs.some_n_not_mem_pastIndices",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.conflict_symm",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.conflict_symm._simp_1_3",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.conflict_symm._simp_1_4",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.detailed_balance_weight",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.detailed_balance_weight._simp_1_1",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.detailed_balance_weight._simp_1_2",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.detailed_balance_weight._simp_1_3",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.detailed_balance_weight._simp_1_5",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.detailed_balance_weight._simp_1_6",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.detailed_balance_weight._simp_1_7",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.eligible_T2_iff",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.eligible_T2_iff._simp_1_1",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.eligible_T2_iff._simp_1_2",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.nextState_T2_val",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.transProb_T2_case3",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.transProb_T2_case3._simp_1_2",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.transProb_T2_case3._simp_1_3",
+    "_private.Proofs.Theorem1.0.PcsmaThroughput.Proofs.transProb_T2_zero_of_not_eligible",
+    "_private.Proofs.ThroughputEq17.0.PcsmaThroughput.Proofs.counter_lower_bound_after_tx",
+    "_private.Proofs.ThroughputEq17.0.PcsmaThroughput.Proofs.evalState_eq",
+    "_private.Proofs.ThroughputEq17.0.PcsmaThroughput.Proofs.indep_state_tx"
+  ],
+  "used_local_statements": [
+    "PcsmaThroughput.IsProbDist",
+    "PcsmaThroughput.IsStationary",
+    "PcsmaThroughput.SatisfiesDetailedBalance",
+    "PcsmaThroughput.csmaMarkov_stmt",
+    "PcsmaThroughput.eligible",
+    "PcsmaThroughput.lemma1_stmt",
+    "PcsmaThroughput.succTx",
+    "PcsmaThroughput.theorem1_stmt",
+    "PcsmaThroughput.throughputEq17_stmt"
+  ],
+  "reachable_local_defs": 82,
+  "reachable_local_theorems": 79,
+  "statement": {
+    "expected": "PcsmaThroughput.example3Node_stmt",
+    "sha256": "84c0db12af897ee48c3e85d77528d8bec725a1d59ba2e040d9898757cddb74d3",
+    "constants": [
+      {
+        "name": "PcsmaThroughput.State",
+        "file": "Statements/Model.lean",
+        "lines": [
+          5,
+          7
+        ],
+        "sha256": "dbdcf85b8033e205c04f01542a627b8b4e6457ed38853aeb6a40903221cd4179",
+        "noncomputable": false,
+        "pp_no_notation": "Type u_1 \u2192 Nat \u2192 Type u_1 := fun V T => V \u2192 Fin T"
+      },
+      {
+        "name": "PcsmaThroughput.denom3",
+        "file": "Statements/Example3Node.lean",
+        "lines": [
+          27,
+          29
+        ],
+        "sha256": "38a6e2865b34c254754277c27e065fc2034d7d1ab12d65ed9bc7c391f4034c75",
+        "noncomputable": false,
+        "pp_no_notation": "Real \u2192 Real \u2192 Real \u2192 Real := fun p\u2080 p\u2081 p\u2082 =>\n  HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd 1 (HMul.hMul (HSub.hSub 1 p\u2081) p\u2082)) (HMul.hMul (HSub.hSub 1 p\u2081) p\u2080)) p\u2081)\n    (HMul.hMul (HMul.hMul (HSub.hSub 1 p\u2081) p\u2080) p\u2082)"
+      },
+      {
+        "name": "PcsmaThroughput.eligible",
+        "file": "Statements/Model.lean",
+        "lines": [
+          9,
+          12
+        ],
+        "sha256": "86397d0a5b164766928a1a16e07ef2a527dd2922c8b6f4557c6aa73668986fc4",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192 SimpleGraph V \u2192 {T : Nat} \u2192 PcsmaThroughput.State V T \u2192 V \u2192 Prop := fun {V} G {T} s i => And (Eq (\u2191(s i)) 0) (\u2200 (j : V), G.Adj i j \u2192 Eq (\u2191(s j)) 0)"
+      },
+      {
+        "name": "PcsmaThroughput.example3Node_stmt",
+        "file": "Statements/Example3Node.lean",
+        "lines": [
+          56,
+          81
+        ],
+        "sha256": "f87fb5ece0f0ab056685b8c98c92e6ebe566fa447564945674bb404158824b76",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (p\u2080 p\u2081 p\u2082 : Real),\n  And (LE.le 0 p\u2080) (LE.le p\u2080 1) \u2192\n    And (LE.le 0 p\u2081) (LE.le p\u2081 1) \u2192\n      And (LE.le 0 p\u2082) (LE.le p\u2082 1) \u2192\n        have p := PcsmaThroughput.mkProb3 p\u2080 p\u2081 p\u2082;\n        have q\u2080 := HSub.hSub 1 p\u2080;\n        have q\u2081 := HSub.hSub 1 p\u2081;\n        have q\u2082 := HSub.hSub 1 p\u2082;\n        have Z := PcsmaThroughput.denom3 p\u2080 p\u2081 p\u2082;\n        And\n          (\u2200 (s s' : PcsmaThroughput.State (Fin 3) 2),\n            Eq (PcsmaThroughput.transProb PcsmaThroughput.pathGraph3 PcsmaThroughput.example3Node_stmt._proof_1 p s s')\n              (PcsmaThroughput.printedTransMat3 p\u2080 p\u2081 p\u2082 s s'))\n          (And (Eq (PcsmaThroughput.normZ PcsmaThroughput.pathGraph3 p) Z)\n            (And\n              (Eq (PcsmaThroughput.piT2 PcsmaThroughput.pathGraph3 p (PcsmaThroughput.mkState3 0 0 0)) (HDiv.hDiv 1 Z))\n              (And\n                (Eq (PcsmaThroughput.piT2 PcsmaThroughput.pathGraph3 p (PcsmaThroughput.mkState3 0 0 1))\n                  (HDiv.hDiv (HMul.hMul q\u2081 p\u2082) Z))\n                (And\n                  (Eq (PcsmaThroughput.piT2 PcsmaThroughput.pathGraph3 p (PcsmaThroughput.mkState3 1 0 0))\n                    (HDiv.hDiv (HMul.hMul p\u2080 q\u2081) Z))\n                  (And\n                    (Eq\n                      (PcsmaThroughput.throughputEq17 PcsmaThroughput.pathGraph3 p\n                        (PcsmaThroughput.piT2 PcsmaThroughput.pathGraph3 p) 0)\n                      (HMul.hMul 2\n                        (HDiv.hDiv\n                          (HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul p\u2080 q\u2081) q\u2082) (HMul.hMul (HMul.hMul p\u2080 q\u2081) p\u2082))\n                            (HMul.hMul (HMul.hMul q\u2081 p\u2080) p\u2082))\n                          Z)))\n                    (And\n                      (Eq\n                        (PcsmaThroughput.throughputEq17 PcsmaThroughput.pathGraph3 p\n                          (PcsmaThroughput.piT2 PcsmaThroughput.pathGraph3 p) 1)\n                        (HMul.hMul 2 (HDiv.hDiv (HMul.hMul (HMul.hMul q\u2080 p\u2081) q\u2082) Z)))\n                      (Eq\n                        (PcsmaThroughput.throughputEq17 PcsmaThroughput.pathGraph3 p\n                          (PcsmaThroughput.piT2 PcsmaThroughput.pathGraph3 p) 2)\n                        (HMul.hMul 2\n                          (HDiv.hDiv\n                            (HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul p\u2080 q\u2081) p\u2082) (HMul.hMul (HMul.hMul q\u2080 q\u2081) p\u2082))\n                              (HMul.hMul (HMul.hMul p\u2080 q\u2081) p\u2082))\n                            Z)))))))))"
+      },
+      {
+        "name": "PcsmaThroughput.example3Node_stmt._proof_1",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "addbf788ceeac48a1e13ff463b2c3927361e4f41c2a7b37174bbffcdf2efa6ba",
+        "noncomputable": false,
+        "pp_no_notation": "LT.lt 0 2"
+      },
+      {
+        "name": "PcsmaThroughput.example3Node_stmt._proof_2",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "864a5495b74cb7162782191e39fa008a239a2b6e15593f0e628b4f9216f8214b",
+        "noncomputable": false,
+        "pp_no_notation": "NeZero (HAdd.hAdd 1 1)"
+      },
+      {
+        "name": "PcsmaThroughput.example3Node_stmt._proof_3",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "PcsmaThroughput.fullTxProb",
+        "file": "Statements/Model.lean",
+        "lines": [
+          43,
+          45
+        ],
+        "sha256": "b1b0f86406df72153bd7701e3b4116f6bbef28c0a88165dc1d15ac1f6f3cc89f",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192 [Fintype V] \u2192 (V \u2192 Real) \u2192 (V \u2192 Bool) \u2192 Real := fun {V} [Fintype V] p tx => Finset.univ.prod fun i => ite (Eq (tx i) true) (p i) (HSub.hSub 1 (p i))"
+      },
+      {
+        "name": "PcsmaThroughput.instDecidableAdjPathGraph3",
+        "file": "Statements/Example3Node.lean",
+        "lines": [
+          12,
+          13
+        ],
+        "sha256": "6792269c0903ab53f1d7a9fceb0c8b871fea27a26fa09dd5dab11d9ea91b3740",
+        "noncomputable": false,
+        "pp_no_notation": "DecidableRel PcsmaThroughput.pathGraph3.Adj := fun i j => PcsmaThroughput.instDecidableAdjPathGraph3._aux_1 i j"
+      },
+      {
+        "name": "PcsmaThroughput.instDecidableAdjPathGraph3._aux_1",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "66a4f5448aa115bea337c5f2872603c6e298279ad9b7e93700eb8d1c21e5bb3f",
+        "noncomputable": false,
+        "pp_no_notation": "(i j : Fin 3) \u2192 Decidable (PcsmaThroughput.pathGraph3.Adj i j) := fun i j => instDecidableOr"
+      },
+      {
+        "name": "PcsmaThroughput.instDecidableEligible",
+        "file": "Statements/Model.lean",
+        "lines": [
+          14,
+          16
+        ],
+        "sha256": "17772c5e368909972b90a6285cd88dfc761a59dbcc58ab3280fece24880c283d",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    (G : SimpleGraph V) \u2192\n      [DecidableRel G.Adj] \u2192\n        {T : Nat} \u2192 (s : PcsmaThroughput.State V T) \u2192 (i : V) \u2192 Decidable (PcsmaThroughput.eligible G s i) := fun {V} [Fintype V] G [DecidableRel G.Adj] {T} s i => PcsmaThroughput.instDecidableEligible._aux_1 G s i"
+      },
+      {
+        "name": "PcsmaThroughput.instDecidableEligible._aux_1",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "e8ceebc65b657e6b542e77a327dde4c097344d7c6623ca876497e3d3827c4d06",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    (G : SimpleGraph V) \u2192\n      [DecidableRel G.Adj] \u2192\n        {T : Nat} \u2192 (s : PcsmaThroughput.State V T) \u2192 (i : V) \u2192 Decidable (PcsmaThroughput.eligible G s i) := fun {V} [Fintype V] G [DecidableRel G.Adj] {T} s i => instDecidableAnd"
+      },
+      {
+        "name": "PcsmaThroughput.instDecidableSuccTx",
+        "file": "Statements/Model.lean",
+        "lines": [
+          64,
+          67
+        ],
+        "sha256": "1aca1257e92f1420f536bcf2f20a77d43605bb1ae90f3ab1c427672ab6743463",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    (G : SimpleGraph V) \u2192\n      [DecidableRel G.Adj] \u2192\n        {T : Nat} \u2192\n          (s : PcsmaThroughput.State V T) \u2192 (tx : V \u2192 Bool) \u2192 (i : V) \u2192 Decidable (PcsmaThroughput.succTx G s tx i) := fun {V} [Fintype V] G [DecidableRel G.Adj] {T} s tx i => PcsmaThroughput.instDecidableSuccTx._aux_1 G s tx i"
+      },
+      {
+        "name": "PcsmaThroughput.instDecidableSuccTx._aux_1",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "35f3e3fb64fe9061cdea311049c5cadcc77954d096d2c974b8b80cfa67752549",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    (G : SimpleGraph V) \u2192\n      [DecidableRel G.Adj] \u2192\n        {T : Nat} \u2192\n          (s : PcsmaThroughput.State V T) \u2192 (tx : V \u2192 Bool) \u2192 (i : V) \u2192 Decidable (PcsmaThroughput.succTx G s tx i) := fun {V} [Fintype V] G [DecidableRel G.Adj] {T} s tx i => instDecidableAnd"
+      },
+      {
+        "name": "PcsmaThroughput.mkProb3",
+        "file": "Statements/Example3Node.lean",
+        "lines": [
+          21,
+          25
+        ],
+        "sha256": "9f7865bac98143f93da7d7597b1608bf48b18b92e4493f008bdfdb05b6862fb2",
+        "noncomputable": false,
+        "pp_no_notation": "Real \u2192 Real \u2192 Real \u2192 Fin 3 \u2192 Real := fun p\u2080 p\u2081 p\u2082 x => PcsmaThroughput.mkState3.match_1 (fun x => Real) x (fun isLt => p\u2080) (fun isLt => p\u2081) fun isLt => p\u2082"
+      },
+      {
+        "name": "PcsmaThroughput.mkState3",
+        "file": "Statements/Example3Node.lean",
+        "lines": [
+          15,
+          19
+        ],
+        "sha256": "a4f9502264d13f595615cbfbd29d4b75190582abb866db98ad1da51df5e944c1",
+        "noncomputable": false,
+        "pp_no_notation": "Fin 2 \u2192 Fin 2 \u2192 Fin 2 \u2192 PcsmaThroughput.State (Fin 3) 2 := fun a\u2080 a\u2081 a\u2082 x => PcsmaThroughput.mkState3.match_1 (fun x => Fin 2) x (fun isLt => a\u2080) (fun isLt => a\u2081) fun isLt => a\u2082"
+      },
+      {
+        "name": "PcsmaThroughput.mkState3.match_1",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "adbe7e0dec5e3f44c9e7f895b995ed6db68973d5de98aa72f7c25be52bb0915b",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Fin 3 \u2192 Sort u_1) \u2192\n  (x : Fin 3) \u2192\n    ((isLt : LT.lt 0 3) \u2192 motive \u27e80, isLt\u27e9) \u2192\n      ((isLt : LT.lt 1 3) \u2192 motive \u27e81, isLt\u27e9) \u2192 ((isLt : LT.lt 2 3) \u2192 motive \u27e82, isLt\u27e9) \u2192 motive x := fun motive x h_1 h_2 h_3 =>\n  Fin.casesOn x fun val isLt =>\n    Nat.casesOn (motive := fun x => (isLt : LT.lt x 3) \u2192 motive \u27e8x, isLt\u27e9) val (fun isLt => h_1 isLt)\n      (fun n isLt =>\n        Nat.casesOn (motive := fun x => (isLt : LT.lt x.succ 3) \u2192 motive \u27e8x.succ, isLt\u27e9) n (fun isLt => h_2 isLt)\n          (fun n isLt =>\n            Nat.casesOn (motive := fun x => (isLt : LT.lt x.succ.succ 3) \u2192 motive \u27e8x.succ.succ, isLt\u27e9) n\n              (fun isLt => h_3 isLt) (fun n isLt => \u22ef.elim) isLt)\n          isLt)\n      isLt"
+      },
+      {
+        "name": "PcsmaThroughput.nextState",
+        "file": "Statements/Model.lean",
+        "lines": [
+          32,
+          41
+        ],
+        "sha256": "391e9bd0af3b08665ad3460569c2bcab583ba38f0735837aee6a8e64b3d581a6",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    (G : SimpleGraph V) \u2192\n      [DecidableRel G.Adj] \u2192 {T : Nat} \u2192 LT.lt 0 T \u2192 PcsmaThroughput.State V T \u2192 (V \u2192 Bool) \u2192 PcsmaThroughput.State V T := fun {V} [Fintype V] G [DecidableRel G.Adj] {T} hT s tx i =>\n  ite (And (PcsmaThroughput.eligible G s i) (Eq (tx i) true)) \u27e8HSub.hSub T 1, \u22ef\u27e9 \u27e8HSub.hSub (\u2191(s i)) 1, \u22ef\u27e9"
+      },
+      {
+        "name": "PcsmaThroughput.nextState._proof_1",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "41d90d74a97684c20eeaa33cc3c69929ba169c7231d29ebf79d392c587ba5a4d",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {T : Nat}, LT.lt 0 T \u2192 LT.lt (HSub.hSub T 1) T"
+      },
+      {
+        "name": "PcsmaThroughput.nextState._proof_2",
+        "file": "Statements/Model.lean",
+        "lines": null,
+        "sha256": "519c3c3dc3a3843a3ec92732a8a9bd6ddca46557327287c3e82375e923e00e13",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {V : Type u_1} {T : Nat} (s : PcsmaThroughput.State V T) (i : V), LT.lt (HSub.hSub (\u2191(s i)) 1) T"
+      },
+      {
+        "name": "PcsmaThroughput.normZ",
+        "file": "Statements/Theorem1.lean",
+        "lines": [
+          20,
+          23
+        ],
+        "sha256": "a7dc1967f1dd59d7405e0e40fc29b1b49f1138526799029235a52341136203d1",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192 [Fintype V] \u2192 [DecidableEq V] \u2192 (G : SimpleGraph V) \u2192 [DecidableRel G.Adj] \u2192 (V \u2192 Real) \u2192 Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] p => Finset.univ.sum fun s => PcsmaThroughput.weightT2 G p s"
+      },
+      {
+        "name": "PcsmaThroughput.pathGraph3",
+        "file": "Statements/Example3Node.lean",
+        "lines": [
+          5,
+          10
+        ],
+        "sha256": "b95f2af8c6af6e9fd252763afb4e90ca25af55f7fa11d340f55465aa54b29df3",
+        "noncomputable": false,
+        "pp_no_notation": "SimpleGraph (Fin 3) := {\n  Adj := fun i j =>\n    Or (And (Eq i 0) (Eq j 1)) (Or (And (Eq i 1) (Eq j 0)) (Or (And (Eq i 1) (Eq j 2)) (And (Eq i 2) (Eq j 1)))),\n  symm := PcsmaThroughput.pathGraph3._proof_2, loopless := PcsmaThroughput.pathGraph3._proof_3 }"
+      },
+      {
+        "name": "PcsmaThroughput.pathGraph3._proof_1",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "066088a15f43cb7acea5bd5f6357df2e48f13441efb9aa56337038b4d0ddc020",
+        "noncomputable": false,
+        "pp_no_notation": "NeZero (HAdd.hAdd 2 1)"
+      },
+      {
+        "name": "PcsmaThroughput.pathGraph3._proof_2",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "6250e4470179c65d0d44587dace4cbce01c33540d2a33039e4d2a46a6401b0a6",
+        "noncomputable": false,
+        "pp_no_notation": "Std.Symm fun i j =>\n  Or (And (Eq i 0) (Eq j 1)) (Or (And (Eq i 1) (Eq j 0)) (Or (And (Eq i 1) (Eq j 2)) (And (Eq i 2) (Eq j 1))))"
+      },
+      {
+        "name": "PcsmaThroughput.pathGraph3._proof_3",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "825fbbad9c9d178d2b7242b1791d956df085502f58e861ae6e19039f4dd9dc51",
+        "noncomputable": false,
+        "pp_no_notation": "Std.Irrefl fun i j =>\n  Or (And (Eq i 0) (Eq j 1)) (Or (And (Eq i 1) (Eq j 0)) (Or (And (Eq i 1) (Eq j 2)) (And (Eq i 2) (Eq j 1))))"
+      },
+      {
+        "name": "PcsmaThroughput.piT2",
+        "file": "Statements/Theorem1.lean",
+        "lines": [
+          25,
+          28
+        ],
+        "sha256": "b268ee9d92fe749c2222214c287554bbaff16b4263690a84f8590388ee1f8b42",
+        "noncomputable": true,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    [DecidableEq V] \u2192 (G : SimpleGraph V) \u2192 [DecidableRel G.Adj] \u2192 (V \u2192 Real) \u2192 PcsmaThroughput.State V 2 \u2192 Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] p s =>\n  HDiv.hDiv (PcsmaThroughput.weightT2 G p s) (PcsmaThroughput.normZ G p)"
+      },
+      {
+        "name": "PcsmaThroughput.printedTransMat3",
+        "file": "Statements/Example3Node.lean",
+        "lines": [
+          31,
+          54
+        ],
+        "sha256": "7d6f900a622be6fb50d5eca2a50034049f2f51f1f0d2d52bd2c4be6c5417dfd8",
+        "noncomputable": false,
+        "pp_no_notation": "Real \u2192 Real \u2192 Real \u2192 PcsmaThroughput.State (Fin 3) 2 \u2192 PcsmaThroughput.State (Fin 3) 2 \u2192 Real := fun p\u2080 p\u2081 p\u2082 s s' =>\n  have q\u2080 := HSub.hSub 1 p\u2080;\n  have q\u2081 := HSub.hSub 1 p\u2081;\n  have q\u2082 := HSub.hSub 1 p\u2082;\n  PcsmaThroughput.printedTransMat3.match_1 (fun x x_1 x_2 x_3 x_4 x_5 => Real) (s 0) (s 1) (s 2) (s' 0) (s' 1) (s' 2)\n    (fun _ => HMul.hMul (HMul.hMul q\u2080 q\u2081) q\u2082) (fun _ => HMul.hMul (HMul.hMul q\u2080 q\u2081) p\u2082)\n    (fun _ => HMul.hMul (HMul.hMul q\u2080 p\u2081) q\u2082) (fun _ => HMul.hMul (HMul.hMul q\u2080 p\u2081) p\u2082)\n    (fun _ => HMul.hMul (HMul.hMul p\u2080 q\u2081) q\u2082) (fun _ => HMul.hMul (HMul.hMul p\u2080 q\u2081) p\u2082)\n    (fun _ => HMul.hMul (HMul.hMul p\u2080 p\u2081) q\u2082) (fun _ => HMul.hMul (HMul.hMul p\u2080 p\u2081) p\u2082) (fun _ => q\u2080) (fun _ => p\u2080)\n    (fun _ => 1) (fun _ => 1) (fun _ => q\u2082) (fun _ => p\u2082) (fun _ => 1) (fun _ => 1) (fun _ => 1)\n    fun x x_1 x_2 x_3 x_4 x_5 => 0"
+      },
+      {
+        "name": "PcsmaThroughput.printedTransMat3.match_1",
+        "file": "Statements/Example3Node.lean",
+        "lines": null,
+        "sha256": "b95ee2dcc8f1ff83b061aefdf11773b47e7cf49b6f579bf0b0b305faaf185e2d",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Fin 2 \u2192 Fin 2 \u2192 Fin 2 \u2192 Fin 2 \u2192 Fin 2 \u2192 Fin 2 \u2192 Sort u_1) \u2192\n  (x x_1 x_2 x_3 x_4 x_5 : Fin 2) \u2192\n    (Unit \u2192 motive 0 0 0 0 0 0) \u2192\n      (Unit \u2192 motive 0 0 0 0 0 1) \u2192\n        (Unit \u2192 motive 0 0 0 0 1 0) \u2192\n          (Unit \u2192 motive 0 0 0 0 1 1) \u2192\n            (Unit \u2192 motive 0 0 0 1 0 0) \u2192\n              (Unit \u2192 motive 0 0 0 1 0 1) \u2192\n                (Unit \u2192 motive 0 0 0 1 1 0) \u2192\n                  (Unit \u2192 motive 0 0 0 1 1 1) \u2192\n                    (Unit \u2192 motive 0 0 1 0 0 0) \u2192\n                      (Unit \u2192 motive 0 0 1 1 0 0) \u2192\n                        (Unit \u2192 motive 0 1 0 0 0 0) \u2192\n                          (Unit \u2192 motive 0 1 1 0 0 0) \u2192\n                            (Unit \u2192 motive 1 0 0 0 0 0) \u2192\n                              (Unit \u2192 motive 1 0 0 0 0 1) \u2192\n                                (Unit \u2192 motive 1 0 1 0 0 0) \u2192\n                                  (Unit \u2192 motive 1 1 0 0 0 0) \u2192\n                                    (Unit \u2192 motive 1 1 1 0 0 0) \u2192\n                                      ((x x_6 x_7 x_8 x_9 x_10 : Fin 2) \u2192 motive x x_6 x_7 x_8 x_9 x_10) \u2192\n                                        motive x x_1 x_2 x_3 x_4 x_5 := fun motive x x_1 x_2 x_3 x_4 x_5 h_1 h_2 h_3 h_4 h_5 h_6 h_7 h_8 h_9 h_10 h_11 h_12 h_13 h_14 h_15 h_16 h_17 h_18 =>\n  dite (Eq x 0)\n    (Eq.ndrec_symm\n      (dite (Eq x_1 0)\n        (Eq.ndrec_symm\n          (dite (Eq x_2 0)\n            (Eq.ndrec_symm\n              (dite (Eq x_3 0)\n                (Eq.ndrec_symm\n                  (dite (Eq x_4 0)\n                    (Eq.ndrec_symm\n                      (dite (Eq x_5 0) (Eq.ndrec_symm (h_1 Unit.unit)) fun h_1 =>\n                        dite (Eq x_5 1) (Eq.ndrec_symm (h_2 Unit.unit)) fun h_2 => h_18 0 0 0 0 0 x_5))\n                    fun h_1 =>\n                    dite (Eq x_4 1)\n                      (Eq.ndrec_symm\n                        (dite (Eq x_5 0) (Eq.ndrec_symm (h_3 Unit.unit)) fun h_1 =>\n                          dite (Eq x_5 1) (Eq.ndrec_symm (h_4 Unit.unit)) fun h_2 => h_18 0 0 0 0 1 x_5))\n                      fun h_2 => h_18 0 0 0 0 x_4 x_5))\n                fun h_1 =>\n                dite (Eq x_3 1)\n                  (Eq.ndrec_symm\n                    (dite (Eq x_4 0)\n                      (Eq.ndrec_symm\n                        (dite (Eq x_5 0) (Eq.ndrec_symm (h_5 Unit.unit)) fun h_1 =>\n                          dite (Eq x_5 1) (Eq.ndrec_symm (h_6 Unit.unit)) fun h_2 => h_18 0 0 0 1 0 x_5))\n                      fun h_1 =>\n                      dite (Eq x_4 1)\n                        (Eq.ndrec_symm\n                          (dite (Eq x_5 0) (Eq.ndrec_symm (h_7 Unit.unit)) fun h_1 =>\n                            dite (Eq x_5 1) (Eq.ndrec_symm (h_8 Unit.unit)) fun h_2 => h_18 0 0 0 1 1 x_5))\n                        fun h_2 => h_18 0 0 0 1 x_4 x_5))\n                  fun h_2 => h_18 0 0 0 x_3 x_4 x_5))\n            fun h_1 =>\n            dite (Eq x_2 1)\n              (Eq.ndrec_symm\n                (dite (Eq x_3 0)\n                  (Eq.ndrec_symm\n                    (dite (Eq x_4 0)\n                      (Eq.ndrec_symm (dite (Eq x_5 0) (Eq.ndrec_symm (h_9 Unit.unit)) fun h_1 => h_18 0 0 1 0 0 x_5))\n                      fun h_1 => h_18 0 0 1 0 x_4 x_5))\n                  fun h_1 =>\n                  dite (Eq x_3 1)\n                    (Eq.ndrec_symm\n                      (dite (Eq x_4 0)\n                        (Eq.ndrec_symm (dite (Eq x_5 0) (Eq.ndrec_symm (h_10 Unit.unit)) fun h_1 => h_18 0 0 1 1 0 x_5))\n                        fun h_1 => h_18 0 0 1 1 x_4 x_5))\n                    fun h_2 => h_18 0 0 1 x_3 x_4 x_5))\n              fun h_2 => h_18 0 0 x_2 x_3 x_4 x_5))\n        fun h_1 =>\n        dite (Eq x_1 1)\n          (Eq.ndrec_symm\n            (dite (Eq x_2 0)\n              (Eq.ndrec_symm\n                (dite (Eq x_3 0)\n                  (Eq.ndrec_symm\n                    (dite (Eq x_4 0)\n                      (Eq.ndrec_symm (dite (Eq x_5 0) (Eq.ndrec_symm (h_11 Unit.unit)) fun h_1 => h_18 0 1 0 0 0 x_5))\n                      fun h_1 => h_18 0 1 0 0 x_4 x_5))\n                  fun h_1 => h_18 0 1 0 x_3 x_4 x_5))\n              fun h_1 =>\n              dite (Eq x_2 1)\n                (Eq.ndrec_symm\n                  (dite (Eq x_3 0)\n                    (Eq.ndrec_symm\n                      (dite (Eq x_4 0)\n                        (Eq.ndrec_symm (dite (Eq x_5 0) (Eq.ndrec_symm (h_12 Unit.unit)) fun h_1 => h_18 0 1 1 0 0 x_5))\n                        fun h_1 => h_18 0 1 1 0 x_4 x_5))\n                    fun h_1 => h_18 0 1 1 x_3 x_4 x_5))\n                fun h_2 => h_18 0 1 x_2 x_3 x_4 x_5))\n          fun h_2 => h_18 0 x_1 x_2 x_3 x_4 x_5))\n    fun h_1 =>\n    dite (Eq x 1)\n      (Eq.ndrec_symm\n        (dite (Eq x_1 0)\n          (Eq.ndrec_symm\n            (dite (Eq x_2 0)\n              (Eq.ndrec_symm\n                (dite (Eq x_3 0)\n                  (Eq.ndrec_symm\n                    (dite (Eq x_4 0)\n                      (Eq.ndrec_symm\n                        (dite (Eq x_5 0) (Eq.ndrec_symm (h_13 Unit.unit)) fun h_1 =>\n                          dite (Eq x_5 1) (Eq.ndrec_symm (h_14 Unit.unit)) fun h_2 => h_18 1 0 0 0 0 x_5))\n                      fun h_1 => h_18 1 0 0 0 x_4 x_5))\n                  fun h_1 => h_18 1 0 0 x_3 x_4 x_5))\n              fun h_1 =>\n              dite (Eq x_2 1)\n                (Eq.ndrec_symm\n                  (dite (Eq x_3 0)\n                    (Eq.ndrec_symm\n                      (dite (Eq x_4 0)\n                        (Eq.ndrec_symm (dite (Eq x_5 0) (Eq.ndrec_symm (h_15 Unit.unit)) fun h_1 => h_18 1 0 1 0 0 x_5))\n                        fun h_1 => h_18 1 0 1 0 x_4 x_5))\n                    fun h_1 => h_18 1 0 1 x_3 x_4 x_5))\n                fun h_2 => h_18 1 0 x_2 x_3 x_4 x_5))\n          fun h_1 =>\n          dite (Eq x_1 1)\n            (Eq.ndrec_symm\n              (dite (Eq x_2 0)\n                (Eq.ndrec_symm\n                  (dite (Eq x_3 0)\n                    (Eq.ndrec_symm\n                      (dite (Eq x_4 0)\n                        (Eq.ndrec_symm (dite (Eq x_5 0) (Eq.ndrec_symm (h_16 Unit.unit)) fun h_1 => h_18 1 1 0 0 0 x_5))\n                        fun h_1 => h_18 1 1 0 0 x_4 x_5))\n                    fun h_1 => h_18 1 1 0 x_3 x_4 x_5))\n                fun h_1 =>\n                dite (Eq x_2 1)\n                  (Eq.ndrec_symm\n                    (dite (Eq x_3 0)\n                      (Eq.ndrec_symm\n                        (dite (Eq x_4 0)\n                          (Eq.ndrec_symm\n                            (dite (Eq x_5 0) (Eq.ndrec_symm (h_17 Unit.unit)) fun h_1 => h_18 1 1 1 0 0 x_5))\n                          fun h_1 => h_18 1 1 1 0 x_4 x_5))\n                      fun h_1 => h_18 1 1 1 x_3 x_4 x_5))\n                  fun h_2 => h_18 1 1 x_2 x_3 x_4 x_5))\n            fun h_2 => h_18 1 x_1 x_2 x_3 x_4 x_5))\n      fun h_2 => h_18 x x_1 x_2 x_3 x_4 x_5"
+      },
+      {
+        "name": "PcsmaThroughput.setG1",
+        "file": "Statements/Theorem1.lean",
+        "lines": [
+          5,
+          7
+        ],
+        "sha256": "c9cc2fd4eebfcd73f04dd656d2d8757d7a194e0b4e6c82548ad5fcd41592f491",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192 [Fintype V] \u2192 PcsmaThroughput.State V 2 \u2192 Finset V := fun {V} [Fintype V] s => Finset.filter (fun i => Eq (\u2191(s i)) 1) Finset.univ"
+      },
+      {
+        "name": "PcsmaThroughput.setG2",
+        "file": "Statements/Theorem1.lean",
+        "lines": [
+          9,
+          12
+        ],
+        "sha256": "c4bd5d97c3152d54eb40c04f034e1fb55acbb9aa33c7376a7bb1e162e1adc67e",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192 [Fintype V] \u2192 (G : SimpleGraph V) \u2192 [DecidableRel G.Adj] \u2192 PcsmaThroughput.State V 2 \u2192 Finset V := fun {V} [Fintype V] G [DecidableRel G.Adj] s =>\n  Finset.filter (fun i => And (Eq (\u2191(s i)) 0) (Exists fun j => And (G.Adj i j) (Eq (\u2191(s j)) 1))) Finset.univ"
+      },
+      {
+        "name": "PcsmaThroughput.succProb",
+        "file": "Statements/Model.lean",
+        "lines": [
+          69,
+          73
+        ],
+        "sha256": "5e7c2e1c75a4a9a7f95410a70562182c7606301ad1fdf90751890a6aee96d975",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    [DecidableEq V] \u2192\n      (G : SimpleGraph V) \u2192 [DecidableRel G.Adj] \u2192 {T : Nat} \u2192 (V \u2192 Real) \u2192 PcsmaThroughput.State V T \u2192 V \u2192 Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] {T} p s i =>\n  Finset.univ.sum fun tx => ite (PcsmaThroughput.succTx G s tx i) (PcsmaThroughput.fullTxProb p tx) 0"
+      },
+      {
+        "name": "PcsmaThroughput.succTx",
+        "file": "Statements/Model.lean",
+        "lines": [
+          59,
+          62
+        ],
+        "sha256": "8c76d678f538051607d87d420a0695be4e2c94df52d5234f721e99318d7f791f",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192 SimpleGraph V \u2192 {T : Nat} \u2192 PcsmaThroughput.State V T \u2192 (V \u2192 Bool) \u2192 V \u2192 Prop := fun {V} G {T} s tx i =>\n  And (And (PcsmaThroughput.eligible G s i) (Eq (tx i) true))\n    (\u2200 (j : V), G.Adj i j \u2192 Not (And (PcsmaThroughput.eligible G s j) (Eq (tx j) true)))"
+      },
+      {
+        "name": "PcsmaThroughput.throughputEq17",
+        "file": "Statements/Model.lean",
+        "lines": [
+          75,
+          78
+        ],
+        "sha256": "5c91238d19a5d6841570ddc8dc47a924f7427ea4c869f88aadcde115f6da391e",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    [DecidableEq V] \u2192\n      (G : SimpleGraph V) \u2192\n        [DecidableRel G.Adj] \u2192 {T : Nat} \u2192 (V \u2192 Real) \u2192 (PcsmaThroughput.State V T \u2192 Real) \u2192 V \u2192 Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] {T} p \u03c0 i =>\n  HMul.hMul (\u2191T) (Finset.univ.sum fun s => HMul.hMul (\u03c0 s) (PcsmaThroughput.succProb G p s i))"
+      },
+      {
+        "name": "PcsmaThroughput.transProb",
+        "file": "Statements/Model.lean",
+        "lines": [
+          53,
+          57
+        ],
+        "sha256": "7d9bb83fa726f00a894ec73f17957168a3644cd5862b9dd7a00b4e7ab469a037",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192\n    [DecidableEq V] \u2192\n      (G : SimpleGraph V) \u2192\n        [DecidableRel G.Adj] \u2192\n          {T : Nat} \u2192 LT.lt 0 T \u2192 (V \u2192 Real) \u2192 PcsmaThroughput.State V T \u2192 PcsmaThroughput.State V T \u2192 Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] {T} hT p s s' =>\n  Finset.univ.sum fun tx => ite (Eq (PcsmaThroughput.nextState G hT s tx) s') (PcsmaThroughput.fullTxProb p tx) 0"
+      },
+      {
+        "name": "PcsmaThroughput.weightT2",
+        "file": "Statements/Theorem1.lean",
+        "lines": [
+          14,
+          18
+        ],
+        "sha256": "4dfca418945c994cff165f89c0cfd7c8e34a0bd9b57cf900801d4d5c24aef55c",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  [Fintype V] \u2192 (G : SimpleGraph V) \u2192 [DecidableRel G.Adj] \u2192 (V \u2192 Real) \u2192 PcsmaThroughput.State V 2 \u2192 Real := fun {V} [Fintype V] G [DecidableRel G.Adj] p s =>\n  HMul.hMul ((PcsmaThroughput.setG1 s).prod fun i => p i) ((PcsmaThroughput.setG2 G s).prod fun i => HSub.hSub 1 (p i))"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "PcsmaThroughput.example3Node_stmt",
+      "file": "Statements/Example3Node.lean",
+      "lines": [
+        56,
+        81
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "PcsmaThroughput.nextState",
+      "file": "Statements/Model.lean",
+      "lines": [
+        32,
+        41
+      ],
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "PcsmaThroughput.nextState._proof_1",
+      "file": "Statements/Model.lean",
+      "lines": null,
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "PcsmaThroughput.nextState._proof_2",
+      "file": "Statements/Model.lean",
+      "lines": null,
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "PcsmaThroughput.piT2",
+      "file": "Statements/Theorem1.lean",
+      "lines": [
+        25,
+        28
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    }
+  ],
+  "hypotheses": {
+    "declaration": "PcsmaThroughput.Examples.witness_example3Node",
+    "proposition": "\u2203 p\u2080 p\u2081 p\u2082 s s', (0 \u2264 p\u2080 \u2227 p\u2080 \u2264 1) \u2227 (0 \u2264 p\u2081 \u2227 p\u2081 \u2264 1) \u2227 0 \u2264 p\u2082 \u2227 p\u2082 \u2264 1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "file": "Examples/Witnesses.lean",
+    "lines": [
+      361,
+      366
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSMA Backoff Process Forms a Markov Chain · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · claim:csma_markov</p><h1>CSMA Backoff Process Forms a Markov Chain</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>We define the state of the system at time \( t \) as \( S(t) = (a_0(t), a_1(t), \dots, a_{n-1}(t)) \), where:
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSMA Backoff Process Forms a Markov Chain · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · claim:csma_markov</p><h1>CSMA Backoff Process Forms a Markov Chain</h1><p>Comparison pending</p><section><h2>Lean default values</h2><ul><li><strong>not assessed</strong> <br><code>ENNReal.toReal</code> in <code>PcsmaThroughput.csmaMarkov_stmt</code> (Statements/CsmaMarkov.lean L7) · ⊤.toReal = 0 (infinite values, expectations, or ∫⁻ integrals map silently to 0)</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState</code> (Statements/Model.lean L32) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState._proof_1</code> (Statements/Model.lean) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState._proof_2</code> (Statements/Model.lean) · a − b = 0 when b &gt; a</li></ul></section><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>We define the state of the system at time \( t \) as \( S(t) = (a_0(t), a_1(t), \dots, a_{n-1}(t)) \), where:
 \[
     a_i(t) = \max\{T - \text{(Time slots since node } i \text{ last transmitted)}, 0\}
 \]
@@ -24,4 +24,167 @@ The function \( f \) determines the next state using the current state $S(t)$ an
 \normalsize
 
 Considering the process \( \{S(t)\}_{t \geq 0} \), since the collection \( tx(1), tx(2), \dots \) is i.i.d. and independent of \( S(0) \), we can conclude from Lemma~\ref{lemma:markov_lemma} that \( \{S(t)\} \) forms a Markov chain.
-We have defined the state space and the transition probabilities, which lead to a Markov chain \(\{S(t)\}\). The Markov chain reaches a steady state as \( t \to \infty \), where the probability distribution over states converges to the stationary distribution \(\vec{\pi}\). In the following, we provide an explicit solution to find \(\vec{\pi}\) for the special case $T = 2$.</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=4">Paper PDF</a> · <a href="../proofs/index.html#/claim/claim%3Acsma_markov?view=lean">Lean source and verification evidence</a></p><p><strong>Next action · Proof agent</strong><br>Finish the Lean check.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>
+We have defined the state space and the transition probabilities, which lead to a Markov chain \(\{S(t)\}\). The Markov chain reaches a steady state as \( t \to \infty \), where the probability distribution over states converges to the stationary distribution \(\vec{\pi}\). In the following, we provide an explicit solution to find \(\vec{\pi}\) for the special case $T = 2$.</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=4">Paper PDF</a> · <a href="../proofs/index.html#/claim/claim%3Acsma_markov?view=lean">Lean source and verification evidence</a></p><details><summary>Inspect the exact Lean statement and definitions</summary><details><summary>PcsmaThroughput.csmaMarkov_stmt · Statements/CsmaMarkov.lean L7</summary><pre>/-- Section V State Process Markov Property &amp; Steady-State Convergence (lines 268-294, Eqs. (3)-(4)):
+    For any finite conflict graph `G`, packet length `T ≥ 1`, and access probabilities `p_i ∈ [0, 1]`:
+    (1) `transProb G hT p` is a row-stochastic transition matrix on `State V T`;
+    (2) Any realization `S(t+1) = nextState G hT (S(t)) (tx(t))` driven by i.i.d. Bernoulli(`p`)
+        transmission vectors `tx(t)` independent of `S(0)` forms a time-homogeneous Markov chain
+        with transition kernel `transProb G hT p`;
+    (3) When `0 &lt; p_i &lt; 1` for all `i`, there exists a unique stationary distribution `π`, and
+        for every initial probability distribution `μ₀`, `iterDist (transProb G hT p) k μ₀`
+        converges to `π` in `ℓ¹` (total variation) as `k → ∞`. -/
+def csmaMarkov_stmt : Prop :=
+  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (hT : 0 &lt; T) (p : V → ℝ),
+    (∀ i, 0 ≤ p i ∧ p i ≤ 1) →
+    (∀ s s&#x27;, 0 ≤ transProb G hT p s s&#x27;) ∧
+    (∀ s, ∑ s&#x27;, transProb G hT p s s&#x27; = 1) ∧
+    (∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+      [MeasurableSpace (State V T)] [DiscreteMeasurableSpace (State V T)]
+      [MeasurableSpace (V → Bool)] [DiscreteMeasurableSpace (V → Bool)]
+      (S0 : Ω → State V T) (tx : ℕ → Ω → (V → Bool)),
+      Measurable S0 →
+      (∀ t, Measurable (tx t)) →
+      iIndepFun (inputFamily S0 tx) μ →
+      (∀ t v, (μ {ω | tx t ω = v}).toReal = fullTxProb p v) →
+      let S := randomUpdate S0 tx (fun _ s v =&gt; nextState G hT s v)
+      ∀ (n : ℕ) (x : Fin (n + 1) → State V T) (y : State V T),
+        (μ ({ω | S (n + 1) ω = y} ∩ historyEvent S n x)).toReal =
+          transProb G hT p (x (Fin.last n)) y * (μ (historyEvent S n x)).toReal) ∧
+    ((∀ i, 0 &lt; p i ∧ p i &lt; 1) →
+      ∃ π : State V T → ℝ,
+        IsStationary (transProb G hT p) π ∧
+        (∀ π&#x27;, IsStationary (transProb G hT p) π&#x27; → π&#x27; = π) ∧
+        (∀ μ0 : State V T → ℝ, IsProbDist μ0 →
+          ∀ ε : ℝ, 0 &lt; ε → ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
+            ∑ s : State V T, |iterDist (transProb G hT p) k μ0 s - π s| &lt; ε))</pre></details><details><summary>PcsmaThroughput.IsProbDist · Statements/Model.lean L80</summary><pre>/-- Valid probability distribution on a finite state space `α`. -/
+def IsProbDist {α : Type*} [Fintype α] (π : α → ℝ) : Prop :=
+  (∀ x, 0 ≤ π x) ∧ ∑ x, π x = 1</pre></details><details><summary>PcsmaThroughput.IsStationary · Statements/Model.lean L93</summary><pre>/-- Stationary distribution condition `π P = π` together with `IsProbDist π`. -/
+def IsStationary {α : Type*} [Fintype α] (P : α → α → ℝ) (π : α → ℝ) : Prop :=
+  IsProbDist π ∧ stepDist P π = π</pre></details><details><summary>PcsmaThroughput.State · Statements/Model.lean L5</summary><pre>/-- State of the p-CSMA system: each node `i : V` holds its remaining busy slots
+    `a_i(t) ∈ {0, ..., T - 1}`. -/
+abbrev State (V : Type*) (T : ℕ) := V → Fin T</pre></details><details><summary>PcsmaThroughput.eligible · Statements/Model.lean L9</summary><pre>/-- Node `i` is eligible to transmit in state `s` iff `s i = 0` and `s j = 0`
+    for every neighbor `j` of `i` in the conflict graph `G`. -/
+def eligible {V : Type*} (G : SimpleGraph V) {T : ℕ} (s : State V T) (i : V) : Prop :=
+  (s i).val = 0 ∧ ∀ j, G.Adj i j → (s j).val = 0</pre></details><details><summary>PcsmaThroughput.fullTxProb · Statements/Model.lean L43</summary><pre>/-- Joint probability of a full independent Bernoulli(`p_i`) transmission vector `tx : V → Bool`. -/
+def fullTxProb {V : Type*} [Fintype V] (p : V → ℝ) (tx : V → Bool) : ℝ :=
+  ∏ i : V, if tx i then p i else 1 - p i</pre></details><details><summary>PcsmaThroughput.historyEvent · Statements/Lemma1.lean L30</summary><pre>/-- Event that the process history `(X₀, ..., X_n)` equals `x : Fin (n + 1) → S`. -/
+def historyEvent {Ω S : Type} (X : ℕ → Ω → S) (n : ℕ) (x : Fin (n + 1) → S) : Set Ω :=
+  {ω | ∀ k : Fin (n + 1), X k.val ω = x k}</pre></details><details><summary>PcsmaThroughput.inputFamily · Statements/Lemma1.lean L18</summary><pre>/-- Combined family of inputs `(X₀, U₁, U₂, ...)` for expressing mutual independence via `iIndepFun`. -/
+def inputFamily {Ω S U : Type} (X0 : Ω → S) (U_seq : ℕ → Ω → U) :
+    ∀ k : Option ℕ, Ω → inputType S U k
+  | none =&gt; X0
+  | some n =&gt; U_seq n</pre></details><details><summary>PcsmaThroughput.inputType · Statements/Lemma1.lean L7</summary><pre>/-- Type family indexing the initial state `X₀ : Ω → S` (at `none`) and independent
+    innovations `U_{n+1} : Ω → U` (at `some n`). -/
+def inputType (S U : Type) : Option ℕ → Type
+  | none =&gt; S
+  | some _ =&gt; U</pre></details><details><summary>PcsmaThroughput.instDecidableEligible · Statements/Model.lean L14</summary><pre>instance instDecidableEligible {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (s : State V T) (i : V) : Decidable (eligible G s i) :=
+  inferInstanceAs (Decidable ((s i).val = 0 ∧ ∀ j, G.Adj i j → (s j).val = 0))</pre></details><details><summary>PcsmaThroughput.instMeasurableSpaceInputType · Statements/Lemma1.lean L13</summary><pre>instance instMeasurableSpaceInputType {S U : Type} [mS : MeasurableSpace S] [mU : MeasurableSpace U] :
+    ∀ k : Option ℕ, MeasurableSpace (inputType S U k)
+  | none =&gt; mS
+  | some _ =&gt; mU</pre></details><details><summary>PcsmaThroughput.iterDist · Statements/Model.lean L88</summary><pre>/-- `k`-step pushforward of a distribution `μ` by transition kernel `P`. -/
+def iterDist {α : Type*} [Fintype α] (P : α → α → ℝ) : ℕ → (α → ℝ) → (α → ℝ)
+  | 0, μ =&gt; μ
+  | k + 1, μ =&gt; stepDist P (iterDist P k μ)</pre></details><details><summary>PcsmaThroughput.nextState · Statements/Model.lean L32</summary><pre>/-- Deterministic one-step state update function `f(s, tx)` from Eqs. (3)-(4).
+    If node `i` is eligible and `tx i = true`, node `i` transmits and enters counter `T - 1`;
+    otherwise its counter decrements as `max(0, s i - 1)`. -/
+def nextState {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (hT : 0 &lt; T) (s : State V T) (tx : V → Bool) : State V T :=
+  fun i =&gt;
+    if eligible G s i ∧ tx i = true then
+      ⟨T - 1, Nat.sub_lt hT Nat.one_pos⟩
+    else
+      ⟨(s i).val - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) (s i).isLt⟩</pre></details><details><summary>PcsmaThroughput.randomUpdate · Statements/Lemma1.lean L24</summary><pre>/-- Discrete-time process defined recursively by `X₀` and `X_{n+1} = h_n(X_n, U_{n+1})`. -/
+def randomUpdate {Ω S U : Type} (X0 : Ω → S) (U_seq : ℕ → Ω → U)
+    (h : ℕ → S → U → S) : ℕ → Ω → S
+  | 0 =&gt; X0
+  | n + 1 =&gt; fun ω =&gt; h n (randomUpdate X0 U_seq h n ω) (U_seq n ω)</pre></details><details><summary>PcsmaThroughput.stepDist · Statements/Model.lean L84</summary><pre>/-- One-step pushforward of a distribution `μ` by a transition kernel `P`. -/
+def stepDist {α : Type*} [Fintype α] (P : α → α → ℝ) (μ : α → ℝ) : α → ℝ :=
+  fun s&#x27; =&gt; ∑ s, μ s * P s s&#x27;</pre></details><details><summary>PcsmaThroughput.transProb · Statements/Model.lean L53</summary><pre>/-- One-step transition probability `P(s, s&#x27;)` of the p-CSMA Markov chain, defined directly
+    from the i.i.d. Bernoulli transmission vector `tx` and deterministic update `f(s, tx)`. -/
+def transProb {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (hT : 0 &lt; T) (p : V → ℝ) (s s&#x27; : State V T) : ℝ :=
+  ∑ tx : V → Bool, if nextState G hT s tx = s&#x27; then fullTxProb p tx else 0</pre></details></details><details><summary>Inspect the checked hypotheses example · PcsmaThroughput.Examples.witness_csmaMarkov · Examples/Witnesses.lean L206</summary><p>Proves: <code>(∃ V inst inst G inst T p s s&#x27;, 0 &lt; T ∧ ∀ (i : V), 0 ≤ p i ∧ p i ≤ 1) ∧
+  (∃ V inst inst G inst T p s, 0 &lt; T ∧ ∀ (i : V), 0 ≤ p i ∧ p i ≤ 1) ∧
+    (∃ V inst inst_1 G inst_2 T p Ω inst_3 μ inst_4 inst_5 S0 tx n x y,
+        0 &lt; T ∧
+          (∀ (i : V), 0 ≤ p i ∧ p i ≤ 1) ∧
+            MeasureTheory.IsProbabilityMeasure μ ∧
+              DiscreteMeasurableSpace (PcsmaThroughput.State V T) ∧
+                DiscreteMeasurableSpace (V → Bool) ∧
+                  Measurable S0 ∧
+                    (∀ (t : ℕ), Measurable (tx t)) ∧
+                      ProbabilityTheory.iIndepFun (PcsmaThroughput.inputFamily S0 tx) μ ∧
+                        ∀ (t : ℕ) (v : V → Bool), (μ {ω | tx t ω = v}).toReal = PcsmaThroughput.fullTxProb p v) ∧
+      (∃ V inst inst_1 G inst_2 T,
+          ∃ (hT : 0 &lt; T),
+            ∃ p π&#x27;,
+              (∀ (i : V), 0 ≤ p i ∧ p i ≤ 1) ∧
+                (∀ (i : V), 0 &lt; p i ∧ p i &lt; 1) ∧ PcsmaThroughput.IsStationary (PcsmaThroughput.transProb G hT p) π&#x27;) ∧
+        ∃ V inst inst_1 G inst_2 T p μ0 ε N k,
+          0 &lt; T ∧
+            (∀ (i : V), 0 ≤ p i ∧ p i ≤ 1) ∧
+              (∀ (i : V), 0 &lt; p i ∧ p i &lt; 1) ∧ PcsmaThroughput.IsProbDist μ0 ∧ 0 &lt; ε ∧ N ≤ k</code></p><pre>/-- Non-degenerate witness for `csmaMarkov_stmt` on `pathGraph3` (`Fin 3`) and `edgeGraph2` (`Fin 2`). -/
+theorem witness_csmaMarkov :
+    (∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
+      (T : ℕ) (p : V → ℝ) (s s&#x27; : State V T),
+      0 &lt; T ∧ ∀ i : V, 0 ≤ p i ∧ p i ≤ 1) ∧
+    (∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
+      (T : ℕ) (p : V → ℝ) (s : State V T),
+      0 &lt; T ∧ ∀ i : V, 0 ≤ p i ∧ p i ≤ 1) ∧
+    (∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
+      (T : ℕ) (p : V → ℝ) (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω)
+      (_ : MeasurableSpace (State V T)) (_ : MeasurableSpace (V → Bool))
+      (S0 : Ω → State V T) (tx : ℕ → Ω → (V → Bool))
+      (n : ℕ) (x : Fin (n + 1) → State V T) (y : State V T),
+      0 &lt; T ∧ (∀ i : V, 0 ≤ p i ∧ p i ≤ 1) ∧
+      IsProbabilityMeasure μ ∧
+      DiscreteMeasurableSpace (State V T) ∧
+      DiscreteMeasurableSpace (V → Bool) ∧
+      Measurable S0 ∧ (∀ t, Measurable (tx t)) ∧
+      iIndepFun (inputFamily S0 tx) μ ∧
+      ∀ t v, (μ {ω | tx t ω = v}).toReal = fullTxProb p v) ∧
+    (∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
+      (T : ℕ) (hT : 0 &lt; T) (p : V → ℝ) (π&#x27; : State V T → ℝ),
+      (∀ i : V, 0 ≤ p i ∧ p i ≤ 1) ∧
+      (∀ i : V, 0 &lt; p i ∧ p i &lt; 1) ∧
+      IsStationary (transProb G hT p) π&#x27;) ∧
+    (∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
+      (T : ℕ) (p : V → ℝ) (μ0 : State V T → ℝ) (ε : ℝ) (N k : ℕ),
+      0 &lt; T ∧ (∀ i : V, 0 ≤ p i ∧ p i ≤ 1) ∧ (∀ i : V, 0 &lt; p i ∧ p i &lt; 1) ∧
+      IsProbDist μ0 ∧ 0 &lt; ε ∧ N ≤ k) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact ⟨Fin 3, inferInstance, inferInstance, pathGraph3, inferInstance, 2,
+      mkProb3 (1 / 2) (1 / 2) (1 / 2), mkState3 0 0 0, mkState3 0 0 1,
+      by decide, fun i =&gt; by fin_cases i &lt;;&gt; norm_num [mkProb3]⟩
+  · exact ⟨Fin 3, inferInstance, inferInstance, pathGraph3, inferInstance, 2,
+      mkProb3 (1 / 2) (1 / 2) (1 / 2), mkState3 0 0 0,
+      by decide, fun i =&gt; by fin_cases i &lt;;&gt; norm_num [mkProb3]⟩
+  · let _ : MeasurableSpace Unit := ⊤
+    let _ : MeasurableSpace (State (Fin 3) 1) := ⊤
+    let _ : MeasurableSpace (Fin 3 → Bool) := ⊤
+    refine ⟨Fin 3, inferInstance, inferInstance, pathGraph3, inferInstance, 1,
+      mkProb3 1 0 0, Unit, ⊤, Measure.dirac (), ⊤, ⊤,
+      fun _ =&gt; state3T1, fun _ _ =&gt; tx0Only, 0, fun _ =&gt; state3T1, state3T1,
+      by decide, fun i =&gt; by fin_cases i &lt;;&gt; norm_num [mkProb3],
+      inferInstance, ⟨fun _ =&gt; trivial⟩, ⟨fun _ =&gt; trivial⟩,
+      measurable_const, fun _ =&gt; measurable_const, iIndepFun_dirac _, ?_⟩
+    intro t v
+    rw [fullTxProb_p100 v]
+    by_cases hv : v = tx0Only
+    · subst hv
+      have hset : {ω : Unit | tx0Only = tx0Only} = Set.univ := by ext u; simp
+      rw [if_pos rfl, hset, Measure.dirac_apply&#x27; () MeasurableSet.univ, Set.indicator_univ]
+      simp
+    · have hset : {ω : Unit | tx0Only = v} = ∅ := by
+        ext u; simp [Ne.symm hv]
+      rw [if_neg hv, hset, measure_empty]
+      simp
+  · exact ⟨Fin 2, inferInstance, inferInstance, edgeGraph2, inferInstance, 2, by decide,
+      fun _ =&gt; 1 / 2, piEdge2Half,
+      fun _ =&gt; by norm_num, fun _ =&gt; by norm_num, isStationary_edge2_half⟩
+  · exact ⟨Fin 2, inferInstance, inferInstance, edgeGraph2, inferInstance, 2,
+      fun _ =&gt; 1 / 2, piEdge2Half, 1 / 10, 0, 1,
+      by decide, fun _ =&gt; by norm_num, fun _ =&gt; by norm_num,
+      isStationary_edge2_half.1, by norm_num, by decide⟩</pre></details><p><strong>Next action · Proof agent</strong><br>Prepare independent paper and Lean readings.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

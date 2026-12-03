@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product-Form Stationary Distribution for T = 2 · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · thm:stat_dist</p><h1>Product-Form Stationary Distribution for T = 2</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{theorem}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product-Form Stationary Distribution for T = 2 · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · thm:stat_dist</p><h1>Product-Form Stationary Distribution for T = 2</h1><p>Comparison pending</p><section><h2>Lean default values</h2><ul><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState</code> (Statements/Model.lean L32) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState._proof_1</code> (Statements/Model.lean) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState._proof_2</code> (Statements/Model.lean) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HDiv.hDiv</code> on ℝ in <code>PcsmaThroughput.piT2</code> (Statements/Theorem1.lean L25) · x / 0 = 0</li></ul></section><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{theorem}
     For $T=2$, the stationary distribution $\vec{\pi}$ is given by
     \begin{align}\label{eqn:stat_dist}
     \pi_{(s_1, s_2, \ldots, s_n)} = \frac{\prod_{i \in \mathcal{G}_1}p_i \prod_{i \in \mathcal{G}_2} (1-p_i)}{Z},
@@ -54,4 +54,75 @@ Similarly, from symmetry, it can be easily seen that,
 
 Thus, the detailed balance is satisfied. 
 \end{proof}
-\end{theorem}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=4">Paper PDF</a> · <a href="../proofs/index.html#/claim/thm%3Astat_dist?view=lean">Lean source and verification evidence</a></p><p><strong>Next action · Proof agent</strong><br>Finish the Lean check.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>
+\end{theorem}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=4">Paper PDF</a> · <a href="../proofs/index.html#/claim/thm%3Astat_dist?view=lean">Lean source and verification evidence</a></p><details><summary>Inspect the exact Lean statement and definitions</summary><details><summary>PcsmaThroughput.theorem1_stmt · Statements/Theorem1.lean L30</summary><pre>/-- Theorem 1 (Section V, Eqs. (5)-(16)): For `T = 2` on any finite conflict graph `G`
+    and access probabilities `p_i ∈ [0, 1]`, the partition function `Z` is strictly positive,
+    `piT2` is a valid probability distribution satisfying detailed balance and stationarity
+    for the `T = 2` p-CSMA Markov chain; moreover, when `0 &lt; p_i &lt; 1`, `piT2` is the unique
+    stationary distribution. -/
+def theorem1_stmt : Prop :=
+  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (p : V → ℝ),
+    (∀ i, 0 ≤ p i ∧ p i ≤ 1) →
+      0 &lt; normZ G p ∧
+      IsProbDist (piT2 G p) ∧
+      SatisfiesDetailedBalance (transProb G (by decide : 0 &lt; 2) p) (piT2 G p) ∧
+      IsStationary (transProb G (by decide : 0 &lt; 2) p) (piT2 G p) ∧
+      ((∀ i, 0 &lt; p i ∧ p i &lt; 1) →
+        ∀ μ : State V 2 → ℝ, IsStationary (transProb G (by decide : 0 &lt; 2) p) μ → μ = piT2 G p)</pre></details><details><summary>PcsmaThroughput.IsProbDist · Statements/Model.lean L80</summary><pre>/-- Valid probability distribution on a finite state space `α`. -/
+def IsProbDist {α : Type*} [Fintype α] (π : α → ℝ) : Prop :=
+  (∀ x, 0 ≤ π x) ∧ ∑ x, π x = 1</pre></details><details><summary>PcsmaThroughput.IsStationary · Statements/Model.lean L93</summary><pre>/-- Stationary distribution condition `π P = π` together with `IsProbDist π`. -/
+def IsStationary {α : Type*} [Fintype α] (P : α → α → ℝ) (π : α → ℝ) : Prop :=
+  IsProbDist π ∧ stepDist P π = π</pre></details><details><summary>PcsmaThroughput.SatisfiesDetailedBalance · Statements/Model.lean L97</summary><pre>/-- Detailed balance condition `π(s₁) P(s₁, s₂) = π(s₂) P(s₂, s₁)` for all states `s₁, s₂`. -/
+def SatisfiesDetailedBalance {α : Type*} (P : α → α → ℝ) (π : α → ℝ) : Prop :=
+  ∀ s₁ s₂, π s₁ * P s₁ s₂ = π s₂ * P s₂ s₁</pre></details><details><summary>PcsmaThroughput.State · Statements/Model.lean L5</summary><pre>/-- State of the p-CSMA system: each node `i : V` holds its remaining busy slots
+    `a_i(t) ∈ {0, ..., T - 1}`. -/
+abbrev State (V : Type*) (T : ℕ) := V → Fin T</pre></details><details><summary>PcsmaThroughput.eligible · Statements/Model.lean L9</summary><pre>/-- Node `i` is eligible to transmit in state `s` iff `s i = 0` and `s j = 0`
+    for every neighbor `j` of `i` in the conflict graph `G`. -/
+def eligible {V : Type*} (G : SimpleGraph V) {T : ℕ} (s : State V T) (i : V) : Prop :=
+  (s i).val = 0 ∧ ∀ j, G.Adj i j → (s j).val = 0</pre></details><details><summary>PcsmaThroughput.fullTxProb · Statements/Model.lean L43</summary><pre>/-- Joint probability of a full independent Bernoulli(`p_i`) transmission vector `tx : V → Bool`. -/
+def fullTxProb {V : Type*} [Fintype V] (p : V → ℝ) (tx : V → Bool) : ℝ :=
+  ∏ i : V, if tx i then p i else 1 - p i</pre></details><details><summary>PcsmaThroughput.instDecidableEligible · Statements/Model.lean L14</summary><pre>instance instDecidableEligible {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (s : State V T) (i : V) : Decidable (eligible G s i) :=
+  inferInstanceAs (Decidable ((s i).val = 0 ∧ ∀ j, G.Adj i j → (s j).val = 0))</pre></details><details><summary>PcsmaThroughput.nextState · Statements/Model.lean L32</summary><pre>/-- Deterministic one-step state update function `f(s, tx)` from Eqs. (3)-(4).
+    If node `i` is eligible and `tx i = true`, node `i` transmits and enters counter `T - 1`;
+    otherwise its counter decrements as `max(0, s i - 1)`. -/
+def nextState {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (hT : 0 &lt; T) (s : State V T) (tx : V → Bool) : State V T :=
+  fun i =&gt;
+    if eligible G s i ∧ tx i = true then
+      ⟨T - 1, Nat.sub_lt hT Nat.one_pos⟩
+    else
+      ⟨(s i).val - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) (s i).isLt⟩</pre></details><details><summary>PcsmaThroughput.normZ · Statements/Theorem1.lean L20</summary><pre>/-- Normalization constant (partition function) `Z = ∑_s w(s)` for `T = 2`. -/
+def normZ {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (p : V → ℝ) : ℝ :=
+  ∑ s : State V 2, weightT2 G p s</pre></details><details><summary>PcsmaThroughput.piT2 · Statements/Theorem1.lean L25</summary><pre>/-- Product-form stationary distribution `π_s = w(s) / Z` for `T = 2` (Eq. (5)). -/
+noncomputable def piT2 {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (p : V → ℝ) (s : State V 2) : ℝ :=
+  weightT2 G p s / normZ G p</pre></details><details><summary>PcsmaThroughput.setG1 · Statements/Theorem1.lean L5</summary><pre>/-- Set `𝒢₁(s) = { i : s_i = 1 }` of nodes currently busy in state `s` (for `T = 2`, Eq. (6)). -/
+def setG1 {V : Type*} [Fintype V] (s : State V 2) : Finset V :=
+  Finset.univ.filter (fun i =&gt; (s i).val = 1)</pre></details><details><summary>PcsmaThroughput.setG2 · Statements/Theorem1.lean L9</summary><pre>/-- Set `𝒢₂(s) = { i : s_i = 0 and s_j = 1 for some neighbor j of i }` (for `T = 2`, Eqs. (7),(10),(12)). -/
+def setG2 {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (s : State V 2) : Finset V :=
+  Finset.univ.filter (fun i =&gt; (s i).val = 0 ∧ ∃ j, G.Adj i j ∧ (s j).val = 1)</pre></details><details><summary>PcsmaThroughput.stepDist · Statements/Model.lean L84</summary><pre>/-- One-step pushforward of a distribution `μ` by a transition kernel `P`. -/
+def stepDist {α : Type*} [Fintype α] (P : α → α → ℝ) (μ : α → ℝ) : α → ℝ :=
+  fun s&#x27; =&gt; ∑ s, μ s * P s s&#x27;</pre></details><details><summary>PcsmaThroughput.transProb · Statements/Model.lean L53</summary><pre>/-- One-step transition probability `P(s, s&#x27;)` of the p-CSMA Markov chain, defined directly
+    from the i.i.d. Bernoulli transmission vector `tx` and deterministic update `f(s, tx)`. -/
+def transProb {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (hT : 0 &lt; T) (p : V → ℝ) (s s&#x27; : State V T) : ℝ :=
+  ∑ tx : V → Bool, if nextState G hT s tx = s&#x27; then fullTxProb p tx else 0</pre></details><details><summary>PcsmaThroughput.weightT2 · Statements/Theorem1.lean L14</summary><pre>/-- Unnormalized product-form weight for `T = 2` (numerator of Eq. (5)):
+    `w(s) = (∏_{i ∈ 𝒢₁(s)} p_i) * (∏_{i ∈ 𝒢₂(s)} (1 - p_i))`. -/
+def weightT2 {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (p : V → ℝ) (s : State V 2) : ℝ :=
+  (∏ i ∈ setG1 s, p i) * (∏ i ∈ setG2 G s, (1 - p i))</pre></details></details><details><summary>Inspect the checked hypotheses example · PcsmaThroughput.Examples.witness_theorem1 · Examples/Witnesses.lean L270</summary><p>Proves: <code>∃ V inst inst_1 G inst_2 p μ,
+  (∀ (i : V), 0 ≤ p i ∧ p i ≤ 1) ∧
+    (∀ (i : V), 0 &lt; p i ∧ p i &lt; 1) ∧
+      PcsmaThroughput.IsStationary (PcsmaThroughput.transProb G PcsmaThroughput.theorem1_stmt._proof_1 p) μ</code></p><pre>/-- Non-degenerate witness for `theorem1_stmt` on `edgeGraph2` (`Fin 2`) with `p = (1/2, 1/2)`. -/
+theorem witness_theorem1 :
+    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj)
+      (p : V → ℝ) (μ : State V 2 → ℝ),
+      (∀ i : V, 0 ≤ p i ∧ p i ≤ 1) ∧
+      (∀ i : V, 0 &lt; p i ∧ p i &lt; 1) ∧
+      IsStationary (transProb G (by decide : 0 &lt; 2) p) μ :=
+  ⟨Fin 2, inferInstance, inferInstance, edgeGraph2, inferInstance,
+    fun _ =&gt; 1 / 2, piEdge2Half,
+    fun _ =&gt; by norm_num, fun _ =&gt; by norm_num, isStationary_edge2_half⟩</pre></details><p><strong>Next action · Proof agent</strong><br>Prepare independent paper and Lean readings.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

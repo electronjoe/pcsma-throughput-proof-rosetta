@@ -37,8 +37,8 @@ def historyEvent {Ω S : Type} (X : ℕ → Ω → S) (n : ℕ) (x : Fin (n + 1)
     and in conditional-probability form whenever the history event has nonzero measure). -/
 def lemma1_stmt : Prop :=
   ∀ {Ω S U : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
-    [MeasurableSpace S] [DiscreteMeasurableSpace S]
-    [MeasurableSpace U] [DiscreteMeasurableSpace U]
+    [Countable S] [MeasurableSpace S] [DiscreteMeasurableSpace S]
+    [Countable U] [MeasurableSpace U] [DiscreteMeasurableSpace U]
     (X0 : Ω → S) (U_seq : ℕ → Ω → U) (h : ℕ → S → U → S),
     Measurable X0 →
     (∀ n, Measurable (U_seq n)) →

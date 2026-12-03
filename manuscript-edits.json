@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "edits": {
+    "thm1-eq7-neighbor-typo": {
+      "claim": "thm:stat_dist",
+      "edition": "arXiv:2503.09869v1",
+      "location": "Section V, Theorem 1, Eq. (7) (new_main.tex L307)",
+      "original": "\\mathcal{G}_2 = \\{ i: s_i = 0, \\text{ and } s_j = 1 \\text{ for some neighbour of } j\\}.",
+      "replacement": "\\mathcal{G}_2 = \\{ i: s_i = 0, \\text{ and } s_j = 1 \\text{ for some neighbor } j \\text{ of } i\\}.",
+      "reason": "Typo in Eq. (7) writes \"neighbour of j\" instead of \"neighbor j of i\" (already written correctly in Eqs. (10) and (12) of the proof).",
+      "status": "Proposed"
+    },
+    "alg1-line396-neighbor-guard": {
+      "claim": "claim:alg1_general_t",
+      "edition": "arXiv:2503.09869v1",
+      "location": "Section V, Algorithm 1, succMat loop (new_main.tex L395-L399)",
+      "original": "\\If{ = 1$}\n    \\State $\\text{succMat}[s_t, i] \\gets \\text{succMat}[s_t, i] + \\rlap{$}$\n\\EndIf",
+      "replacement": "\\If{ = 1$ and  = 0$ for all  \\in N(i)$}\n    \\State $\\text{succMat}[s_t, i] \\gets \\text{succMat}[s_t, i] + \\rlap{$}$\n\\EndIf",
+      "reason": "Printed Algorithm 1 checks only tx_i = 1 when accumulating succMat[s_t, i], omitting the collision-free condition that no neighbor j in N(i) transmits simultaneously (Section III L197, Eq. (17), and Eq. (18)).",
+      "status": "Proposed"
+    },
+    "alg1-line408-factor-T": {
+      "claim": "claim:alg1_general_t",
+      "edition": "arXiv:2503.09869v1",
+      "location": "Section V, Algorithm 1, throughput loop (new_main.tex L408)",
+      "original": "\\State $\\text{throughput}[i] \\gets \\text{throughput}[i] + \\text{succMat}[s, i] \\cdot \\rlap{$\\pi[s]$}$",
+      "replacement": "\\State $\\text{throughput}[i] \\gets \\text{throughput}[i] + T \\cdot \\text{succMat}[s, i] \\cdot \\rlap{$\\pi[s]$}$",
+      "reason": "Printed Algorithm 1 omits the packet duration multiplier T required by Eq. (17) (S_i = T * sum_s pi(s) R_i(s)) and applied in Eq. (18) (factor 2 for T = 2).",
+      "status": "Proposed"
+    }
+  }
+}

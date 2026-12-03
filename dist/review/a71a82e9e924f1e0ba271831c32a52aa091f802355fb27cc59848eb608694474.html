@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3-Node Non-Complete Graph Closed-Form Throughput (Eq. 18) · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · claim:example_3node_eq18</p><h1>3-Node Non-Complete Graph Closed-Form Throughput (Eq. 18)</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>As an example, consider the network topology shown in figure.\ref{fig:3nodes_non_com};  with parameters \( T = 2 \) and \( \sigma = 1 \), the corresponding Markov chain state space is defined as follows, and the Markov chain for this system is illustrated in figure~\ref{fig:MarkoveExample}.
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3-Node Non-Complete Graph Closed-Form Throughput (Eq. 18) · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · claim:example_3node_eq18</p><h1>3-Node Non-Complete Graph Closed-Form Throughput (Eq. 18)</h1><p>Comparison pending</p><section><h2>Lean default values</h2><ul><li><strong>not assessed</strong> <br><code>HDiv.hDiv</code> on ℝ in <code>PcsmaThroughput.example3Node_stmt</code> (Statements/Example3Node.lean L56) · x / 0 = 0</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState</code> (Statements/Model.lean L32) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState._proof_1</code> (Statements/Model.lean) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HSub.hSub</code> on ℕ in <code>PcsmaThroughput.nextState._proof_2</code> (Statements/Model.lean) · a − b = 0 when b &gt; a</li><li><strong>not assessed</strong> <br><code>HDiv.hDiv</code> on ℝ in <code>PcsmaThroughput.piT2</code> (Statements/Theorem1.lean L25) · x / 0 = 0</li></ul></section><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>As an example, consider the network topology shown in figure.\ref{fig:3nodes_non_com};  with parameters \( T = 2 \) and \( \sigma = 1 \), the corresponding Markov chain state space is defined as follows, and the Markov chain for this system is illustrated in figure~\ref{fig:MarkoveExample}.
 
 \begin{figure}[h!]
     \centering
@@ -66,4 +66,123 @@ S_0 &amp;= 2\cdot\left(\frac{p_0 q_1 q_2 + p_0 q_1 p_2 + q_1 p_0 p_2}{1 + q_1 p_
 S_1 &amp;= 2\cdot\left(\frac{q_0 p_1 q_2}{1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2}\right), \nonumber \\[2mm]
 S_2 &amp;= 2\cdot\left(\frac{p_0 q_1 p_2 + q_0 q_1 p_2 + p_0 q_1 p_2}{1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2}\right).
 \label{eqn:3rates}
-\end{align}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=6">Paper PDF</a> · <a href="../proofs/index.html#/claim/claim%3Aexample_3node_eq18?view=lean">Lean source and verification evidence</a></p><p><strong>Next action · Proof agent</strong><br>Finish the Lean check.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>
+\end{align}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=6">Paper PDF</a> · <a href="../proofs/index.html#/claim/claim%3Aexample_3node_eq18?view=lean">Lean source and verification evidence</a></p><details><summary>Inspect the exact Lean statement and definitions</summary><details><summary>PcsmaThroughput.example3Node_stmt · Statements/Example3Node.lean L56</summary><pre>/-- Section V 3-Node Non-Complete Graph Worked Example (lines 484-552, Eq. (18)):
+    For `pathGraph3` with `T = 2` and `p₀, p₁, p₂ ∈ [0, 1]` (writing `q_i = 1 - p_i`):
+    (1) Every entry of the general transition kernel matches the printed 8 × 8 matrix;
+    (2) The normalization constant `normZ` equals `denom3 p₀ p₁ p₂` and `π₀₀₀, π₀₀₁, π₁₀₀`
+        match lines 538-540;
+    (3) The saturation throughputs `S₀, S₁, S₂` match the closed-form formulas in Eq. (18). -/
+def example3Node_stmt : Prop :=
+  ∀ (p₀ p₁ p₂ : ℝ),
+    (0 ≤ p₀ ∧ p₀ ≤ 1) → (0 ≤ p₁ ∧ p₁ ≤ 1) → (0 ≤ p₂ ∧ p₂ ≤ 1) →
+    let p := mkProb3 p₀ p₁ p₂
+    let q₀ := 1 - p₀
+    let q₁ := 1 - p₁
+    let q₂ := 1 - p₂
+    let Z := denom3 p₀ p₁ p₂
+    (∀ s s&#x27; : State (Fin 3) 2,
+      transProb pathGraph3 (by decide : 0 &lt; 2) p s s&#x27; = printedTransMat3 p₀ p₁ p₂ s s&#x27;) ∧
+    normZ pathGraph3 p = Z ∧
+    piT2 pathGraph3 p (mkState3 0 0 0) = 1 / Z ∧
+    piT2 pathGraph3 p (mkState3 0 0 1) = (q₁ * p₂) / Z ∧
+    piT2 pathGraph3 p (mkState3 1 0 0) = (p₀ * q₁) / Z ∧
+    throughputEq17 pathGraph3 p (piT2 pathGraph3 p) 0 =
+      2 * ((p₀ * q₁ * q₂ + p₀ * q₁ * p₂ + q₁ * p₀ * p₂) / Z) ∧
+    throughputEq17 pathGraph3 p (piT2 pathGraph3 p) 1 =
+      2 * ((q₀ * p₁ * q₂) / Z) ∧
+    throughputEq17 pathGraph3 p (piT2 pathGraph3 p) 2 =
+      2 * ((p₀ * q₁ * p₂ + q₀ * q₁ * p₂ + p₀ * q₁ * p₂) / Z)</pre></details><details><summary>PcsmaThroughput.State · Statements/Model.lean L5</summary><pre>/-- State of the p-CSMA system: each node `i : V` holds its remaining busy slots
+    `a_i(t) ∈ {0, ..., T - 1}`. -/
+abbrev State (V : Type*) (T : ℕ) := V → Fin T</pre></details><details><summary>PcsmaThroughput.denom3 · Statements/Example3Node.lean L27</summary><pre>/-- Closed-form denominator `Z₃ = 1 + q₁ p₂ + q₁ p₀ + p₁ + q₁ p₀ p₂` from Section V (lines 538-550). -/
+def denom3 (p₀ p₁ p₂ : ℝ) : ℝ :=
+  1 + (1 - p₁) * p₂ + (1 - p₁) * p₀ + p₁ + (1 - p₁) * p₀ * p₂</pre></details><details><summary>PcsmaThroughput.eligible · Statements/Model.lean L9</summary><pre>/-- Node `i` is eligible to transmit in state `s` iff `s i = 0` and `s j = 0`
+    for every neighbor `j` of `i` in the conflict graph `G`. -/
+def eligible {V : Type*} (G : SimpleGraph V) {T : ℕ} (s : State V T) (i : V) : Prop :=
+  (s i).val = 0 ∧ ∀ j, G.Adj i j → (s j).val = 0</pre></details><details><summary>PcsmaThroughput.fullTxProb · Statements/Model.lean L43</summary><pre>/-- Joint probability of a full independent Bernoulli(`p_i`) transmission vector `tx : V → Bool`. -/
+def fullTxProb {V : Type*} [Fintype V] (p : V → ℝ) (tx : V → Bool) : ℝ :=
+  ∏ i : V, if tx i then p i else 1 - p i</pre></details><details><summary>PcsmaThroughput.instDecidableAdjPathGraph3 · Statements/Example3Node.lean L12</summary><pre>instance instDecidableAdjPathGraph3 : DecidableRel pathGraph3.Adj := fun i j =&gt;
+  inferInstanceAs (Decidable ((i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 1)))</pre></details><details><summary>PcsmaThroughput.instDecidableEligible · Statements/Model.lean L14</summary><pre>instance instDecidableEligible {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (s : State V T) (i : V) : Decidable (eligible G s i) :=
+  inferInstanceAs (Decidable ((s i).val = 0 ∧ ∀ j, G.Adj i j → (s j).val = 0))</pre></details><details><summary>PcsmaThroughput.instDecidableSuccTx · Statements/Model.lean L64</summary><pre>instance instDecidableSuccTx {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (s : State V T) (tx : V → Bool) (i : V) : Decidable (succTx G s tx i) :=
+  inferInstanceAs (Decidable ((eligible G s i ∧ tx i = true) ∧
+    ∀ j, G.Adj i j → ¬ (eligible G s j ∧ tx j = true)))</pre></details><details><summary>PcsmaThroughput.mkProb3 · Statements/Example3Node.lean L21</summary><pre>/-- Parameter vector `(p₀, p₁, p₂) : Fin 3 → ℝ`. -/
+def mkProb3 (p₀ p₁ p₂ : ℝ) : Fin 3 → ℝ
+  | ⟨0, _⟩ =&gt; p₀
+  | ⟨1, _⟩ =&gt; p₁
+  | ⟨2, _⟩ =&gt; p₂</pre></details><details><summary>PcsmaThroughput.mkState3 · Statements/Example3Node.lean L15</summary><pre>/-- Helper constructor for a binary state `(a₀, a₁, a₂) : State (Fin 3) 2`. -/
+def mkState3 (a₀ a₁ a₂ : Fin 2) : State (Fin 3) 2
+  | ⟨0, _⟩ =&gt; a₀
+  | ⟨1, _⟩ =&gt; a₁
+  | ⟨2, _⟩ =&gt; a₂</pre></details><details><summary>PcsmaThroughput.nextState · Statements/Model.lean L32</summary><pre>/-- Deterministic one-step state update function `f(s, tx)` from Eqs. (3)-(4).
+    If node `i` is eligible and `tx i = true`, node `i` transmits and enters counter `T - 1`;
+    otherwise its counter decrements as `max(0, s i - 1)`. -/
+def nextState {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (hT : 0 &lt; T) (s : State V T) (tx : V → Bool) : State V T :=
+  fun i =&gt;
+    if eligible G s i ∧ tx i = true then
+      ⟨T - 1, Nat.sub_lt hT Nat.one_pos⟩
+    else
+      ⟨(s i).val - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) (s i).isLt⟩</pre></details><details><summary>PcsmaThroughput.normZ · Statements/Theorem1.lean L20</summary><pre>/-- Normalization constant (partition function) `Z = ∑_s w(s)` for `T = 2`. -/
+def normZ {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (p : V → ℝ) : ℝ :=
+  ∑ s : State V 2, weightT2 G p s</pre></details><details><summary>PcsmaThroughput.pathGraph3 · Statements/Example3Node.lean L5</summary><pre>/-- The 3-node non-complete conflict graph of Figure 1: path `0 - 1 - 2`
+    (node 1 interferes with nodes 0 and 2; nodes 0 and 2 do not interfere). -/
+def pathGraph3 : SimpleGraph (Fin 3) where
+  Adj i j := (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 1)
+  symm := ⟨by decide⟩
+  loopless := ⟨by decide⟩</pre></details><details><summary>PcsmaThroughput.piT2 · Statements/Theorem1.lean L25</summary><pre>/-- Product-form stationary distribution `π_s = w(s) / Z` for `T = 2` (Eq. (5)). -/
+noncomputable def piT2 {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (p : V → ℝ) (s : State V 2) : ℝ :=
+  weightT2 G p s / normZ G p</pre></details><details><summary>PcsmaThroughput.printedTransMat3 · Statements/Example3Node.lean L31</summary><pre>/-- Explicit printed 8 × 8 transition matrix from Section V (lines 506-517), with `q_i = 1 - p_i`. -/
+def printedTransMat3 (p₀ p₁ p₂ : ℝ) (s s&#x27; : State (Fin 3) 2) : ℝ :=
+  let q₀ := 1 - p₀
+  let q₁ := 1 - p₁
+  let q₂ := 1 - p₂
+  match s 0, s 1, s 2, s&#x27; 0, s&#x27; 1, s&#x27; 2 with
+  | 0, 0, 0, 0, 0, 0 =&gt; q₀ * q₁ * q₂
+  | 0, 0, 0, 0, 0, 1 =&gt; q₀ * q₁ * p₂
+  | 0, 0, 0, 0, 1, 0 =&gt; q₀ * p₁ * q₂
+  | 0, 0, 0, 0, 1, 1 =&gt; q₀ * p₁ * p₂
+  | 0, 0, 0, 1, 0, 0 =&gt; p₀ * q₁ * q₂
+  | 0, 0, 0, 1, 0, 1 =&gt; p₀ * q₁ * p₂
+  | 0, 0, 0, 1, 1, 0 =&gt; p₀ * p₁ * q₂
+  | 0, 0, 0, 1, 1, 1 =&gt; p₀ * p₁ * p₂
+  | 0, 0, 1, 0, 0, 0 =&gt; q₀
+  | 0, 0, 1, 1, 0, 0 =&gt; p₀
+  | 0, 1, 0, 0, 0, 0 =&gt; 1
+  | 0, 1, 1, 0, 0, 0 =&gt; 1
+  | 1, 0, 0, 0, 0, 0 =&gt; q₂
+  | 1, 0, 0, 0, 0, 1 =&gt; p₂
+  | 1, 0, 1, 0, 0, 0 =&gt; 1
+  | 1, 1, 0, 0, 0, 0 =&gt; 1
+  | 1, 1, 1, 0, 0, 0 =&gt; 1
+  | _, _, _, _, _, _ =&gt; 0</pre></details><details><summary>PcsmaThroughput.setG1 · Statements/Theorem1.lean L5</summary><pre>/-- Set `𝒢₁(s) = { i : s_i = 1 }` of nodes currently busy in state `s` (for `T = 2`, Eq. (6)). -/
+def setG1 {V : Type*} [Fintype V] (s : State V 2) : Finset V :=
+  Finset.univ.filter (fun i =&gt; (s i).val = 1)</pre></details><details><summary>PcsmaThroughput.setG2 · Statements/Theorem1.lean L9</summary><pre>/-- Set `𝒢₂(s) = { i : s_i = 0 and s_j = 1 for some neighbor j of i }` (for `T = 2`, Eqs. (7),(10),(12)). -/
+def setG2 {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (s : State V 2) : Finset V :=
+  Finset.univ.filter (fun i =&gt; (s i).val = 0 ∧ ∃ j, G.Adj i j ∧ (s j).val = 1)</pre></details><details><summary>PcsmaThroughput.succProb · Statements/Model.lean L69</summary><pre>/-- Steady-state conditional probability `R_i(s)` that node `i` initiates a successful
+    transmission given the system is in state `s`. -/
+def succProb {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (p : V → ℝ) (s : State V T) (i : V) : ℝ :=
+  ∑ tx : V → Bool, if succTx G s tx i then fullTxProb p tx else 0</pre></details><details><summary>PcsmaThroughput.succTx · Statements/Model.lean L59</summary><pre>/-- Node `i` initiates a successful transmission in state `s` under transmission vector `tx`
+    iff `i` transmits (`eligible G s i ∧ tx i = true`) and no neighbor `j` transmits. -/
+def succTx {V : Type*} (G : SimpleGraph V) {T : ℕ} (s : State V T) (tx : V → Bool) (i : V) : Prop :=
+  (eligible G s i ∧ tx i = true) ∧ ∀ j, G.Adj i j → ¬ (eligible G s j ∧ tx j = true)</pre></details><details><summary>PcsmaThroughput.throughputEq17 · Statements/Model.lean L75</summary><pre>/-- Saturation throughput formula Eq. (17): `S_i = T * ∑ s, π(s) * R_i(s)`. -/
+def throughputEq17 {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (p : V → ℝ) (π : State V T → ℝ) (i : V) : ℝ :=
+  (T : ℝ) * ∑ s : State V T, π s * succProb G p s i</pre></details><details><summary>PcsmaThroughput.transProb · Statements/Model.lean L53</summary><pre>/-- One-step transition probability `P(s, s&#x27;)` of the p-CSMA Markov chain, defined directly
+    from the i.i.d. Bernoulli transmission vector `tx` and deterministic update `f(s, tx)`. -/
+def transProb {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    {T : ℕ} (hT : 0 &lt; T) (p : V → ℝ) (s s&#x27; : State V T) : ℝ :=
+  ∑ tx : V → Bool, if nextState G hT s tx = s&#x27; then fullTxProb p tx else 0</pre></details><details><summary>PcsmaThroughput.weightT2 · Statements/Theorem1.lean L14</summary><pre>/-- Unnormalized product-form weight for `T = 2` (numerator of Eq. (5)):
+    `w(s) = (∏_{i ∈ 𝒢₁(s)} p_i) * (∏_{i ∈ 𝒢₂(s)} (1 - p_i))`. -/
+def weightT2 {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (p : V → ℝ) (s : State V 2) : ℝ :=
+  (∏ i ∈ setG1 s, p i) * (∏ i ∈ setG2 G s, (1 - p i))</pre></details></details><details><summary>Inspect the checked hypotheses example · PcsmaThroughput.Examples.witness_example3Node · Examples/Witnesses.lean L361</summary><p>Proves: <code>∃ p₀ p₁ p₂ s s&#x27;, (0 ≤ p₀ ∧ p₀ ≤ 1) ∧ (0 ≤ p₁ ∧ p₁ ≤ 1) ∧ 0 ≤ p₂ ∧ p₂ ≤ 1</code></p><pre>/-- Non-degenerate witness for `example3Node_stmt` at `(p₀, p₁, p₂) = (1/2, 1/3, 1/4)`. -/
+theorem witness_example3Node :
+    ∃ (p₀ p₁ p₂ : ℝ) (_ _ : State (Fin 3) 2),
+      (0 ≤ p₀ ∧ p₀ ≤ 1) ∧ (0 ≤ p₁ ∧ p₁ ≤ 1) ∧ (0 ≤ p₂ ∧ p₂ ≤ 1) :=
+  ⟨1 / 2, 1 / 3, 1 / 4, mkState3 0 0 0, mkState3 1 0 1,
+    by norm_num, by norm_num, by norm_num⟩</pre></details><p><strong>Next action · Proof agent</strong><br>Prepare independent paper and Lean readings.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

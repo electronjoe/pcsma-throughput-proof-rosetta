@@ -103,5 +103,417 @@
     "profile": "thorough"
   },
   "reader": "reader.json",
-  "work": {}
+  "work": {
+    "lemma:markov_lemma": {
+      "summary": "Measure-theoretic proof of Lemma 1 (discrete Markov property for random-update recursions X_{n+1} = h_n(X_n, U_{n+1})).",
+      "step": "Separable Lean proof complete; awaiting assembled audit.",
+      "next": "Run atlas.py assemble --audit and blind correspondence review.",
+      "status": "closed",
+      "updated": "2026-12-03T08:57:48Z",
+      "basis": "supplied",
+      "distilled": true,
+      "lean": "lean/Proofs/Lemma1.lean",
+      "page": 4,
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.Lemma1",
+        "declaration": "PcsmaThroughput.Proofs.lemma1_proof",
+        "expected": "PcsmaThroughput.lemma1_stmt",
+        "assumes": [],
+        "name": "lemma1",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "witness": "PcsmaThroughput.Examples.witness_lemma1",
+        "witness_modules": [
+          "Examples.Witnesses"
+        ],
+        "statement_modules": [
+          "Statements.Lemma1"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "PcsmaThroughput.lemma1_stmt",
+        "declaration": "Assembly.lemma1",
+        "audit": "evidence/assembly-lemma1.json",
+        "correspondence": "Assembled proof for lemma:markov_lemma."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "d9f4dbfa29d03d6b33142a9864845c3f882af85a619254ee0593e1c92b906188",
+        "lean/AssemblyContract.lean": "b86d13fdb999b9e0c6eb04e5da51e0418fe4f4f2073bc6821fa40248c3abc234",
+        "lean/Examples.lean": "07dfa3ab171973c63793f70ee58af17d1dfecc28078c5c3a7e3614aaf9305485",
+        "lean/Examples/Witnesses.lean": "daf089e0f5bf03d3a54020f08877c2139dfdf04b70d05e855faea78e335f2a27",
+        "lean/Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+        "lean/Proofs/Algorithm1.lean": "19d8b547050f077199ba049cd7ca80b42fa54da043f9f8dc8b8acdce03cc9ab2",
+        "lean/Proofs/CsmaMarkov.lean": "a813d812c6f32f73ea01de869fcac74a569fff8c276f7a7b09a4dabe85a4e839",
+        "lean/Proofs/Example3Node.lean": "4fda76079345938b327435a21e2296b3edc79da2a5a50b40174b35acdebcd556",
+        "lean/Proofs/Lemma1.lean": "1cf00fb80a59e4e9a767d17c3023746adb0d2ac8d30d3b8c850f98315ce557ed",
+        "lean/Proofs/Theorem1.lean": "dedd888f74961304fadc1d6237773bad6e3ef966260f3ddbef343eb244f03354",
+        "lean/Proofs/ThroughputEq17.lean": "c4b82d759809818fbcb2c6622ca156a8bd470798ee72e8354ab01fadcca9031b",
+        "lean/Routine/BernoulliSum.lean": "8c542f7e2e8fa9a768af7014877acddb57bdbfdd3ccc0e4d37aaeaab54a9e996",
+        "lean/Routine/Doeblin.lean": "e89d93ded926fabf03ed47a6b17b487bf393f1e297b5d730f1a7bf9e6948adb9",
+        "lean/Statements.lean": "491c09c44e812a0cf6dc43dc810fe1fae1bbeeb5c777af142cd9e1a912d48144",
+        "lean/Statements/Algorithm1.lean": "8e7b2a2c2124c309fd41006251cee9c7d6c2298ba2fde3c945795bfad6614d7f",
+        "lean/Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+        "lean/Statements/Example3Node.lean": "b6225f0736b06edb984ccb7518b8d369f5e051dc382cc2c41edaa2fa5b9b2d61",
+        "lean/Statements/Lemma1.lean": "093886b0b7686e907add33b3fc937007c20614df896006fc8f4e165bd8755df6",
+        "lean/Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+        "lean/Statements/Theorem1.lean": "4150704dcdc94500e74b94d2cd7006358c90f4e1cda031292395d351f84fc213",
+        "lean/Statements/ThroughputEq17.lean": "9fa01297a45ffe7da1c3aa0786b2eeb7a70e22a1589cbced87e26ad7a7b9b8ae",
+        "lean/lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+        "lean/lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for lemma:markov_lemma.",
+      "run_log": "evidence/assembly-lemma1.log"
+    },
+    "claim:csma_markov": {
+      "summary": "Row-stochasticity, Markov property via Lemma 1, and Doeblin ergodicity/convergence for the general-T p-CSMA state chain.",
+      "step": "Separable Lean proof complete; awaiting assembled audit.",
+      "next": "Run atlas.py assemble --audit and blind correspondence review.",
+      "status": "closed",
+      "updated": "2026-12-03T08:57:48Z",
+      "basis": "paper",
+      "distilled": true,
+      "lean": "lean/Proofs/CsmaMarkov.lean",
+      "page": 4,
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.CsmaMarkov",
+        "declaration": "PcsmaThroughput.Proofs.csmaMarkov_proof",
+        "expected": "PcsmaThroughput.csmaMarkov_stmt",
+        "assumes": [
+          "lemma:markov_lemma"
+        ],
+        "name": "csma_markov",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "witness": "PcsmaThroughput.Examples.witness_csmaMarkov",
+        "witness_modules": [
+          "Examples.Witnesses"
+        ],
+        "statement_modules": [
+          "Statements.CsmaMarkov"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "PcsmaThroughput.csmaMarkov_stmt",
+        "declaration": "Assembly.csma_markov",
+        "audit": "evidence/assembly-csma_markov.json",
+        "correspondence": "Assembled proof for claim:csma_markov."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "d9f4dbfa29d03d6b33142a9864845c3f882af85a619254ee0593e1c92b906188",
+        "lean/AssemblyContract.lean": "b86d13fdb999b9e0c6eb04e5da51e0418fe4f4f2073bc6821fa40248c3abc234",
+        "lean/Examples.lean": "07dfa3ab171973c63793f70ee58af17d1dfecc28078c5c3a7e3614aaf9305485",
+        "lean/Examples/Witnesses.lean": "daf089e0f5bf03d3a54020f08877c2139dfdf04b70d05e855faea78e335f2a27",
+        "lean/Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+        "lean/Proofs/Algorithm1.lean": "19d8b547050f077199ba049cd7ca80b42fa54da043f9f8dc8b8acdce03cc9ab2",
+        "lean/Proofs/CsmaMarkov.lean": "a813d812c6f32f73ea01de869fcac74a569fff8c276f7a7b09a4dabe85a4e839",
+        "lean/Proofs/Example3Node.lean": "4fda76079345938b327435a21e2296b3edc79da2a5a50b40174b35acdebcd556",
+        "lean/Proofs/Lemma1.lean": "1cf00fb80a59e4e9a767d17c3023746adb0d2ac8d30d3b8c850f98315ce557ed",
+        "lean/Proofs/Theorem1.lean": "dedd888f74961304fadc1d6237773bad6e3ef966260f3ddbef343eb244f03354",
+        "lean/Proofs/ThroughputEq17.lean": "c4b82d759809818fbcb2c6622ca156a8bd470798ee72e8354ab01fadcca9031b",
+        "lean/Routine/BernoulliSum.lean": "8c542f7e2e8fa9a768af7014877acddb57bdbfdd3ccc0e4d37aaeaab54a9e996",
+        "lean/Routine/Doeblin.lean": "e89d93ded926fabf03ed47a6b17b487bf393f1e297b5d730f1a7bf9e6948adb9",
+        "lean/Statements.lean": "491c09c44e812a0cf6dc43dc810fe1fae1bbeeb5c777af142cd9e1a912d48144",
+        "lean/Statements/Algorithm1.lean": "8e7b2a2c2124c309fd41006251cee9c7d6c2298ba2fde3c945795bfad6614d7f",
+        "lean/Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+        "lean/Statements/Example3Node.lean": "b6225f0736b06edb984ccb7518b8d369f5e051dc382cc2c41edaa2fa5b9b2d61",
+        "lean/Statements/Lemma1.lean": "093886b0b7686e907add33b3fc937007c20614df896006fc8f4e165bd8755df6",
+        "lean/Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+        "lean/Statements/Theorem1.lean": "4150704dcdc94500e74b94d2cd7006358c90f4e1cda031292395d351f84fc213",
+        "lean/Statements/ThroughputEq17.lean": "9fa01297a45ffe7da1c3aa0786b2eeb7a70e22a1589cbced87e26ad7a7b9b8ae",
+        "lean/lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+        "lean/lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for claim:csma_markov.",
+      "run_log": "evidence/assembly-csma_markov.log"
+    },
+    "thm:stat_dist": {
+      "summary": "Product-form stationary distribution for T = 2 proved via three-case detailed balance, Z >= 1 > 0, stationarity, and uniqueness.",
+      "step": "Separable Lean proof complete; awaiting assembled audit.",
+      "next": "Run atlas.py assemble --audit and blind correspondence review.",
+      "status": "closed",
+      "updated": "2026-12-03T08:57:48Z",
+      "basis": "paper",
+      "distilled": true,
+      "lean": "lean/Proofs/Theorem1.lean",
+      "page": 4,
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.Theorem1",
+        "declaration": "PcsmaThroughput.Proofs.theorem1_proof",
+        "expected": "PcsmaThroughput.theorem1_stmt",
+        "assumes": [
+          "claim:csma_markov"
+        ],
+        "name": "theorem1",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "witness": "PcsmaThroughput.Examples.witness_theorem1",
+        "witness_modules": [
+          "Examples.Witnesses"
+        ],
+        "statement_modules": [
+          "Statements.Theorem1"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "PcsmaThroughput.theorem1_stmt",
+        "declaration": "Assembly.theorem1",
+        "audit": "evidence/assembly-theorem1.json",
+        "correspondence": "Assembled proof for thm:stat_dist."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "d9f4dbfa29d03d6b33142a9864845c3f882af85a619254ee0593e1c92b906188",
+        "lean/AssemblyContract.lean": "b86d13fdb999b9e0c6eb04e5da51e0418fe4f4f2073bc6821fa40248c3abc234",
+        "lean/Examples.lean": "07dfa3ab171973c63793f70ee58af17d1dfecc28078c5c3a7e3614aaf9305485",
+        "lean/Examples/Witnesses.lean": "daf089e0f5bf03d3a54020f08877c2139dfdf04b70d05e855faea78e335f2a27",
+        "lean/Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+        "lean/Proofs/Algorithm1.lean": "19d8b547050f077199ba049cd7ca80b42fa54da043f9f8dc8b8acdce03cc9ab2",
+        "lean/Proofs/CsmaMarkov.lean": "a813d812c6f32f73ea01de869fcac74a569fff8c276f7a7b09a4dabe85a4e839",
+        "lean/Proofs/Example3Node.lean": "4fda76079345938b327435a21e2296b3edc79da2a5a50b40174b35acdebcd556",
+        "lean/Proofs/Lemma1.lean": "1cf00fb80a59e4e9a767d17c3023746adb0d2ac8d30d3b8c850f98315ce557ed",
+        "lean/Proofs/Theorem1.lean": "dedd888f74961304fadc1d6237773bad6e3ef966260f3ddbef343eb244f03354",
+        "lean/Proofs/ThroughputEq17.lean": "c4b82d759809818fbcb2c6622ca156a8bd470798ee72e8354ab01fadcca9031b",
+        "lean/Routine/BernoulliSum.lean": "8c542f7e2e8fa9a768af7014877acddb57bdbfdd3ccc0e4d37aaeaab54a9e996",
+        "lean/Routine/Doeblin.lean": "e89d93ded926fabf03ed47a6b17b487bf393f1e297b5d730f1a7bf9e6948adb9",
+        "lean/Statements.lean": "491c09c44e812a0cf6dc43dc810fe1fae1bbeeb5c777af142cd9e1a912d48144",
+        "lean/Statements/Algorithm1.lean": "8e7b2a2c2124c309fd41006251cee9c7d6c2298ba2fde3c945795bfad6614d7f",
+        "lean/Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+        "lean/Statements/Example3Node.lean": "b6225f0736b06edb984ccb7518b8d369f5e051dc382cc2c41edaa2fa5b9b2d61",
+        "lean/Statements/Lemma1.lean": "093886b0b7686e907add33b3fc937007c20614df896006fc8f4e165bd8755df6",
+        "lean/Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+        "lean/Statements/Theorem1.lean": "4150704dcdc94500e74b94d2cd7006358c90f4e1cda031292395d351f84fc213",
+        "lean/Statements/ThroughputEq17.lean": "9fa01297a45ffe7da1c3aa0786b2eeb7a70e22a1589cbced87e26ad7a7b9b8ae",
+        "lean/lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+        "lean/lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for thm:stat_dist.",
+      "run_log": "evidence/assembly-theorem1.log"
+    },
+    "claim:throughput_eq17": {
+      "summary": "Closed-form R_i(s), algebraic normalization 0 <= S_i <= 1, disjoint T-slot windows, and exact Eq. (17) occupancy identity.",
+      "step": "Separable Lean proof complete; awaiting assembled audit.",
+      "next": "Run atlas.py assemble --audit and blind correspondence review.",
+      "status": "closed",
+      "updated": "2026-12-03T08:57:48Z",
+      "basis": "paper",
+      "distilled": true,
+      "lean": "lean/Proofs/ThroughputEq17.lean",
+      "page": 5,
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.ThroughputEq17",
+        "declaration": "PcsmaThroughput.Proofs.throughputEq17_proof",
+        "expected": "PcsmaThroughput.throughputEq17_stmt",
+        "assumes": [
+          "claim:csma_markov"
+        ],
+        "name": "throughput_eq17",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "witness": "PcsmaThroughput.Examples.witness_throughputEq17",
+        "witness_modules": [
+          "Examples.Witnesses"
+        ],
+        "statement_modules": [
+          "Statements.ThroughputEq17"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "PcsmaThroughput.throughputEq17_stmt",
+        "declaration": "Assembly.throughput_eq17",
+        "audit": "evidence/assembly-throughput_eq17.json",
+        "correspondence": "Assembled proof for claim:throughput_eq17."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "d9f4dbfa29d03d6b33142a9864845c3f882af85a619254ee0593e1c92b906188",
+        "lean/AssemblyContract.lean": "b86d13fdb999b9e0c6eb04e5da51e0418fe4f4f2073bc6821fa40248c3abc234",
+        "lean/Examples.lean": "07dfa3ab171973c63793f70ee58af17d1dfecc28078c5c3a7e3614aaf9305485",
+        "lean/Examples/Witnesses.lean": "daf089e0f5bf03d3a54020f08877c2139dfdf04b70d05e855faea78e335f2a27",
+        "lean/Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+        "lean/Proofs/Algorithm1.lean": "19d8b547050f077199ba049cd7ca80b42fa54da043f9f8dc8b8acdce03cc9ab2",
+        "lean/Proofs/CsmaMarkov.lean": "a813d812c6f32f73ea01de869fcac74a569fff8c276f7a7b09a4dabe85a4e839",
+        "lean/Proofs/Example3Node.lean": "4fda76079345938b327435a21e2296b3edc79da2a5a50b40174b35acdebcd556",
+        "lean/Proofs/Lemma1.lean": "1cf00fb80a59e4e9a767d17c3023746adb0d2ac8d30d3b8c850f98315ce557ed",
+        "lean/Proofs/Theorem1.lean": "dedd888f74961304fadc1d6237773bad6e3ef966260f3ddbef343eb244f03354",
+        "lean/Proofs/ThroughputEq17.lean": "c4b82d759809818fbcb2c6622ca156a8bd470798ee72e8354ab01fadcca9031b",
+        "lean/Routine/BernoulliSum.lean": "8c542f7e2e8fa9a768af7014877acddb57bdbfdd3ccc0e4d37aaeaab54a9e996",
+        "lean/Routine/Doeblin.lean": "e89d93ded926fabf03ed47a6b17b487bf393f1e297b5d730f1a7bf9e6948adb9",
+        "lean/Statements.lean": "491c09c44e812a0cf6dc43dc810fe1fae1bbeeb5c777af142cd9e1a912d48144",
+        "lean/Statements/Algorithm1.lean": "8e7b2a2c2124c309fd41006251cee9c7d6c2298ba2fde3c945795bfad6614d7f",
+        "lean/Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+        "lean/Statements/Example3Node.lean": "b6225f0736b06edb984ccb7518b8d369f5e051dc382cc2c41edaa2fa5b9b2d61",
+        "lean/Statements/Lemma1.lean": "093886b0b7686e907add33b3fc937007c20614df896006fc8f4e165bd8755df6",
+        "lean/Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+        "lean/Statements/Theorem1.lean": "4150704dcdc94500e74b94d2cd7006358c90f4e1cda031292395d351f84fc213",
+        "lean/Statements/ThroughputEq17.lean": "9fa01297a45ffe7da1c3aa0786b2eeb7a70e22a1589cbced87e26ad7a7b9b8ae",
+        "lean/lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+        "lean/lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for claim:throughput_eq17.",
+      "run_log": "evidence/assembly-throughput_eq17.log"
+    },
+    "claim:alg1_general_t": {
+      "summary": "General-T transition matrix equivalence (exact) and corrected success-matrix/throughput equivalence (recording printed Algorithm 1 omissions in lines 396 & 408).",
+      "step": "Separable Lean proof complete; awaiting assembled audit.",
+      "next": "Run atlas.py assemble --audit, blind correspondence review, and log manuscript-edits.json entries.",
+      "status": "closed",
+      "updated": "2026-12-03T08:57:48Z",
+      "basis": "paper",
+      "distilled": true,
+      "lean": "lean/Proofs/Algorithm1.lean",
+      "page": 5,
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.Algorithm1",
+        "declaration": "PcsmaThroughput.Proofs.algorithm1_proof",
+        "expected": "PcsmaThroughput.algorithm1_stmt",
+        "assumes": [],
+        "name": "algorithm1",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "witness": "PcsmaThroughput.Examples.witness_algorithm1",
+        "witness_modules": [
+          "Examples.Witnesses"
+        ],
+        "statement_modules": [
+          "Statements.Algorithm1"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "PcsmaThroughput.algorithm1_stmt",
+        "declaration": "Assembly.algorithm1",
+        "audit": "evidence/assembly-algorithm1.json",
+        "correspondence": "Assembled proof for claim:alg1_general_t."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "d9f4dbfa29d03d6b33142a9864845c3f882af85a619254ee0593e1c92b906188",
+        "lean/AssemblyContract.lean": "b86d13fdb999b9e0c6eb04e5da51e0418fe4f4f2073bc6821fa40248c3abc234",
+        "lean/Examples.lean": "07dfa3ab171973c63793f70ee58af17d1dfecc28078c5c3a7e3614aaf9305485",
+        "lean/Examples/Witnesses.lean": "daf089e0f5bf03d3a54020f08877c2139dfdf04b70d05e855faea78e335f2a27",
+        "lean/Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+        "lean/Proofs/Algorithm1.lean": "19d8b547050f077199ba049cd7ca80b42fa54da043f9f8dc8b8acdce03cc9ab2",
+        "lean/Proofs/CsmaMarkov.lean": "a813d812c6f32f73ea01de869fcac74a569fff8c276f7a7b09a4dabe85a4e839",
+        "lean/Proofs/Example3Node.lean": "4fda76079345938b327435a21e2296b3edc79da2a5a50b40174b35acdebcd556",
+        "lean/Proofs/Lemma1.lean": "1cf00fb80a59e4e9a767d17c3023746adb0d2ac8d30d3b8c850f98315ce557ed",
+        "lean/Proofs/Theorem1.lean": "dedd888f74961304fadc1d6237773bad6e3ef966260f3ddbef343eb244f03354",
+        "lean/Proofs/ThroughputEq17.lean": "c4b82d759809818fbcb2c6622ca156a8bd470798ee72e8354ab01fadcca9031b",
+        "lean/Routine/BernoulliSum.lean": "8c542f7e2e8fa9a768af7014877acddb57bdbfdd3ccc0e4d37aaeaab54a9e996",
+        "lean/Routine/Doeblin.lean": "e89d93ded926fabf03ed47a6b17b487bf393f1e297b5d730f1a7bf9e6948adb9",
+        "lean/Statements.lean": "491c09c44e812a0cf6dc43dc810fe1fae1bbeeb5c777af142cd9e1a912d48144",
+        "lean/Statements/Algorithm1.lean": "8e7b2a2c2124c309fd41006251cee9c7d6c2298ba2fde3c945795bfad6614d7f",
+        "lean/Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+        "lean/Statements/Example3Node.lean": "b6225f0736b06edb984ccb7518b8d369f5e051dc382cc2c41edaa2fa5b9b2d61",
+        "lean/Statements/Lemma1.lean": "093886b0b7686e907add33b3fc937007c20614df896006fc8f4e165bd8755df6",
+        "lean/Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+        "lean/Statements/Theorem1.lean": "4150704dcdc94500e74b94d2cd7006358c90f4e1cda031292395d351f84fc213",
+        "lean/Statements/ThroughputEq17.lean": "9fa01297a45ffe7da1c3aa0786b2eeb7a70e22a1589cbced87e26ad7a7b9b8ae",
+        "lean/lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+        "lean/lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for claim:alg1_general_t.",
+      "run_log": "evidence/assembly-algorithm1.log"
+    },
+    "claim:example_3node_eq18": {
+      "summary": "Exact 8x8 transition matrix, normalization constant Z, stationary probabilities pi_000/pi_001/pi_100, and Eq. (18) closed-form throughputs S_0, S_1, S_2 for the 3-node path graph.",
+      "step": "Separable Lean proof complete; awaiting assembled audit.",
+      "next": "Run atlas.py assemble --audit and blind correspondence review.",
+      "status": "closed",
+      "updated": "2026-12-03T08:57:48Z",
+      "basis": "paper",
+      "distilled": true,
+      "lean": "lean/Proofs/Example3Node.lean",
+      "page": 6,
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.Example3Node",
+        "declaration": "PcsmaThroughput.Proofs.example3Node_proof",
+        "expected": "PcsmaThroughput.example3Node_stmt",
+        "assumes": [
+          "thm:stat_dist",
+          "claim:throughput_eq17"
+        ],
+        "name": "example_3node",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "witness": "PcsmaThroughput.Examples.witness_example3Node",
+        "witness_modules": [
+          "Examples.Witnesses"
+        ],
+        "statement_modules": [
+          "Statements.Example3Node"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "PcsmaThroughput.example3Node_stmt",
+        "declaration": "Assembly.example_3node",
+        "audit": "evidence/assembly-example_3node.json",
+        "correspondence": "Assembled proof for claim:example_3node_eq18."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "d9f4dbfa29d03d6b33142a9864845c3f882af85a619254ee0593e1c92b906188",
+        "lean/AssemblyContract.lean": "b86d13fdb999b9e0c6eb04e5da51e0418fe4f4f2073bc6821fa40248c3abc234",
+        "lean/Examples.lean": "07dfa3ab171973c63793f70ee58af17d1dfecc28078c5c3a7e3614aaf9305485",
+        "lean/Examples/Witnesses.lean": "daf089e0f5bf03d3a54020f08877c2139dfdf04b70d05e855faea78e335f2a27",
+        "lean/Prelude.lean": "657f80975a683b9b79093551d622568d317d1dea349c38f88476f40f0df3ec6b",
+        "lean/Proofs/Algorithm1.lean": "19d8b547050f077199ba049cd7ca80b42fa54da043f9f8dc8b8acdce03cc9ab2",
+        "lean/Proofs/CsmaMarkov.lean": "a813d812c6f32f73ea01de869fcac74a569fff8c276f7a7b09a4dabe85a4e839",
+        "lean/Proofs/Example3Node.lean": "4fda76079345938b327435a21e2296b3edc79da2a5a50b40174b35acdebcd556",
+        "lean/Proofs/Lemma1.lean": "1cf00fb80a59e4e9a767d17c3023746adb0d2ac8d30d3b8c850f98315ce557ed",
+        "lean/Proofs/Theorem1.lean": "dedd888f74961304fadc1d6237773bad6e3ef966260f3ddbef343eb244f03354",
+        "lean/Proofs/ThroughputEq17.lean": "c4b82d759809818fbcb2c6622ca156a8bd470798ee72e8354ab01fadcca9031b",
+        "lean/Routine/BernoulliSum.lean": "8c542f7e2e8fa9a768af7014877acddb57bdbfdd3ccc0e4d37aaeaab54a9e996",
+        "lean/Routine/Doeblin.lean": "e89d93ded926fabf03ed47a6b17b487bf393f1e297b5d730f1a7bf9e6948adb9",
+        "lean/Statements.lean": "491c09c44e812a0cf6dc43dc810fe1fae1bbeeb5c777af142cd9e1a912d48144",
+        "lean/Statements/Algorithm1.lean": "8e7b2a2c2124c309fd41006251cee9c7d6c2298ba2fde3c945795bfad6614d7f",
+        "lean/Statements/CsmaMarkov.lean": "fc2f1f5a9e5e89620b17837931367bacf1e7018cbd703eb1f7f5756bea02e202",
+        "lean/Statements/Example3Node.lean": "b6225f0736b06edb984ccb7518b8d369f5e051dc382cc2c41edaa2fa5b9b2d61",
+        "lean/Statements/Lemma1.lean": "093886b0b7686e907add33b3fc937007c20614df896006fc8f4e165bd8755df6",
+        "lean/Statements/Model.lean": "fb976674f044910e641acbf7278f86627bc46274b3c94fae7db19100b2130da5",
+        "lean/Statements/Theorem1.lean": "4150704dcdc94500e74b94d2cd7006358c90f4e1cda031292395d351f84fc213",
+        "lean/Statements/ThroughputEq17.lean": "9fa01297a45ffe7da1c3aa0786b2eeb7a70e22a1589cbced87e26ad7a7b9b8ae",
+        "lean/lake-manifest.json": "a396645e91ecd1e939ec7ca7b4a8162d41b3ab2d548ae13f1c41ea5db07d8b60",
+        "lean/lakefile.toml": "4d29a5ff58fa7fbf214701ea9093a60fe08dc494fad1f7f8b54b6e5673aee443",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for claim:example_3node_eq18.",
+      "run_log": "evidence/assembly-example_3node.log"
+    }
+  }
 }
