@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product-Form Stationary Distribution for T = 2 · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · thm:stat_dist</p><h1>Product-Form Stationary Distribution for T = 2</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>\begin{theorem}
+    For $T=2$, the stationary distribution $\vec{\pi}$ is given by
+    \begin{align}\label{eqn:stat_dist}
+    \pi_{(s_1, s_2, \ldots, s_n)} = \frac{\prod_{i \in \mathcal{G}_1}p_i \prod_{i \in \mathcal{G}_2} (1-p_i)}{Z},
+\end{align}
+where,
+\begin{align}
+    \mathcal{G}_1 = \{ i: s_i = 1\}
+\end{align}
+and
+\begin{align}
+    \mathcal{G}_2 = \{ i: s_i = 0, \text{ and } s_j = 1 \text{ for some neighbour of } j\}.
+\end{align}
+\begin{proof}    Consider two states $s^1,s^2 \in \{0,1\}^n$. We prove that the detailed balance equations given by,
+\begin{align}
+    \pi_{s^1}p_{s^1,s^2} = \pi_{s^2}p_{s^2,s^1} 
+\end{align}
+We define the sets as in \eqref{eqn:stat_dist}:
+\begin{align}
+    \mathcal{G}^1_1 = \{i \mid s^1_i = 1\}
+\end{align}
+\begin{align}
+    \mathcal{G}^1_2 &amp;= \{i \mid s^1_i = 0 \text{ and } s^1_j = 1 \text{ for a neighbor } j\} \\
+    \mathcal{G}^2_1 &amp;= \{i \mid s^2_i = 1\} \\
+    \mathcal{G}^2_2 &amp;= \{i \mid s^2_i = 0 \text{ and } s^2_j = 1 \text{ for a neighbor } j\}
+\end{align}
+
+We consider the following cases:
+
+ \textbf{Case 1:}
+\( \mathcal{G}^1_1 \cap \mathcal{G}^2_1 \neq \emptyset \).
+In this case, \( p_{s^1,s^2} = p_{s^2,s^1} = 0 \), so the condition is satisfied.
+
+\textbf{Case 2:} \( \mathcal{G}^1_1 \cap \mathcal{G}^2_1 = \emptyset \) but there exists a neighbor conflict, where either \( \mathcal{G}^1_2 \cap \mathcal{G}^2_1 \neq \emptyset \) or \( \mathcal{G}^1_1 \cap \mathcal{G}^2_2 \neq \emptyset \). In this case, there is an index \( i \) such that \( s_i \) and a neighbor \( j \) of \( i \) have conflicting states, resulting in \( p_{s^1,s^2} = p_{s^2,s^1} = 0 \).
+
+\textbf{Case 3:} No neighbor conflicts: \( \mathcal{G}^1_1 \cap \mathcal{G}^2_1 = \emptyset \), \( \mathcal{G}^1_2 \cap \mathcal{G}^2_1 = \emptyset \), and \( \mathcal{G}^1_1 \cap \mathcal{G}^2_2 = \emptyset \). Here, we proceed with the calculations for \( \pi_{s^1} p_{s^1,s^2} \) and \( \pi_{s^2} p_{s^2,s^1} \).
+
+Notice that now $\mathcal{G}^1_2, \mathcal{G}^2_1, \mathcal{G}^1_1$ are pairwise disjoint. 
+\begin{align}
+    p_{s^1,s^2} = \prod_{i \in \mathcal{G}^2_1}p_i\prod_{i \in (\mathcal{G}^1_1\cup \mathcal{G}^1_2 \cup \mathcal{G}^2_1)^c}(1-p_i)
+\end{align}
+and
+\begin{align}
+    \pi_{s^1} = \prod_{i \in \mathcal{G}^1_1}p_i\prod_{i \in \mathcal{G}^1_2}(1-p_i)
+\end{align}
+Hence,
+\begin{align}
+    \pi_{s^1}p_{s^1,s^2} =  \prod_{i \in \mathcal{G}^1_1 \cup \mathcal{G}^2_1 }p_i\prod_{i \in (\mathcal{G}^1_1 \cup \mathcal{G}^2_1)^c}(1-p_i)
+\end{align}
+Similarly, from symmetry, it can be easily seen that,
+\begin{align}
+    \pi_{s^2}p_{s^2,s^1} =  \prod_{i \in \mathcal{G}^1_1 \cup \mathcal{G}^2_1 }p_i\prod_{i \in (\mathcal{G}^1_1 \cup \mathcal{G}^2_1)^c}(1-p_i)
+\end{align}
+
+Thus, the detailed balance is satisfied. 
+\end{proof}
+\end{theorem}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=4">Paper PDF</a> · <a href="../proofs/index.html#/claim/thm%3Astat_dist?view=lean">Lean source and verification evidence</a></p><p><strong>Next action · Proof agent</strong><br>Finish the Lean check.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

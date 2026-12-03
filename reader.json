@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "claims": {
+    "lemma:markov_lemma": {
+      "reference": "Lemma 1",
+      "page": 4,
+      "headline": false,
+      "basis": "supplied",
+      "summary": "Any discrete-time process updated deterministically from its previous state and an independent fresh noise variable, $X_{n+1} = h_n(X_n, U_{n+1})$, satisfies the Markov property.",
+      "sketch": "Because $X_0, U_1, U_2, \\dots$ are mutually independent, each state $X_k$ for $k \\le n$ is a deterministic function of $(X_0, U_1, \\dots, U_n)$, which is independent of the fresh innovation $U_{n+1}$. Conditioning on the entire history $(X_0, \\dots, X_n) = (x_0, \\dots, x_n)$ therefore leaves the conditional law of $U_{n+1}$ unchanged, so the probability that $h_n(X_n, U_{n+1}) = x_{n+1}$ depends only on $x_n$. The manuscript cites Norris [18] rather than writing out the derivation, so Lean supplies the proof directly."
+    },
+    "claim:csma_markov": {
+      "reference": "Section V (Eqs. 3–4)",
+      "page": 4,
+      "headline": true,
+      "basis": "paper",
+      "summary": "Under heterogeneous $p$-CSMA with conflict graph $G = (V, E)$ and packet duration $T \\ge 1$, the remaining-busy-slots vector $S(t) \\in \\{0, \\dots, T - 1\\}^n$ evolves as a time-homogeneous finite-state Markov chain whose transition matrix is row-stochastic and admits a unique stationary distribution when $p_i \\in (0, 1)$.",
+      "sketch": "In each slot $t$, node $i$ is eligible to transmit iff $S_i(t) = 0$ and $S_j(t) = 0$ for every neighbor $j$ in $G$. Applying the deterministic update $S(t+1) = f(S(t), tx(t))$ to i.i.d. Bernoulli transmission vectors $tx(t)$ independent of $S(0)$ yields a Markov chain by Lemma 1. Its one-step transition matrix sums probabilities over all $2^{|X(s)|}$ binary decisions of the eligible set $X(s)$, so each row sums to $1$; when $0 < p_i < 1$, every state reaches the all-zero state $\\mathbf{0}$ within $T - 1$ steps and $\\mathbf{0}$ has a positive self-loop, ensuring aperiodicity and a unique stationary distribution on the communicating class."
+    },
+    "thm:stat_dist": {
+      "reference": "Theorem 1",
+      "page": 4,
+      "headline": true,
+      "basis": "paper",
+      "summary": "For packet duration $T = 2$ on any conflict graph $G$, the $p$-CSMA Markov chain satisfies detailed balance with the product-form stationary distribution $\\pi_s = Z^{-1} \\prod_{i \\in \\mathcal{G}_1(s)} p_i \\prod_{i \\in \\mathcal{G}_2(s)} (1 - p_i)$.",
+      "sketch": "For two binary states $s^1, s^2 \\in \\{0, 1\\}^n$, partition the nodes into $\\mathcal{G}_1^k = \\{i : s_i^k = 1\\}$ and $\\mathcal{G}_2^k = \\{i : s_i^k = 0 \\text{ and some neighbor } j \\text{ has } s_j^k = 1\\}$. Whenever $\\mathcal{G}_1^1 \\cap \\mathcal{G}_1^2 \\neq \\emptyset$ or a neighbor conflict occurs ($\\mathcal{G}_2^1 \\cap \\mathcal{G}_1^2 \\neq \\emptyset$ or $\\mathcal{G}_1^1 \\cap \\mathcal{G}_2^2 \\neq \\emptyset$), transitions in both directions are impossible and both sides of detailed balance vanish. When no conflicts occur, $\\mathcal{G}_1^1$, $\\mathcal{G}_2^1$, and $\\mathcal{G}_1^2$ are pairwise disjoint, so the product $\\tilde{\\pi}_{s^1} p_{s^1, s^2}$ collapses to $\\prod_{i \\in \\mathcal{G}_1^1 \\cup \\mathcal{G}_1^2} p_i \\prod_{i \\notin \\mathcal{G}_1^1 \\cup \\mathcal{G}_1^2} (1 - p_i)$, which is symmetric in $s^1$ and $s^2$. Summing detailed balance over $s^1$ proves $\\pi P = \\pi$ with $Z > 0$."
+    },
+    "claim:throughput_eq17": {
+      "reference": "Section V (Eq. 17)",
+      "page": 5,
+      "headline": true,
+      "basis": "paper",
+      "summary": "For any stationary distribution $\\pi$ of the $p$-CSMA Markov chain with packet duration $T \\ge 1$, the steady-state saturation throughput of node $i$ equals $S_i = T \\sum_s \\pi(s) R_i(s)$, where $R_i(s)$ is the conditional probability that node $i$ initiates a successful transmission from state $s$.",
+      "sketch": "From state $s$, node $i$ initiates a successful transmission iff $i$ is eligible ($i \\in X(s)$), $tx_i = 1$, and every eligible neighbor $j \\in N(i) \\cap X(s)$ has $tx_j = 0$, giving $R_i(s) = \\mathbf{1}_{i \\in X(s)} p_i \\prod_{j \\in N(i) \\cap X(s)} (1 - p_j)$. Each successful transmission occupies $T$ consecutive time slots during which node $i$ has nonzero counter and cannot re-initiate a transmission, so the $T$-slot busy windows of distinct successful transmissions by node $i$ are disjoint. In stationarity, the probability that slot $t$ belongs to a successful transmission of node $i$ therefore equals the sum over the $T$ offsets $k \\in \\{0, \\dots, T-1\\}$ of starting a successful transmission at $t - k$, yielding $S_i = T \\sum_s \\pi(s) R_i(s)$."
+    },
+    "claim:alg1_general_t": {
+      "reference": "Algorithm 1",
+      "page": 5,
+      "headline": true,
+      "basis": "paper",
+      "summary": "For general packet duration $T \\ge 1$, enumerating all states $s \\in \\{0, \\dots, T-1\\}^n$ and valid transmission vectors $tx \\in \\{0, 1\\}^n$ constructs the exact transition matrix of the Markov chain, and weighting state-wise success probabilities by the stationary distribution $\\pi$ and packet length $T$ computes the saturation throughput.",
+      "sketch": "For each state $s_t$, Algorithm 1 identifies the eligible set $X(s_t)$, iterates over valid binary vectors $tx$ supported on $X(s_t)$, computes the deterministic next state $s_{t+1} = f(s_t, tx)$ and joint probability $\\prod_{i \\in X(s_t)} p_i^{tx_i} (1 - p_i)^{1 - tx_i}$, and accumulates this weight into the transition matrix. The resulting matrix equals the exact one-step transition kernel $P$ for all $T \\ge 1$. For throughput accumulation, the exact formula requires checking that no neighbor of $i$ transmits alongside $tx_i = 1$ and multiplying by $T$ as in Eq. (17); the printed pseudocode in lines 396 and 408 omits both guards, which we record explicitly in correspondence and manuscript edits."
+    },
+    "claim:example_3node_eq18": {
+      "reference": "Section V Example (Eq. 18)",
+      "page": 6,
+      "headline": true,
+      "basis": "paper",
+      "summary": "For the 3-node non-complete path graph $0 - 1 - 2$ with $T = 2$, the $8 \\times 8$ transition matrix, stationary probabilities $\\pi_{000}, \\pi_{001}, \\pi_{100}$ with denominator $Z = 1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2$, and closed-form throughputs $S_0, S_1, S_2$ in Eq. (18) follow directly from Theorem 1 and Eq. (17).",
+      "sketch": "Instantiating the general $T = 2$ transition kernel on the 3-node path graph $0 - 1 - 2$ reproduces all 64 entries of the printed $8 \\times 8$ transition matrix. Applying Theorem 1 to the 8 binary states groups the four states with $s_1 = 1$ into a single term $p_1$, yielding $Z = 1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2$ and the stated fractions for $\\pi_{000}$, $\\pi_{001}$, and $\\pi_{100}$. Substituting these stationary weights and the state-wise success probabilities into Eq. (17) with $T = 2$ yields the exact closed-form rational expressions for $S_0$, $S_1$, and $S_2$ in Eq. (18)."
+    }
+  },
+  "dependencies": [
+    {
+      "claim": "claim:csma_markov",
+      "prerequisite": "lemma:markov_lemma",
+      "reason": "The backoff counter recursion S(t+1) = f(S(t), tx(t)) with i.i.d. Bernoulli tx(t) independent of S(0) satisfies the hypotheses of Lemma 1."
+    },
+    {
+      "claim": "thm:stat_dist",
+      "prerequisite": "claim:csma_markov",
+      "reason": "Theorem 1 characterizes the stationary distribution of the T = 2 specialization of the p-CSMA Markov chain defined in Section V."
+    },
+    {
+      "claim": "claim:throughput_eq17",
+      "prerequisite": "claim:csma_markov",
+      "reason": "Eq. (17) evaluates steady-state per-node successful transmission throughput under a stationary distribution of the p-CSMA Markov chain."
+    },
+    {
+      "claim": "claim:alg1_general_t",
+      "prerequisite": "claim:csma_markov",
+      "reason": "Algorithm 1 constructs the exact transition matrix of the general-T p-CSMA Markov chain via the update rule f(S(t), tx(t))."
+    },
+    {
+      "claim": "claim:alg1_general_t",
+      "prerequisite": "claim:throughput_eq17",
+      "reason": "The throughput aggregation step of Algorithm 1 evaluates the Eq. (17) weighted sum over states."
+    },
+    {
+      "claim": "claim:example_3node_eq18",
+      "prerequisite": "thm:stat_dist",
+      "reason": "The 3-node normalization constant Z and stationary probabilities pi_000, pi_001, pi_100 are obtained by instantiating Theorem 1 on the path graph 0-1-2."
+    },
+    {
+      "claim": "claim:example_3node_eq18",
+      "prerequisite": "claim:throughput_eq17",
+      "reason": "The closed-form throughput expressions S_0, S_1, S_2 in Eq. (18) substitute the stationary probabilities into Eq. (17) with T = 2."
+    }
+  ]
+}

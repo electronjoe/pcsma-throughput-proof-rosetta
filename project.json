@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "title": "Computing the Saturation Throughput for Heterogeneous p-CSMA in a General Wireless Network",
+  "authors": [
+    "Faezeh Dehghan Tarzjani",
+    "Bhaskar Krishnamachari"
+  ],
+  "citation_details": "12 Mar 2025 (arXiv preprint; ICCCN 2025)",
+  "edition": "arXiv:2503.09869v1",
+  "revision": "2503.09869v1",
+  "publication": "https://arxiv.org/abs/2503.09869v1",
+  "paper_overview": "This paper computes the exact saturation throughput for heterogeneous $p_i$-persistent CSMA over an arbitrary wireless conflict graph $G = (V, E)$, replacing renewal-theory approximations that assume a complete conflict graph. Section V formulates the backoff counters as a finite-state discrete-time Markov chain, derives an explicit product-form stationary distribution for packet length $T = 2$ via detailed balance (Theorem 1), expresses per-node saturation throughput from the stationary distribution (Eq. 17) and a general-$T$ computational procedure (Algorithm 1), and derives exact closed-form throughputs for a 3-node non-complete path graph (Eq. 18). All six inventoried claims cover Section V (no conjectures are stated).",
+  "folio": {
+    "short_title": "Heterogeneous p-CSMA Throughput",
+    "featured_claim": "thm:stat_dist",
+    "blurb": "For packet duration $T = 2$ on an arbitrary conflict graph $G = (V, E)$, the $p$-CSMA Markov chain is reversible and admits the exact product-form stationary distribution $\\pi_s = Z^{-1} \\prod_{i \\in \\mathcal{G}_1} p_i \\prod_{i \\in \\mathcal{G}_2} (1 - p_i)$.",
+    "figure": {
+      "path": "assets/fig3-markov-chain.png",
+      "alt": "State transition diagram of the 8-state Markov chain for the 3-node non-complete path graph 0-1-2 with packet duration T = 2 and idle slot duration sigma = 1.",
+      "caption": "Fig. 3. State Transition Diagram of the Markov Chain for the 3-Node Non-Complete Graph with T = 2 and sigma = 1.",
+      "page": 5
+    }
+  },
+  "tex": [
+    {
+      "path": "manuscript/tex/new_main.tex",
+      "sha256": "f3baf1a1baba0192d749734342beabe3cb84692ef2ca0ded8231e95740d2155f"
+    }
+  ],
+  "pdf": {
+    "path": "manuscript/paper.pdf",
+    "sha256": "60d37916b48fe6328605d4583ca1b3f01df40dda7cbe02d66740298343cd1cce"
+  },
+  "source_archive": {
+    "path": "manuscript/submission.source",
+    "sha256": "26adf88489385584e72db5419b6a0082be276650b5b9395cde6bf681eff91f2d"
+  },
+  "environments": [
+    "claim",
+    "conjecture",
+    "corollary",
+    "lemma",
+    "proposition",
+    "theorem"
+  ],
+  "source_mappings": {
+    "manuscript/tex/new_main.tex:296": {
+      "id": "thm:stat_dist",
+      "title": "Product-Form Stationary Distribution for T = 2"
+    }
+  },
+  "extra_claims": [
+    {
+      "id": "claim:csma_markov",
+      "kind": "proposition",
+      "title": "CSMA Backoff Process Forms a Markov Chain",
+      "file": "manuscript/tex/new_main.tex",
+      "start_line": 268,
+      "end_line": 294,
+      "adjacent_proof": true
+    },
+    {
+      "id": "claim:throughput_eq17",
+      "kind": "proposition",
+      "title": "Saturation Throughput Formula (Eq. 17)",
+      "file": "manuscript/tex/new_main.tex",
+      "start_line": 354,
+      "end_line": 361,
+      "adjacent_proof": true
+    },
+    {
+      "id": "claim:alg1_general_t",
+      "kind": "proposition",
+      "title": "General-T Transition Matrix and Throughput Procedure (Algorithm 1)",
+      "file": "manuscript/tex/new_main.tex",
+      "start_line": 363,
+      "end_line": 416,
+      "adjacent_proof": false
+    },
+    {
+      "id": "claim:example_3node_eq18",
+      "kind": "corollary",
+      "title": "3-Node Non-Complete Graph Closed-Form Throughput (Eq. 18)",
+      "file": "manuscript/tex/new_main.tex",
+      "start_line": 484,
+      "end_line": 552,
+      "adjacent_proof": true
+    }
+  ],
+  "claim_order": [
+    "lemma:markov_lemma",
+    "claim:csma_markov",
+    "thm:stat_dist",
+    "claim:throughput_eq17",
+    "claim:alg1_general_t",
+    "claim:example_3node_eq18"
+  ],
+  "hosting": {
+    "decision": "local"
+  },
+  "proof_work": {
+    "mode": "paper",
+    "profile": "thorough"
+  },
+  "reader": "reader.json",
+  "work": {}
+}

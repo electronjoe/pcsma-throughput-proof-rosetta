@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3-Node Non-Complete Graph Closed-Form Throughput (Eq. 18) · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · claim:example_3node_eq18</p><h1>3-Node Non-Complete Graph Closed-Form Throughput (Eq. 18)</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>As an example, consider the network topology shown in figure.\ref{fig:3nodes_non_com};  with parameters \( T = 2 \) and \( \sigma = 1 \), the corresponding Markov chain state space is defined as follows, and the Markov chain for this system is illustrated in figure~\ref{fig:MarkoveExample}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{Fig/ExampleStates.drawio.png}
+    \captionsetup{font=small}
+    \caption{State Transition Diagram of the Markov Chain for the 3-Node Non-Complete Graph with \( T = 2 \) and \( \sigma = 1 \)}
+    \label{fig:MarkoveExample}
+\end{figure}
+Each state in the Markov chain is represented by the vector \( S(t) = (a_1(t), a_2(t), a_3(t)) \), where \( a_i(t) \) denotes the backoff counter for Node~\( i \) at time \( t \). Since \( T = 2 \), the possible values for \( a_i(t) \) are 0 and 1, representing the number of remaining time slots before a node can attempt to transmit again.
+
+% The state space consists of all possible combinations of \( (a_1, a_2, a_3) \), where each \( a_i(t) \in \{0, 1\} \). This results in a total of \( 2^3 = 8 \) possible states.:
+% \[
+% \begin{aligned}
+%     &amp;(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1), \\
+%     &amp;(1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)
+% \end{aligned}
+% \]
+The following transition matrix represents the state transitions based on the nodes&#x27; transmission probabilities, where \( q_i = 1 - p_i \):
+
+\scriptsize
+\(
+\begin{array}{c@{}|@{}c@{}c@{}c@{}c@{}c@{}c@{}c@{}c}
+&amp; (0,0,0) &amp; (0,0,1) &amp; (0,1,0) &amp; (0,1,1) &amp; (1,0,0) &amp; (1,0,1) &amp; (1,1,0) &amp; (1,1,1) \\
+\hline
+(0,0,0) &amp; q_0 q_1 q_2 &amp; q_0 q_1 p_2 &amp; q_0 p_1 q_2 &amp; q_0 p_1 p_2 &amp; p_0 q_1 q_2 &amp; p_0 q_1 p_2 &amp; p_0 p_1 q_2 &amp; p_0 p_1 p_2 \\
+(0,0,1) &amp; q_0 &amp; 0 &amp; 0 &amp; 0 &amp; p_0 &amp; 0 &amp; 0 &amp; 0 \\
+(0,1,0) &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+(0,1,1) &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+(1,0,0) &amp; q_2 &amp; p_2 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+(1,0,1) &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+(1,1,0) &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+(1,1,1) &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+\end{array}
+\)
+\normalsize
+\newline
+\newline
+The stationary distribution \( \vec{\pi} \) is:
+\\
+\(
+\vec{\pi} = [\pi_{000},\ \pi_{001},\ \pi_{010},\ \pi_{011},\ \pi_{100},\ \pi_{101},\ \pi_{110},\ \pi_{111}]
+\)
+\\
+
+The long-term stationary distribution of the Markov chain gives the probability of successful transmission for each node, directly determining its throughput. Thus, the throughput for each node can be calculated as:
+
+\begin{align*}
+S_0 &amp;= T\cdot\left(\pi_{000}(p_0 q_1 q_2 + p_0 q_1 p_2) + \pi_{001} p_0\right), \\
+S_1 &amp;= T\cdot\left(\pi_{000}(q_0 p_1 q_2)\right), \\
+S_2 &amp;= T\cdot\left(\pi_{000}(p_0 q_1 p_2 + q_0 q_1 p_2) + \pi_{100} p_2\right).\end{align*}
+
+\[
+\begin{aligned}
+\pi_{000} &amp;= \frac{1}{1 + q_1 p_2 + q_1 p_0 +p_1 + q_1 p_0 p_2}, \\[2mm]
+\pi_{001} &amp;= \frac{q_1 \, p_2}{1 + q_1 p_2 + q_1 p_0 +  p_1 + q_1 p_0 p_2}, \\[2mm]
+\pi_{100} &amp;= \frac{p_0 \, q_1}{1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2}, \\[2mm].
+\end{aligned}
+\]
+
+Incorporating the stationary distributions of interest, as defined in equation~(\ref{eqn:stat_dist}), 
+we get that the final expressions for \( S_0 \), \( S_1 \), and \( S_2 \) are :
+
+\begin{align}
+S_0 &amp;= 2\cdot\left(\frac{p_0 q_1 q_2 + p_0 q_1 p_2 + q_1 p_0 p_2}{1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2}\right), \nonumber \\[2mm]
+S_1 &amp;= 2\cdot\left(\frac{q_0 p_1 q_2}{1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2}\right), \nonumber \\[2mm]
+S_2 &amp;= 2\cdot\left(\frac{p_0 q_1 p_2 + q_0 q_1 p_2 + p_0 q_1 p_2}{1 + q_1 p_2 + q_1 p_0 + p_1 + q_1 p_0 p_2}\right).
+\label{eqn:3rates}
+\end{align}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=6">Paper PDF</a> · <a href="../proofs/index.html#/claim/claim%3Aexample_3node_eq18?view=lean">Lean source and verification evidence</a></p><p><strong>Next action · Proof agent</strong><br>Finish the Lean check.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

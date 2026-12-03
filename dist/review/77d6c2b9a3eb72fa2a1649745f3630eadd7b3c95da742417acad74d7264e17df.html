@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>General-T Transition Matrix and Throughput Procedure (Algorithm 1) · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · claim:alg1_general_t</p><h1>General-T Transition Matrix and Throughput Procedure (Algorithm 1)</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>For general $T$, we now introduce the algorithm (1), which iterates over all possible states and transmission vectors. For each state, we first identify the set \( X \) of nodes that can transmit. A node \( i \) can transmit in the current time slot if and only if \( a_i(t) = 0 \) and \( a_j(t) = 0 \) for all neighboring nodes \( j \). A transmission vector \( tx \) is valid for the state \( S(t) \) if \( tx_i(t) = 1 \) implies that \( i \in X \). Given the state \( S(t) \) and a transmission vector \( tx \), we can uniquely determine the next state \( S(t+1) \) using (\ref{eqn:f_def}). The probability of transitioning from \( S(t) \) to \( S(t+1) \) is simply the probability of the transmission vector \( tx \) occurs in state \( S(t) \). Applying this process, we compute the transition probability matrix of the Markov chain.
+
+\begin{algorithm}[h!]
+\caption{Throughput Calculation $(G, p, T)$}
+
+\begin{algorithmic}[1]
+\State\textbf{Inputs:} Network graph $G$, Probability vector  $p= \{p_1, p_2, \ldots, p_n\}$, Transmission duration $T$.
+\State Initialize $\text{transMat} \gets \vec{0}^{\text{num\_states} \times \text{num\_states}}$
+\State Initialize $\text{succMat} \gets \vec{0}^{\text{num\_states} \times \text{num\_nodes}}$
+\State Define $States = \{ X \in \mathbb{N}^n \mid 0 \leq x_i &lt; T, \forall i \}$
+\State Define $txDecisions = \{tx \in \{0,1\}^n\}$
+
+\For{each state $s_t \in States$}
+    \State $X \gets$ set of nodes eligible to transmit in $s_t$
+    \For{each $tx \in txDecisions$}
+        \If{$tx$ is valid for $s_t$}
+            \For{each node $i$}
+                \If{node $i$ transmits}
+                    \State $s_i(t+1) \gets T-1$
+                \Else
+                    \State $s_i(t+1) \gets \max(0, s_i(t) - 1)$
+                \EndIf
+            \EndFor
+            \State Initialize $succP \gets 1$
+            \For{each $i \in X$}
+                \If{$tx[i] = 1$}
+                    \State $succP \gets succP \times p_i$
+                \Else
+                    \State $succP \gets succP \times (1 - p_i)$
+                \EndIf
+            \EndFor
+            \State $\text{transMat}[s_t, s_{t+1}] \gets \text{transMat}[s_t, s_{t+1}] + \rlap{$succP$}$
+            \For{each node $i$}
+                \If{$tx_i = 1$}
+                    \State $\text{succMat}[s_t, i] \gets \text{succMat}[s_t, i] + \rlap{$succP$}$
+                \EndIf
+            \EndFor
+        \EndIf
+    \EndFor
+\EndFor
+
+\State Compute stationary distribution $\pi \gets$ solve($\text{transMat}$)
+
+\For{each node $i$}
+    \For{each state $s \in States$}
+        \State $\text{throughput}[i] \gets \text{throughput}[i] + \text{succMat}[s, i] \cdot \rlap{$\pi[s]$}$
+        
+    \EndFor
+\EndFor
+
+\State \textbf{Output:} Achieved throughput $\text{throughput}[i]$ for each node $i$.
+
+\end{algorithmic}
+\end{algorithm}</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=5">Paper PDF</a> · <a href="../proofs/index.html#/claim/claim%3Aalg1_general_t?view=lean">Lean source and verification evidence</a></p><p><strong>Next action · Proof agent</strong><br>Finish the Lean check.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>

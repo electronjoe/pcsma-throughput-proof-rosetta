@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSMA Backoff Process Forms a Markov Chain · Proof Atlas</title><link rel="stylesheet" href="../review.css"></head><body><header><a href="../index.html">Proof Atlas<span>.</span></a><nav><a href="../review.html">Review queue</a> <a href="../edits.html">Manuscript edits</a> <a href="../progress.html">Dashboard</a> <a href="../guide.html">How to use this atlas</a></nav></header><main><p>arXiv:2503.09869v1 · claim:csma_markov</p><h1>CSMA Backoff Process Forms a Markov Chain</h1><p>Comparison pending</p><div class="columns"><section><h2>Paper theorem</h2><details><summary>Original manuscript passage</summary><pre>We define the state of the system at time \( t \) as \( S(t) = (a_0(t), a_1(t), \dots, a_{n-1}(t)) \), where:
+\[
+    a_i(t) = \max\{T - \text{(Time slots since node } i \text{ last transmitted)}, 0\}
+\]
+In this formulation, \( a_i(t) \) represents the remaining time slots until the next possible transmission of node \( i \).
+
+The node \( i \) can transmit during the time slot \( t \) if and only if \( a_i(t) = 0 \) and \( a_j(t) = 0 \) for all neighboring nodes \( j \) of \( i \).
+
+\par The system dynamics are governed by the following function:
+\begin{align}\label{eqn:f_def}
+    S(t+1) = f(S(t), tx(t)),
+\end{align}
+where \(\{ tx(t): t \geq 1\} \) is a collection of i.i.d. \( n \)-dimensional binary random vectors, and \( tx_j(t) \) follows a Bernoulli distribution with parameter \( p_j \).
+
+The function \( f \) determines the next state using the current state $S(t)$ and the random vector $tx(t)$. The procedure encompassed by $f$ can be described by first evaluating the current state \( S(t) \) to identify which nodes are eligible to transmit. For the nodes that can transmit, \( f \) examines the transmission vector \( tx(t) \) to decide their transmission status. In particular, if node $i$ is eligible to transmit during time slots $t$ and $tx_i(t) = 1$, then node $i$ transmits during time-slot $t$. If node $i$ is not eligible to transmit, then $tx_i(t)$ is ignored. Now, the function $f$ calculates $S(t+1)$. In particular,
+\small
+\begin{align}
+    S_i(t+1) =
+    \begin{cases}
+        T-1, &amp; \text{if node } i \text{ transmitted}, \\
+        \max\{0, S_i(t)-1\}, &amp; \text{otherwise}.
+    \end{cases}
+\end{align}
+\normalsize
+
+Considering the process \( \{S(t)\}_{t \geq 0} \), since the collection \( tx(1), tx(2), \dots \) is i.i.d. and independent of \( S(0) \), we can conclude from Lemma~\ref{lemma:markov_lemma} that \( \{S(t)\} \) forms a Markov chain.
+We have defined the state space and the transition probabilities, which lead to a Markov chain \(\{S(t)\}\). The Markov chain reaches a steady state as \( t \to \infty \), where the probability distribution over states converges to the stationary distribution \(\vec{\pi}\). In the following, we provide an explicit solution to find \(\vec{\pi}\) for the special case $T = 2$.</pre></details></section><section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small><p>The agent has not supplied a current independent reading.</p></section></div><p><a href="../manuscript.pdf#page=4">Paper PDF</a> · <a href="../proofs/index.html#/claim/claim%3Acsma_markov?view=lean">Lean source and verification evidence</a></p><p><strong>Next action · Proof agent</strong><br>Finish the Lean check.</p><p>To respond, ask your agent to open the local review dashboard for this paper.</p></main></body></html>
