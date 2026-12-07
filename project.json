@@ -97,9 +97,9 @@
   ],
   "hosting": {
     "decision": "github",
-    "repository": "https://github.com/electronjoe/pcsma-throughput-proof-atlas",
+    "repository": "https://github.com/electronjoe/pcsma-throughput-proof-rosetta",
     "visibility": "public",
-    "site": "https://electronjoe.github.io/pcsma-throughput-proof-atlas/"
+    "site": "https://electronjoe.github.io/pcsma-throughput-proof-rosetta/"
   },
   "proof_work": {
     "mode": "paper",

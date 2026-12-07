@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Lean 4 Proof Atlas for Computing the Saturation Throughput for Heterogeneous p-CSMA in a General Wireless Network (Section V)"
-message: "If you use this Lean 4 formalization or Proof Atlas, please cite the underlying paper and this formalization archive."
+title: "Lean 4 Proof Rosetta for Computing the Saturation Throughput for Heterogeneous p-CSMA in a General Wireless Network (Section V)"
+message: "If you use this Lean 4 formalization or Proof Rosetta, please cite the underlying paper and this formalization archive."
 type: software
 authors:
   - family-names: Moeller

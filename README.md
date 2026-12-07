@@ -1,12 +1,12 @@
-# Heterogeneous p-CSMA Saturation Throughput — Lean 4 Proof Atlas (Section V)
+# Heterogeneous p-CSMA Saturation Throughput — Lean 4 Proof Rosetta (Section V)
 
-Lean 4 formalization and interactive Proof Atlas for Section V of:
+Lean 4 formalization and interactive Proof Rosetta for Section V of:
 
 > **Faezeh Dehghan Tarzjani and Bhaskar Krishnamachari**, *Computing the Saturation Throughput for Heterogeneous p-CSMA in a General Wireless Network*, [arXiv:2503.09869v1](https://arxiv.org/abs/2503.09869v1) (12 Mar 2025; ICCCN 2025).
 
-**Live Proof Atlas:** [https://electronjoe.github.io/pcsma-throughput-proof-atlas/](https://electronjoe.github.io/pcsma-throughput-proof-atlas/)
-- Interactive Proof Explorer: [https://electronjoe.github.io/pcsma-throughput-proof-atlas/proofs/index.html](https://electronjoe.github.io/pcsma-throughput-proof-atlas/proofs/index.html)
-- Verification Dashboard: [https://electronjoe.github.io/pcsma-throughput-proof-atlas/progress.html](https://electronjoe.github.io/pcsma-throughput-proof-atlas/progress.html)
+**Live Proof Rosetta:** [https://electronjoe.github.io/pcsma-throughput-proof-rosetta/](https://electronjoe.github.io/pcsma-throughput-proof-rosetta/)
+- Interactive Proof Explorer: [https://electronjoe.github.io/pcsma-throughput-proof-rosetta/proofs/index.html](https://electronjoe.github.io/pcsma-throughput-proof-rosetta/proofs/index.html)
+- Verification Dashboard: [https://electronjoe.github.io/pcsma-throughput-proof-rosetta/progress.html](https://electronjoe.github.io/pcsma-throughput-proof-rosetta/progress.html)
 - Verification Manifest: [dist/VERIFICATION.md](dist/VERIFICATION.md) & [dist/supplement.md](dist/supplement.md)
 
 ## Verification Scope & Status
@@ -34,7 +34,7 @@ Formalizing Section V against the verbatim arXiv LaTeX (`manuscript/tex/new_main
 4. **Algorithm 1 `succMat` loop (`new_main.tex` L396–L398):** Printed pseudocode checks only `tx_i = 1`, omitting the collision-free condition `tx_j = 0 for all j ∈ N(i)` required by Section III (L197), Eq. (17), and Eq. (18).
 5. **Algorithm 1 throughput loop (`new_main.tex` L406–L411):** Printed pseudocode omits zero-initialization of `throughput[i]` and omits the packet duration multiplier `T` required by Eq. (17) (`S_i = T · ∑_s π(s) R_i(s)`) and applied in Eq. (18).
 
-## Lessons Learned for Proof Atlas
+## Lessons Learned for Proof Rosetta
 
 See [proof-atlas-lessons.md](proof-atlas-lessons.md) for engineering lessons and enhancement notes captured during this pilot (including the `source_mappings` and `extra_claims` support added to `proof-atlas`).
 
@@ -45,7 +45,7 @@ cd lean
 lake build
 ```
 
-To rebuild the Proof Atlas explorer, dashboard, and verification manifest:
+To rebuild the Proof Rosetta explorer, dashboard, and verification manifest:
 
 ```bash
 python3 tools/proof-atlas/scripts/atlas.py build .
@@ -60,4 +60,4 @@ python3 tools/proof-atlas/scripts/atlas.py review .
 
 ## AI-Use & Provenance Disclosure
 
-This Lean 4 formalization, Proof Atlas metadata, structured Lamport explanations, and automated correspondence analyses were authored with AI assistance (Antigravity / Gemini) using the [Proof Atlas](https://github.com/ANRGUSC/proof-atlas) workflow. Every formal theorem and hypothesis witness is independently type-checked by the Lean 4 (`v4.33.1`) kernel with standard axioms only; human correspondence review remains optional and is tracked separately in `reviews.json`.
+This Lean 4 formalization, Proof Rosetta metadata, structured Lamport explanations, and automated correspondence analyses were authored with AI assistance (Antigravity / Gemini) using the [Proof Rosetta](https://github.com/ANRGUSC/proof-rosetta) workflow. Every formal theorem and hypothesis witness is independently type-checked by the Lean 4 (`v4.33.1`) kernel with standard axioms only; human correspondence review remains optional and is tracked separately in `reviews.json`.
